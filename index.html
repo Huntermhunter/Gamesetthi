@@ -2828,8 +2828,7 @@ function copyInviteLink() {
 
 // ==================== DOWNLOAD SELF-CONTAINED index.html ====================
 function downloadGameHTML() {
-  const docHTML = '<!DOCTYPE html>
-' + document.documentElement.outerHTML;
+  const docHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
