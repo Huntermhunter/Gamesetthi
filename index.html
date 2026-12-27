@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ซุปเปอร์เศรษฐี ยุค 90 (Super Setthi 90s)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<style>
+  :root {
+    --kelly-green: #149448;
+    --kelly-dark: #0c6b32;
+    --board-yellow: #ffe81a;
+    --board-yellow-deep: #f5d000;
+    --card-pink: #f8c8dc;
+    --card-cream: #fff9c4;
+    --ink: #1b1b1b;
+    --panel-bg: #1e242b;
+    --panel-card: #28303a;
+    --gold: #ffcc33;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Sarabun', sans-serif;
+    background: radial-gradient(circle at center, #263238 0%, #11161a 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .retro-font {
+    font-family: 'Chakra Petch', sans-serif;
+  }
+
+  /* Top Header */
+  .top-bar {
+    background: linear-gradient(90deg, var(--kelly-dark), var(--kelly-green), var(--kelly-dark));
+    border-bottom: 3px solid var(--board-yellow);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 20;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    background: var(--board-yellow);
+    color: #d3192d;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    padding: 3px 12px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+    text-shadow: 1px 1px 0 #fff, 2px 2px 0 #1b4f9c;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: transform 0.1s, filter 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.35);
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.35);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-yellow { background: var(--board-yellow); color: #1b1b1b; border: 2px solid #b59400; }
+  .btn-green { background: #22c55e; color: #052e16; border: 2px solid #15803d; }
+  .btn-red { background: #ef4444; color: #fff; border: 2px solid #991b1b; }
+  .btn-blue { background: #38bdf8; color: #082f49; border: 2px solid #0369a1; }
+  .btn-dark { background: #334155; color: #f8fafc; border: 1px solid #64748b; }
+
+  /* Main Layout */
+  .main-layout {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+    padding: 12px;
+    max-width: 1520px;
+    width: 100%;
+    margin: 0 auto;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  /* Board Wrapper */
+  .board-container {
+    position: relative;
+    width: min(86vh, 860px);
+    height: min(86vh, 860px);
+    min-width: 580px;
+    min-height: 580px;
+    background: var(--kelly-green);
+    padding: 10px;
+    border-radius: 12px;
+    border: 4px solid #094d24;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65), inset 0 0 0 2px #4ade80;
+    flex-shrink: 0;
+  }
+
+  .board-grid {
+    display: grid;
+    grid-template-columns: 1.45fr repeat(9, 1fr) 1.45fr;
+    grid-template-rows: 1.45fr repeat(9, 1fr) 1.45fr;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    gap: 2px;
+    border: 2px solid #111;
+  }
+
+  /* Individual Tile */
+  .tile {
+    background: #fff;
+    color: var(--ink);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+
+  .tile:hover {
+    z-index: 15;
+    box-shadow: 0 0 0 2px #ffea00, 0 4px 12px rgba(0,0,0,0.6);
+  }
+
+  .tile-header {
+    font-size: clamp(8.5px, 0.92vh, 11px);
+    font-weight: 800;
+    text-align: center;
+    padding: 2px 2px;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.75);
+    border-bottom: 1.5px solid #111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tile-art {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: #f1f5f9;
+  }
+
+  .tile-art svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tile-price {
+    background: #18181b;
+    color: #fde047;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: clamp(9px, 0.95vh, 11.5px);
+    font-weight: 700;
+    text-align: center;
+    padding: 1px 2px;
+    letter-spacing: 0.3px;
+  }
+
+  /* Corner Tiles */
+  .tile.corner {
+    background: #fffbeb;
+    padding: 4px;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .corner-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    font-size: clamp(10px, 1.15vh, 13.5px);
+    line-height: 1.15;
+    color: #b91c1c;
+  }
+
+  .corner-sub {
+    font-size: clamp(8.5px, 0.95vh, 11px);
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 2px;
+  }
+
+  /* Owner Strip & Buildings */
+  .owner-bar {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    height: 5px;
+    z-index: 4;
+    display: none;
+  }
+
+  .buildings-row {
+    position: absolute;
+    top: 19px;
+    left: 2px;
+    right: 2px;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .house-icon {
+    width: 11px;
+    height: 11px;
+    background: #16a34a;
+    border: 1.5px solid #fff;
+    border-radius: 2px 2px 0 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  }
+
+  .hotel-icon {
+    width: 22px;
+    height: 13px;
+    background: #dc2626;
+    border: 1.5px solid #fde047;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+  }
+
+  /* High-Visibility Player Pawns */
+  .pawns-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 12;
+  }
+
+  .pawn-token {
+    position: absolute;
+    width: 28px;
+    height: 32px;
+    transform: translate(-50%, -55%);
+    transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.75));
+  }
+
+  .pawn-token.active-pawn {
+    z-index: 18;
+    animation: pawnBounce 0.85s infinite alternate ease-in-out;
+  }
+
+  @keyframes pawnBounce {
+    0% { transform: translate(-50%, -55%) scale(1.08); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 4px 6px rgba(0,0,0,0.85)); }
+    100% { transform: translate(-50%, -78%) scale(1.22); filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 8px 8px rgba(0,0,0,0.85)); }
+  }
+
+  /* Center Board Area */
+  .board-center {
+    grid-column: 2 / 11;
+    grid-row: 2 / 11;
+    background: radial-gradient(circle at center, #fff14d 0%, var(--board-yellow) 65%, var(--board-yellow-deep) 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    overflow: hidden;
+  }
+
+  .center-logo-wrap {
+    text-align: center;
+    transform: rotate(-14deg);
+    margin-top: 4px;
+    pointer-events: none;
+  }
+
+  .center-logo-text {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: clamp(26px, 3.6vh, 44px);
+    font-weight: 800;
+    color: #e11d48;
+    letter-spacing: 1px;
+    text-shadow:
+      -2px -2px 0 #fff,
+       2px -2px 0 #fff,
+      -2px  2px 0 #fff,
+       2px  2px 0 #fff,
+       4px  4px 0 #1d4ed8,
+       6px  6px 10px rgba(0,0,0,0.35);
+    line-height: 1;
+  }
+
+  .center-decks-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    z-index: 4;
+  }
+
+  .card-deck-box {
+    width: clamp(92px, 11vh, 132px);
+    height: clamp(62px, 7.5vh, 88px);
+    border-radius: 8px;
+    border: 2.5px solid #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    font-size: clamp(12px, 1.35vh, 16px);
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.28);
+    text-align: center;
+    padding: 4px;
+  }
+
+  .deck-destiny {
+    background: var(--card-cream);
+    color: #9a3412;
+    transform: rotate(-8deg);
+  }
+
+  .deck-chest {
+    background: var(--card-pink);
+    color: #9d174d;
+    transform: rotate(8deg);
+  }
+
+  /* Clear Plastic Dice Box */
+  .dice-shaker-box {
+    width: clamp(124px, 14.5vh, 168px);
+    height: clamp(92px, 10.5vh, 122px);
+    background: rgba(255, 255, 255, 0.42);
+    border: 3px solid rgba(255, 255, 255, 0.88);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 0 16px rgba(255,255,255,0.85),
+      0 8px 18px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    backdrop-filter: blur(2px);
+  }
+
+  .dice-shaker-box.shaking {
+    animation: shakeBox 0.42s ease-in-out;
+  }
+
+  @keyframes shakeBox {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-9deg) scale(1.06); }
+    40% { transform: rotate(8deg) scale(1.06); }
+    60% { transform: rotate(-6deg) scale(1.03); }
+    80% { transform: rotate(5deg) scale(1.03); }
+  }
+
+  .dice-pair {
+    display: flex;
+    gap: 12px;
+  }
+
+  .die-cube {
+    width: clamp(34px, 4vh, 44px);
+    height: clamp(34px, 4vh, 44px);
+    background: #fff;
+    border: 2px solid #1e293b;
+    border-radius: 8px;
+    box-shadow: 2px 3px 0 #94a3b8;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 4px;
+    place-items: center;
+  }
+
+  .pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #111;
+  }
+  .pip.red { background: #dc2626; width: 7.5px; height: 7.5px; }
+
+  .dice-sum-badge {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.85);
+    color: #fde047;
+    padding: 1px 10px;
+    border-radius: 99px;
+  }
+
+  /* Right Sidebar */
+  .sidebar {
+    flex: 1;
+    min-width: 320px;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .panel-box {
+    background: var(--panel-bg);
+    border: 2px solid #334155;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+
+  .panel-title {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--board-yellow);
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 6px;
+  }
+
+  /* Player Cards */
+  .players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .player-card {
+    background: var(--panel-card);
+    border: 2px solid #475569;
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+
+  .player-card.active {
+    border-color: var(--board-yellow);
+    background: #2f3b49;
+    box-shadow: 0 0 12px rgba(255, 232, 26, 0.28);
+  }
+
+  .player-card.bankrupt {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+
+  .player-info-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .player-num-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    flex-shrink: 0;
+  }
+
+  .player-money {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #4ade80;
+  }
+
+  .player-meta {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  /* Action Controls */
+  .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .action-buttons .btn-roll {
+    grid-column: span 2;
+    font-size: 1.1rem;
+    padding: 12px;
+    justify-content: center;
+  }
+
+  /* Event Log */
+  .event-log {
+    height: 185px;
+    overflow-y: auto;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .log-item {
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    line-height: 1.35;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #1e293b;
+    border: 3px solid var(--board-yellow);
+    border-radius: 16px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+    color: #fff;
+  }
+
+  .modal-header {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--board-yellow);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Setup Screen */
+  .setup-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .setup-tab {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #475569;
+    background: #0f172a;
+    color: #cbd5e1;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .setup-tab.active {
+    background: var(--kelly-green);
+    border-color: var(--board-yellow);
+    color: #fff;
+  }
+
+  .player-setup-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    background: #0f172a;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+  }
+
+  .player-setup-row input[type="text"] {
+    flex: 1;
+    background: #1e293b;
+    border: 1px solid #64748b;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    flex-shrink: 0;
+  }
+
+  /* Deed Card Visual */
+  .deed-preview {
+    background: #fff;
+    color: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #111;
+    margin: 10px 0;
+  }
+
+  .deed-preview-head {
+    padding: 10px;
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+  }
+
+  .deed-preview-body {
+    padding: 12px;
+    font-size: 0.92rem;
+  }
+
+  .deed-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dashed #cbd5e1;
+  }
+
+  /* Manage Assets List */
+  .asset-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .asset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge-pill {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 980px) {
+    .main-layout {
+      flex-direction: column;
+      align-items: center;
+    }
+    .board-container {
+      width: 96vw;
+      height: 96vw;
+      min-width: 340px;
+      min-height: 340px;
+    }
+    .sidebar {
+      width: 96vw;
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand-title">
+    <span class="brand-badge">ซุปเปอร์เศรษฐี 90s</span>
+    <span style="font-size:0.9rem; color:#fef08a; font-weight:600;">เกมกระดานคลาสสิกของคนไทย (2–5 คน)</span>
+  </div>
+  <div class="top-controls">
+    <span id="online-status-pill" style="display:none; background:#0f172a; border:1px solid #38bdf8; color:#38bdf8; padding:4px 10px; border-radius:99px; font-size:0.82rem; font-weight:700;"></span>
+    <button class="btn btn-dark" onclick="openRulesModal()">📜 กติกาการเล่น</button>
+    <button class="btn btn-dark" id="sound-btn" onclick="toggleSound()">🔊 เสียง: เปิด</button>
+    <button class="btn btn-blue" onclick="downloadGameHTML()">💾 บันทึกไฟล์ index.html</button>
+    <button class="btn btn-yellow" onclick="openSetupModal()">🔄 เริ่มเกมใหม่</button>
+  </div>
+</header>
+
+<main class="main-layout">
+  <!-- 40-Space Square Board -->
+  <div class="board-container" id="board-container">
+    <div class="board-grid" id="board-grid">
+      <div class="board-center">
+        <div class="center-logo-wrap">
+          <div class="center-logo-text">ซุปเปอร์เศรษฐี</div>
+        </div>
+
+        <div class="center-decks-row">
+          <div class="card-deck-box deck-destiny">
+            <div>🏛️ ประตูดวง</div>
+            <div style="font-size:10px; font-weight:600; margin-top:2px;">เปิดบัตร &amp; สอดล่าง</div>
+          </div>
+
+          <div class="dice-shaker-box" id="dice-shaker">
+            <div class="dice-pair">
+              <div class="die-cube" id="die-1"></div>
+              <div class="die-cube" id="die-2"></div>
+            </div>
+            <div class="dice-sum-badge" id="dice-sum-text">พร้อมทอยเต๋า</div>
+          </div>
+
+          <div class="card-deck-box deck-chest">
+            <div>💰 หีบสมบัติ</div>
+            <div style="font-size:10px; font-weight:600; margin-top:2px;">เปิดบัตร &amp; สอดล่าง</div>
+          </div>
+        </div>
+
+        <div id="turn-banner" style="background:rgba(15,23,42,0.88); color:#fde047; padding:6px 14px; border-radius:99px; font-family:'Chakra Petch',sans-serif; font-size:0.9rem; font-weight:700; border:1.5px solid #fff; text-align:center;">
+          กด "เริ่มเกมใหม่" เพื่อตั้งค่าผู้เล่น
+        </div>
+      </div>
+    </div>
+    <div class="pawns-layer" id="pawns-layer"></div>
+  </div>
+
+  <!-- Control Sidebar -->
+  <aside class="sidebar">
+    <div class="panel-box">
+      <h2 class="panel-title">
+        <span>👥 ผู้เล่น &amp; สถานะการเงิน</span>
+        <span style="font-size:0.8rem; color:#94a3b8;">ตั้งต้น 15,000 บ. + 3 โฉนด</span>
+      </h2>
+      <div class="players-list" id="players-list"></div>
+    </div>
+
+    <div class="panel-box">
+      <h2 class="panel-title">
+        <span>🎲 แผงควบคุมการเล่น</span>
+        <span id="phase-badge" style="font-size:0.78rem; background:#334155; padding:2px 8px; border-radius:6px; color:#38bdf8;">รอเริ่มเกม</span>
+      </h2>
+      <div class="action-buttons" id="action-buttons">
+        <button class="btn btn-green btn-roll" id="btn-roll" onclick="handleRollClick()" disabled>🎲 ทอยลูกเต๋า</button>
+        <button class="btn btn-yellow" id="btn-manage" onclick="openManageModal()" disabled>🏠 จัดการโฉนด / สร้างบ้าน</button>
+        <button class="btn btn-blue" id="btn-end-turn" onclick="handleEndTurn()" disabled>⏭️ จบตาเดิน</button>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2 class="panel-title"><span>📋 บันทึกเหตุการณ์บนกระดาน</span></h2>
+      <div class="event-log" id="event-log"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- Setup Modal -->
+<div class="modal-backdrop open" id="setup-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span>🎲 ตั้งค่าเกม ซุปเปอร์เศรษฐี 90s</span>
+    </div>
+
+    <div class="setup-tabs">
+      <div class="setup-tab active" id="tab-local" onclick="switchSetupMode('local')">🖥️ เล่นเครื่องเดียวกัน (2–5 คน)</div>
+      <div class="setup-tab" id="tab-online" onclick="switchSetupMode('online')">🌐 เล่นออนไลน์กับเพื่อน</div>
+    </div>
+
+    <!-- Local Setup -->
+    <div id="local-setup-pane">
+      <div style="margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-weight:700;">จำนวนผู้เล่น:</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-dark" onclick="setPlayerCount(2)">2 คน</button>
+          <button class="btn btn-dark" onclick="setPlayerCount(3)">3 คน</button>
+          <button class="btn btn-dark" onclick="setPlayerCount(4)">4 คน</button>
+          <button class="btn btn-dark" onclick="setPlayerCount(5)">5 คน</button>
+        </div>
+      </div>
+      <div id="setup-players-container"></div>
+      <button class="btn btn-green" style="width:100%; justify-content:center; font-size:1.05rem; margin-top:10px; padding:12px;" onclick="startLocalGame()">
+        🚀 เริ่มเกม (ทอยเต๋าหาคนเริ่มก่อน + แจกโฉนด 3 ใบ)
+      </button>
+    </div>
+
+    <!-- Online Setup -->
+    <div id="online-setup-pane" style="display:none;">
+      <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155; margin-bottom:10px;">
+        <label style="font-size:0.85rem; color:#cbd5e1; display:block; margin-bottom:4px;">ชื่อเล่นของคุณ:</label>
+        <input type="text" id="online-my-name" value="เศรษฐีมือใหม่" style="width:100%; background:#1e293b; border:1px solid #64748b; color:#fff; padding:8px; border-radius:6px;">
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+        <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155;">
+          <div style="font-weight:700; color:#4ade80; margin-bottom:6px;">สร้างห้องใหม่ (หัวหน้าห้อง)</div>
+          <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="createOnlineRoom()">➕ สร้างห้องออนไลน์</button>
+        </div>
+        <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155;">
+          <div style="font-weight:700; color:#38bdf8; margin-bottom:6px;">เข้าร่วมห้องเพื่อน</div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="join-room-code" placeholder="รหัส 5 ตัว" maxlength="5" style="width:100%; text-transform:uppercase; background:#1e293b; border:1px solid #64748b; color:#fff; padding:6px 8px; border-radius:6px; font-weight:700;">
+            <button class="btn btn-blue" onclick="joinOnlineRoom()">เข้า</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="online-lobby-box" style="display:none; background:#0f172a; padding:12px; border-radius:10px; border:2px solid var(--board-yellow);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span>รหัสห้อง: <strong id="lobby-room-id" style="color:var(--board-yellow); font-size:1.2rem;">-----</strong></span>
+          <button class="btn btn-yellow" style="padding:5px 10px; font-size:0.82rem;" onclick="copyInviteLink()">🔗 คัดลอกลิงก์ชวนเพื่อน</button>
+        </div>
+        <div id="lobby-players-list" style="margin-bottom:10px; font-size:0.9rem;"></div>
+        <button class="btn btn-green" id="btn-start-online" style="width:100%; justify-content:center; display:none;" onclick="hostStartOnlineGame()">🚀 เริ่มเกมออนไลน์ทันที</button>
+        <div id="guest-wait-msg" style="text-align:center; color:#fde047; font-size:0.88rem; display:none;">⏳ รอหัวหน้าห้องกดเริ่มเกม...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dynamic Event / Action Modal -->
+<div class="modal-backdrop" id="action-modal">
+  <div class="modal-box" id="action-modal-content"></div>
+</div>
+
+<!-- Manage Assets Modal -->
+<div class="modal-backdrop" id="manage-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span>🏠 จัดการโฉนด &amp; สร้างบ้าน/โรงแรม</span>
+      <button class="btn btn-dark" style="padding:4px 10px;" onclick="closeManageModal()">✕ ปิด</button>
+    </div>
+    <div id="manage-modal-body"></div>
+  </div>
+</div>
+
+<!-- Rules Modal -->
+<div class="modal-backdrop" id="rules-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span>📜 กติกา ซุปเปอร์เศรษฐี (ฉบับปรับปรุง)</span>
+      <button class="btn btn-dark" style="padding:4px 10px;" onclick="closeRulesModal()">✕ ปิด</button>
+    </div>
+    <div style="font-size:0.9rem; line-height:1.55; color:#e2e8f0; display:flex; flex-direction:column; gap:8px;">
+      <div><strong>1. เริ่มเกม &amp; สุ่มโฉนด:</strong> ผู้เล่นทุกคนได้รับเงินตั้งต้น <strong>15,000 บาท</strong> และสุ่มรับ <strong>โฉนดว่างคนละ 3 ใบ</strong> (ยังไม่มีบ้าน/โรงแรม) จากนั้นทอยลูกเต๋า 2 ลูก ผู้ที่ได้แต้มสูงสุดได้เริ่มเดินก่อน</div>
+      <div><strong>2. การซื้อที่ดิน &amp; สร้างบ้าน:</strong> เมื่อตกที่ดินว่าง สามารถซื้อตามราคาหน้าช่อง และ <strong>ซื้อบ้าน 1 หลังได้ทันที</strong> จากนั้นซื้อเพิ่มได้อีกคราวละ 1 หลังเมื่อ <strong>เดินครบ 1 รอบ</strong> หรือ <strong>เดินมาหยุด ณ ที่ดินของตนอีก</strong> (สูงสุด 4 หลัง แล้วจึงซื้อโรงแรม 1 หลัง)</div>
+      <div><strong>3. สถานที่ห้ามสร้างบ้าน/โรงแรม:</strong> <em>การไฟฟ้า, การประปา, รร.เซนทรัล, รร.การ์เด้น, รร.เอมเมอรัล, รร.แกรนด์จอมเทียน, โนโวเทล</em> เก็บค่าเช่าตามโฉนดแต่สร้างบ้านเพิ่มไม่ได้</div>
+      <div><strong>4. การเปิดประมูล:</strong> หากไม่ซื้อที่ดินว่าง สามารถเปิดประมูลให้นายธนาคารเริ่มประมูลแข่งขันกันได้</div>
+      <div><strong>5. การซื้อต่อทรัพย์สิน:</strong> เมื่อเดินตกที่ดินของผู้เล่นอื่น หลังจ่ายค่าเช่าแล้ว สามารถเลือก <strong>ซื้อต่อ</strong> ได้ในราคาที่ดินรวมมูลค่าบ้านและโรงแรมทั้งหมดที่มีอยู่</div>
+      <div><strong>6. การขายขาดคืนธนาคาร (ไม่มีจำนอง):</strong> หากต้องการเงินสด สามารถขายบ้าน/โรงแรมครึ่งราคา และ <strong>ขายขาดโฉนดคืนธนาคาร 50%</strong> โดยโฉนดจะกลับไปอยู่ที่ธนาคารให้คนอื่นซื้อได้ใหม่</div>
+      <div><strong>7. คุก &amp; เงินเดือน:</strong> เดินผ่านจุดเริ่มต้นรับเงินเดือน <strong>2,000 บาท</strong> / ทอยเบิ้ลได้เดินต่อ (เบิ้ล 3 ครั้งติดเข้าคุก) / เมื่ออยู่ในคุกต้องเสียค่าปรับ <strong>500 บาทก่อนทอยลูกเต๋า</strong> (ส่วนการเดินตกช่องเข้าคุกเป็นการแวะพัก ไม่ติดคุก)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== SOUND ENGINE ====================
+let audioCtx = null;
+let soundEnabled = true;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioCtx = new AudioContext();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+}
+
+const SFX = {
+  playTone(freq, type = 'sine', duration = 0.12, delay = 0) {
+    if (!soundEnabled) return;
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    } catch (e) {}
+  },
+  dice() {
+    for (let i = 0; i < 5; i++) this.playTone(220 + Math.random() * 260, 'triangle', 0.06, i * 0.06);
+  },
+  step() {
+    this.playTone(520, 'sine', 0.06, 0);
+  },
+  coin() {
+    this.playTone(987, 'sine', 0.1, 0);
+    this.playTone(1318, 'sine', 0.2, 0.08);
+  },
+  build() {
+    this.playTone(330, 'square', 0.08, 0);
+    this.playTone(440, 'square', 0.08, 0.08);
+    this.playTone(660, 'square', 0.14, 0.16);
+  },
+  alert() {
+    this.playTone(240, 'sawtooth', 0.18, 0);
+    this.playTone(190, 'sawtooth', 0.24, 0.16);
+  },
+  win() {
+    [523, 659, 784, 1046].forEach((f, idx) => this.playTone(f, 'triangle', 0.18, idx * 0.12));
+  }
+};
+
+// ==================== BOARD DATA (EXACT 40 SPACES) ====================
+const BOARD_SPACES = [
+  { id: 0,  type: 'start',   name: 'จุดเริ่มต้นรับเงิน 2000 บาท', short: 'จุดเริ่มต้น', sub: 'รับเงิน 2000 บาท' },
+  { id: 1,  type: 'prop',    num: 1,  name: 'เลข 1 กรุงเทพ', group: '#b91c1c', price: 600,  rent: [60, 300, 900, 1800, 2800, 4200], houseCost: 500, art: 'bangkok' },
+  { id: 2,  type: 'chest',   name: 'หีบสมบัติ', group: '#db2777', art: 'chest' },
+  { id: 3,  type: 'prop',    num: 2,  name: 'เลข 2 นครปฐม', group: '#b91c1c', price: 600,  rent: [60, 300, 900, 1800, 2800, 4200], houseCost: 500, art: 'nakhonpathom' },
+  { id: 4,  type: 'special', num: 3,  name: 'เลข 3 รร.เซนทรัล', group: '#1d4ed8', price: 2000, rent: [400], art: 'hotel' },
+  { id: 5,  type: 'special', num: 4,  name: 'เลข 4 รร.การ์เด้น', group: '#1d4ed8', price: 2000, rent: [400], art: 'hotel' },
+  { id: 6,  type: 'prop',    num: 5,  name: 'เลข 5 ตลาด อตก', group: '#047857', price: 1000, rent: [100, 450, 1200, 2400, 3600, 5000], houseCost: 500, art: 'market' },
+  { id: 7,  type: 'destiny', name: 'ประตูดวง', group: '#d97706', art: 'destiny' },
+  { id: 8,  type: 'prop',    num: 6,  name: 'เลข 6 เยาวราช', group: '#047857', price: 1000, rent: [100, 450, 1200, 2400, 3600, 5000], houseCost: 500, art: 'chinatown' },
+  { id: 9,  type: 'prop',    num: 7,  name: 'เลข 7 จันทบุรี', group: '#047857', price: 1200, rent: [120, 500, 1400, 2800, 4000, 5600], houseCost: 500, art: 'chanthaburi' },
+  { id: 10, type: 'jail',    name: 'เข้าคุก', short: 'เข้าคุก', sub: '(แวะพัก / คุก)' },
+  { id: 11, type: 'prop',    num: 8,  name: 'เลข 8 กาญจนบุรี', group: '#7c3aed', price: 1400, rent: [140, 600, 1600, 3200, 4500, 6200], houseCost: 1000, art: 'kanchanaburi' },
+  { id: 12, type: 'special', num: 9,  name: 'เลข 9 การไฟฟ้า', group: '#0284c7', price: 1500, rent: [350], art: 'electric' },
+  { id: 13, type: 'prop',    num: 10, name: 'เลข 10 ระยอง', group: '#7c3aed', price: 1400, rent: [140, 600, 1600, 3200, 4500, 6200], houseCost: 1000, art: 'beach' },
+  { id: 14, type: 'prop',    num: 11, name: 'เลข 11 สุโขทัย', group: '#7c3aed', price: 1600, rent: [160, 700, 1800, 3600, 5000, 6800], houseCost: 1000, art: 'sukhothai' },
+  { id: 15, type: 'special', num: 12, name: 'เลข 12 รร.เอมเมอรัล', group: '#1d4ed8', price: 2000, rent: [400], art: 'hotel' },
+  { id: 16, type: 'prop',    num: 13, name: 'เลข 13 ภูเก็ต', group: '#c2410c', price: 1800, rent: [180, 800, 2000, 4000, 5600, 7500], houseCost: 1000, art: 'beach' },
+  { id: 17, type: 'chest',   name: 'หีบสมบัติ', group: '#db2777', art: 'chest' },
+  { id: 18, type: 'prop',    num: 14, name: 'เลข 14 สุราษฎร์ธานี', group: '#c2410c', price: 1800, rent: [180, 800, 2000, 4000, 5600, 7500], houseCost: 1000, art: 'island' },
+  { id: 19, type: 'prop',    num: 15, name: 'เลข 15 สงขลา', group: '#c2410c', price: 2000, rent: [200, 900, 2200, 4400, 6200, 8200], houseCost: 1000, art: 'songkhla' },
+  { id: 20, type: 'rest',    name: 'แวะพัก', short: 'แวะพัก', sub: 'พักผ่อนตามสบาย' },
+  { id: 21, type: 'prop',    num: 16, name: 'เลข 16 เพชรบุรี', group: '#be123c', price: 2200, rent: [220, 1000, 2500, 5000, 7000, 9000], houseCost: 1500, art: 'phetchaburi' },
+  { id: 22, type: 'destiny', name: 'ประตูดวง', group: '#d97706', art: 'destiny' },
+  { id: 23, type: 'prop',    num: 17, name: 'เลข 17 เชียงใหม่', group: '#be123c', price: 2200, rent: [220, 1000, 2500, 5000, 7000, 9000], houseCost: 1500, art: 'chiangmai' },
+  { id: 24, type: 'prop',    num: 18, name: 'เลข 18 เชียงราย', group: '#be123c', price: 2400, rent: [240, 1100, 2800, 5500, 7600, 9800], houseCost: 1500, art: 'chiangmai' },
+  { id: 25, type: 'special', num: 19, name: 'เลข 19 รร.แกรนด์จอมเทียน', group: '#1d4ed8', price: 2000, rent: [400], art: 'hotel' },
+  { id: 26, type: 'prop',    num: 20, name: 'เลข 20 แม่ฮ่องสอน', group: '#0f766e', price: 2600, rent: [260, 1200, 3000, 6000, 8200, 10500], houseCost: 1500, art: 'mountain' },
+  { id: 27, type: 'prop',    num: 21, name: 'เลข 21 ลำปาง', group: '#0f766e', price: 2600, rent: [260, 1200, 3000, 6000, 8200, 10500], houseCost: 1500, art: 'lampang' },
+  { id: 28, type: 'special', num: 22, name: 'เลข 22 การประปา', group: '#0284c7', price: 1500, rent: [350], art: 'water' },
+  { id: 29, type: 'prop',    num: 23, name: 'เลข 23 โคราช', group: '#0f766e', price: 2800, rent: [280, 1300, 3300, 6500, 8800, 11200], houseCost: 1500, art: 'korat' },
+  { id: 30, type: 'gotojail',name: 'ไปเข้าคุก', short: 'ไปเข้าคุก!', sub: 'ตรงไปเข้าคุกทันที' },
+  { id: 31, type: 'prop',    num: 24, name: 'เลข 24 ดรีมเวิล์ด', group: '#4338ca', price: 3000, rent: [300, 1400, 3600, 7200, 9600, 12200], houseCost: 2000, art: 'dreamworld' },
+  { id: 32, type: 'prop',    num: 25, name: 'เลข 25 สุรินทร์', group: '#4338ca', price: 3000, rent: [300, 1400, 3600, 7200, 9600, 12200], houseCost: 2000, art: 'elephant' },
+  { id: 33, type: 'chest',   name: 'หีบสมบัติ', group: '#db2777', art: 'chest' },
+  { id: 34, type: 'prop',    num: 26, name: 'เลข 26 อุบลราชธานี', group: '#4338ca', price: 3200, rent: [320, 1500, 3900, 7800, 10400, 13000], houseCost: 2000, art: 'ubon' },
+  { id: 35, type: 'special', num: 27, name: 'เลข 27 โนโวเทล', group: '#1d4ed8', price: 2000, rent: [400], art: 'hotel' },
+  { id: 36, type: 'destiny', name: 'ประตูดวง', group: '#d97706', art: 'destiny' },
+  { id: 37, type: 'prop',    num: 28, name: 'เลข 28 ดอนเมือง', group: '#991b1b', price: 3500, rent: [380, 1700, 4400, 8800, 11800, 14800], houseCost: 2000, art: 'airport' },
+  { id: 38, type: 'tax',     name: 'จ่ายภาษี 2000', group: '#334155', amount: 2000, art: 'tax' },
+  { id: 39, type: 'prop',    num: 29, name: 'เลข 29 เสาชิงช้า', group: '#991b1b', price: 4000, rent: [450, 2000, 5000, 10000, 13500, 17000], houseCost: 2000, art: 'swing' }
+];
+
+// Cards (Drawn from top, placed back at bottom)
+let DESTINY_CARDS = [
+  { text: 'ถูกรางวัลสลากกินแบ่งรัฐบาล! รับเงินจากธนาคาร 2,500 บาท', type: 'money', amount: 2500 },
+  { text: 'เดินหน้าไปที่ "จุดเริ่มต้นรับเงิน 2000 บาท" ทันที', type: 'move', target: 0, collectStart: true },
+  { text: 'ขับรถฝ่าไฟแดง! ไปเข้าคุกทันที (ไม่ผ่านจุดเริ่มต้น)', type: 'jail' },
+  { text: 'รับเงินปันผลหุ้นประจำปี รับเงิน 1,500 บาท', type: 'money', amount: 1500 },
+  { text: 'เดินหน้าไปที่ "เลข 29 เสาชิงช้า"', type: 'move', target: 39, collectStart: true },
+  { text: 'ซ่อมแซมบ้านและโรงแรม จ่ายค่าบำรุงหลังละ 250 บาท และโรงแรมละ 1,000 บาท', type: 'repair', house: 250, hotel: 1000 },
+  { text: 'ถอยหลัง 3 ช่อง', type: 'rel', step: -3 },
+  { text: 'เดินหน้าไปที่ "เลข 13 ภูเก็ต"', type: 'move', target: 16, collectStart: true },
+  { text: 'ธนาคารจ่ายดอกเบี้ยเงินฝาก รับเงิน 1,000 บาท', type: 'money', amount: 1000 },
+  { text: 'ทำกระเป๋าสตางค์หล่น เสียเงิน 800 บาท', type: 'money', amount: -800 }
+];
+
+let CHEST_CARDS = [
+  { text: 'เปิดหีบสมบัติพบทองคำแท่ง! รับเงิน 3,000 บาท', type: 'money', amount: 3000 },
+  { text: 'จ่ายค่ารักษาพยาบาล จ่ายเงิน 1,000 บาท', type: 'money', amount: -1000 },
+  { text: 'วันเกิดของคุณ! ผู้เล่นทุกคนมอบของขวัญให้คุณคนละ 300 บาท', type: 'from_players', amount: 300 },
+  { text: 'ได้รับมรดกจากคุณปู่ รับเงิน 2,000 บาท', type: 'money', amount: 2000 },
+  { text: 'จ่ายค่าเล่าเรียนบุตร เสียเงิน 1,200 บาท', type: 'money', amount: -1200 },
+  { text: 'ขายของเก่าได้กำไร รับเงิน 1,200 บาท', type: 'money', amount: 1200 },
+  { text: 'ถูกจับข้อหาเลี่ยงภาษี! ไปเข้าคุกทันที', type: 'jail' },
+  { text: 'เดินหน้าไปที่ "เลข 1 กรุงเทพ"', type: 'move', target: 1, collectStart: true },
+  { text: 'รับเงินคืนภาษีประจำปี รับเงิน 1,000 บาท', type: 'money', amount: 1000 },
+  { text: 'บริจาคเงินการกุศล จ่ายเงิน 500 บาท', type: 'money', amount: -500 }
+];
+
+const PLAYER_COLORS = [
+  { name: 'สีแดง', hex: '#ef4444' },
+  { name: 'สีน้ำเงิน', hex: '#2563eb' },
+  { name: 'สีเขียว', hex: '#16a34a' },
+  { name: 'สีเหลืองทอง', hex: '#eab308' },
+  { name: 'สีม่วง', hex: '#9333ea' }
+];
+
+// ==================== GAME STATE ====================
+let state = {
+  mode: 'local', // 'local' | 'online'
+  phase: 'setup', // 'setup' | 'rolloff' | 'playing' | 'gameover'
+  players: [],
+  currentTurn: 0,
+  dice: [1, 1],
+  doublesCount: 0,
+  hasRolledThisTurn: false,
+  canRollAgain: false,
+  builtThisTurn: false,
+  properties: {}, // spaceId -> { owner: playerIndex, houses: 0..5 }
+  rolloffCandidates: [],
+  rolloffScores: {},
+  logs: []
+};
+
+// ==================== SVG RETRO ILLUSTRATIONS ====================
+function getTileArtSVG(art, groupColor) {
+  switch (art) {
+    case 'bangkok':
+    case 'swing':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fde68a"/><circle cx="75" cy="20" r="10" fill="#f97316"/><path d="M25 75 L35 18 L65 18 L75 75" stroke="#dc2626" stroke-width="6" fill="none"/><rect x="28" y="15" width="44" height="6" fill="#b91c1c"/><rect x="0" y="72" width="100" height="8" fill="#15803d"/></svg>`;
+    case 'nakhonpathom':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#bae6fd"/><path d="M50 10 L68 55 L32 55 Z" fill="#f59e0b"/><rect x="25" y="55" width="50" height="18" fill="#d97706"/><rect x="0" y="72" width="100" height="8" fill="#16a34a"/></svg>`;
+    case 'hotel':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#dbeafe"/><rect x="22" y="14" width="56" height="60" fill="#475569"/><rect x="30" y="22" width="10" height="8" fill="#fde047"/><rect x="45" y="22" width="10" height="8" fill="#fde047"/><rect x="60" y="22" width="10" height="8" fill="#fde047"/><rect x="30" y="36" width="10" height="8" fill="#fde047"/><rect x="45" y="36" width="10" height="8" fill="#fde047"/><rect x="60" y="36" width="10" height="8" fill="#fde047"/><rect x="42" y="56" width="16" height="18" fill="#dc2626"/></svg>`;
+    case 'market':
+    case 'chinatown':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fef3c7"/><polygon points="10,35 50,15 90,35" fill="#dc2626"/><rect x="18" y="35" width="64" height="38" fill="#fbbf24"/><circle cx="35" cy="55" r="8" fill="#ea580c"/><circle cx="52" cy="55" r="8" fill="#16a34a"/><circle cx="68" cy="55" r="8" fill="#dc2626"/></svg>`;
+    case 'chanthaburi':
+    case 'ubon':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#dcfce7"/><polygon points="50,18 72,42 50,66 28,42" fill="#06b6d4" stroke="#0e7490" stroke-width="3"/><polygon points="50,26 63,42 50,58 37,42" fill="#67e8f9"/></svg>`;
+    case 'kanchanaburi':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#bae6fd"/><rect x="0" y="55" width="100" height="25" fill="#0284c7"/><path d="M5 55 Q25 32 50 55 Q75 32 95 55" stroke="#1e293b" stroke-width="5" fill="none"/></svg>`;
+    case 'electric':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fef9c3"/><polygon points="55,10 28,45 48,45 40,72 72,36 52,36" fill="#eab308" stroke="#854d0e" stroke-width="2.5"/></svg>`;
+    case 'water':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#e0f2fe"/><path d="M50 12 C50 12 26 42 26 56 A24 24 0 0 0 74 56 C74 42 50 12 50 12 Z" fill="#0284c7"/></svg>`;
+    case 'beach':
+    case 'island':
+    case 'songkhla':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="45" fill="#7dd3fc"/><rect y="45" width="100" height="18" fill="#0284c7"/><rect y="63" width="100" height="17" fill="#fde047"/><circle cx="76" cy="20" r="9" fill="#facc15"/><path d="M25 65 Q28 40 20 26" stroke="#78350f" stroke-width="4" fill="none"/><ellipse cx="20" cy="26" rx="14" ry="5" fill="#16a34a"/></svg>`;
+    case 'sukhothai':
+    case 'phetchaburi':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fed7aa"/><rect x="36" y="20" width="28" height="52" rx="12" fill="#9a3412"/><rect x="20" y="65" width="60" height="10" fill="#7c2d12"/></svg>`;
+    case 'chiangmai':
+    case 'mountain':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#bae6fd"/><polygon points="10,75 42,24 72,75" fill="#15803d"/><polygon points="40,75 70,18 98,75" fill="#166534"/><polygon points="50,18 60,34 40,34" fill="#f59e0b"/></svg>`;
+    case 'lampang':
+    case 'elephant':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fef3c7"/><ellipse cx="52" cy="46" rx="22" ry="16" fill="#64748b"/><circle cx="32" cy="40" r="11" fill="#64748b"/><path d="M22 42 Q15 54 22 60" stroke="#64748b" stroke-width="5" fill="none"/><rect x="38" y="56" width="7" height="16" fill="#475569"/><rect x="58" y="56" width="7" height="16" fill="#475569"/></svg>`;
+    case 'korat':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fee2e2"/><rect x="38" y="45" width="24" height="30" fill="#78350f"/><circle cx="50" cy="30" r="10" fill="#1e293b"/><polygon points="42,38 58,38 55,52 45,52" fill="#dc2626"/></svg>`;
+    case 'dreamworld':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#f3e8ff"/><rect x="26" y="34" width="48" height="40" fill="#ec4899"/><polygon points="24,34 34,14 44,34" fill="#3b82f6"/><polygon points="56,34 66,14 76,34" fill="#3b82f6"/><polygon points="40,30 50,8 60,30" fill="#eab308"/></svg>`;
+    case 'airport':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#e0f2fe"/><polygon points="15,48 85,32 72,46 85,54 15,48" fill="#2563eb"/><polygon points="42,42 56,22 62,40" fill="#1d4ed8"/></svg>`;
+    case 'chest':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fce7f3"/><rect x="22" y="34" width="56" height="34" rx="4" fill="#b45309" stroke="#451a03" stroke-width="2.5"/><path d="M22 34 Q50 14 78 34" fill="#d97706" stroke="#451a03" stroke-width="2.5"/><circle cx="50" cy="46" r="6" fill="#fde047"/></svg>`;
+    case 'destiny':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#fef9c3"/><path d="M24 72 L24 30 Q50 8 76 30 L76 72" fill="none" stroke="#dc2626" stroke-width="7"/><polygon points="50,10 62,24 38,24" fill="#f59e0b"/></svg>`;
+    case 'tax':
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#f1f5f9"/><circle cx="50" cy="40" r="24" fill="#dc2626"/><text x="50" y="48" text-anchor="middle" fill="#fff" font-size="24" font-weight="bold">฿</text></svg>`;
+    default:
+      return `<svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#e2e8f0"/></svg>`;
+  }
+}
+
+function getPawnSVG(colorHex, num) {
+  return `
+    <svg viewBox="0 0 36 42" width="28" height="32">
+      <path d="M7 38 L12 18 Q18 14 24 18 L29 38 Z" fill="${colorHex}" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="18" cy="11" r="8.5" fill="${colorHex}" stroke="#ffffff" stroke-width="3"/>
+      <text x="18" y="32" text-anchor="middle" fill="#ffffff" font-family="Chakra Petch, sans-serif" font-size="13" font-weight="800" stroke="#000" stroke-width="0.8">${num}</text>
+    </svg>
+  `;
+}
+
+// ==================== BOARD RENDERING ====================
+// Clockwise mapping on 11x11 CSS grid (1-indexed)
+// Bottom-Right (row 11, col 11) = 0 -> Bottom-Left (row 11, col 1) = 10 -> Top-Left (row 1, col 1) = 20 -> Top-Right (row 1, col 11) = 30
+function getGridCoords(index) {
+  if (index === 0) return { row: 11, col: 11 };
+  if (index > 0 && index < 10) return { row: 11, col: 11 - index };
+  if (index === 10) return { row: 11, col: 1 };
+  if (index > 10 && index < 20) return { row: 11 - (index - 10), col: 1 };
+  if (index === 20) return { row: 1, col: 1 };
+  if (index > 20 && index < 30) return { row: 1, col: 1 + (index - 20) };
+  if (index === 30) return { row: 1, col: 11 };
+  return { row: 1 + (index - 30), col: 11 };
+}
+
+function buildBoard() {
+  const grid = document.getElementById('board-grid');
+  // Remove existing tiles while keeping .board-center
+  grid.querySelectorAll('.tile').forEach(el => el.remove());
+
+  BOARD_SPACES.forEach((space, idx) => {
+    const coords = getGridCoords(idx);
+    const tile = document.createElement('div');
+    tile.className = 'tile' + (['start', 'jail', 'rest', 'gotojail'].includes(space.type) ? ' corner' : '');
+    tile.id = `tile-${idx}`;
+    tile.style.gridRow = coords.row;
+    tile.style.gridColumn = coords.col;
+    tile.onclick = () => inspectTile(idx);
+
+    if (tile.classList.contains('corner')) {
+      let icon = '🏁';
+      if (space.type === 'start') icon = '💵➡️';
+      if (space.type === 'jail') icon = '⛓️';
+      if (space.type === 'rest') icon = '🏖️';
+      if (space.type === 'gotojail') icon = '🚓';
+      tile.innerHTML = `
+        <div style="font-size:clamp(14px,1.8vh,22px);">${icon}</div>
+        <div class="corner-title">${space.short}</div>
+        <div class="corner-sub">${space.sub}</div>
+      `;
+    } else {
+      const priceLabel = space.price ? `${space.price.toLocaleString()}` : (space.amount ? `-${space.amount}` : 'เปิดบัตร');
+      tile.innerHTML = `
+        <div class="tile-header" style="background:${space.group || '#334155'};" title="${space.name}">${space.name}</div>
+        <div class="buildings-row" id="buildings-${idx}"></div>
+        <div class="tile-art">${getTileArtSVG(space.art, space.group)}</div>
+        <div class="owner-bar" id="owner-bar-${idx}"></div>
+        <div class="tile-price">${priceLabel}</div>
+      `;
+    }
+    grid.appendChild(tile);
+  });
+
+  renderDice([1, 1]);
+}
+
+function updateBoardVisuals() {
+  BOARD_SPACES.forEach((space, idx) => {
+    const ownerBar = document.getElementById(`owner-bar-${idx}`);
+    const buildingsRow = document.getElementById(`buildings-${idx}`);
+    if (!ownerBar || !buildingsRow) return;
+
+    const prop = state.properties[idx];
+    if (prop && prop.owner !== null && prop.owner !== undefined && state.players[prop.owner]) {
+      ownerBar.style.display = 'block';
+      ownerBar.style.background = state.players[prop.owner].color;
+      buildingsRow.innerHTML = '';
+      if (prop.houses === 5) {
+        buildingsRow.innerHTML = `<div class="hotel-icon">H</div>`;
+      } else if (prop.houses > 0) {
+        for (let i = 0; i < prop.houses; i++) {
+          buildingsRow.innerHTML += `<div class="house-icon"></div>`;
+        }
+      }
+    } else {
+      ownerBar.style.display = 'none';
+      buildingsRow.innerHTML = '';
+    }
+  });
+
+  renderPawns();
+}
+
+function renderPawns() {
+  const layer = document.getElementById('pawns-layer');
+  const container = document.getElementById('board-container');
+  if (!layer || !container) return;
+  layer.innerHTML = '';
+
+  const cRect = container.getBoundingClientRect();
+  if (cRect.width === 0) return;
+
+  // Group players by position to offset overlapping pawns
+  const posGroups = {};
+  state.players.forEach((p, idx) => {
+    if (p.bankrupt) return;
+    if (!posGroups[p.pos]) posGroups[p.pos] = [];
+    posGroups[p.pos].push({ p, idx });
+  });
+
+  const offsets = [
+    [0, 0],
+    [-11, -9],
+    [11, -9],
+    [-11, 10],
+    [11, 10]
+  ];
+
+  Object.keys(posGroups).forEach(posKey => {
+    const tile = document.getElementById(`tile-${posKey}`);
+    if (!tile) return;
+    const tRect = tile.getBoundingClientRect();
+    const centerX = (tRect.left - cRect.left) + tRect.width / 2;
+    const centerY = (tRect.top - cRect.top) + tRect.height / 2;
+
+    const group = posGroups[posKey];
+    group.forEach((item, gIdx) => {
+      const [ox, oy] = group.length === 1 ? [0, 0] : offsets[gIdx % offsets.length];
+      const pawn = document.createElement('div');
+      pawn.className = 'pawn-token' + (item.idx === state.currentTurn && state.phase === 'playing' ? ' active-pawn' : '');
+      pawn.style.left = `${centerX + ox}px`;
+      pawn.style.top = `${centerY + oy}px`;
+      pawn.innerHTML = getPawnSVG(item.p.color, item.idx + 1);
+      pawn.title = `${item.p.name} (${item.p.money.toLocaleString()} บาท)`;
+      layer.appendChild(pawn);
+    });
+  });
+}
+
+window.addEventListener('resize', () => {
+  if (state.players.length > 0) renderPawns();
+});
+
+// ==================== DICE RENDERING ====================
+function renderDice(vals) {
+  const pipMap = {
+    1: [4],
+    2: [0, 8],
+    3: [0, 4, 8],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8]
+  };
+  [1, 2].forEach((dieNum, i) => {
+    const el = document.getElementById(`die-${dieNum}`);
+    const val = vals[i] || 1;
+    el.innerHTML = '';
+    for (let cell = 0; cell < 9; cell++) {
+      const dot = document.createElement('div');
+      if (pipMap[val].includes(cell)) {
+        dot.className = 'pip' + (val === 1 ? ' red' : '');
+      }
+      el.appendChild(dot);
+    }
+  });
+  document.getElementById('dice-sum-text').textContent = `แต้มรวม: ${vals[0] + vals[1]}${vals[0] === vals[1] ? ' (เบิ้ล!)' : ''}`;
+}
+
+// ==================== SETUP & LOBBY ====================
+let setupCount = 3;
+
+function switchSetupMode(mode) {
+  document.getElementById('tab-local').classList.toggle('active', mode === 'local');
+  document.getElementById('tab-online').classList.toggle('active', mode === 'online');
+  document.getElementById('local-setup-pane').style.display = mode === 'local' ? 'block' : 'none';
+  document.getElementById('online-setup-pane').style.display = mode === 'online' ? 'block' : 'none';
+}
+
+function setPlayerCount(n) {
+  setupCount = n;
+  renderSetupRows();
+}
+
+function renderSetupRows() {
+  const container = document.getElementById('setup-players-container');
+  container.innerHTML = '';
+  for (let i = 0; i < setupCount; i++) {
+    const row = document.createElement('div');
+    row.className = 'player-setup-row';
+    row.innerHTML = `
+      <div class="color-dot" style="background:${PLAYER_COLORS[i].hex};"></div>
+      <span style="font-weight:700; min-width:54px;">คนที่ ${i + 1}</span>
+      <input type="text" id="setup-name-${i}" value="ผู้เล่น ${i + 1}" maxlength="16">
+      <span style="font-size:0.8rem; color:#94a3b8;">${PLAYER_COLORS[i].name}</span>
+    `;
+    container.appendChild(row);
+  }
+}
+
+function openSetupModal() {
+  document.getElementById('setup-modal').classList.add('open');
+}
+
+function startLocalGame() {
+  initAudio();
+  const players = [];
+  for (let i = 0; i < setupCount; i++) {
+    const rawName = document.getElementById(`setup-name-${i}`).value.trim();
+    players.push({
+      id: i,
+      peerId: 'local',
+      name: rawName || `ผู้เล่น ${i + 1}`,
+      color: PLAYER_COLORS[i].hex,
+      money: 15000,
+      pos: 0,
+      inJail: false,
+      bankrupt: false,
+      passedStartOnce: false
+    });
+  }
+  initializeMatch(players, 'local');
+  document.getElementById('setup-modal').classList.remove('open');
+}
+
+// ==================== INITIALIZE MATCH (3 RANDOM DEEDS + ROLLOFF) ====================
+function initializeMatch(players, mode) {
+  state.mode = mode;
+  state.players = players;
+  state.properties = {};
+  state.logs = [];
+  state.doublesCount = 0;
+  state.hasRolledThisTurn = false;
+  state.canRollAgain = false;
+  state.builtThisTurn = false;
+
+  // Deal 3 random vacant deeds (no houses/hotels) to each player
+  const buyableIds = BOARD_SPACES.filter(s => s.type === 'prop' || s.type === 'special').map(s => s.id);
+  for (let i = buyableIds.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [buyableIds[i], buyableIds[j]] = [buyableIds[j], buyableIds[i]];
+  }
+
+  const dealtSummary = [];
+  players.forEach((p, pIdx) => {
+    const deeds = [];
+    for (let k = 0; k < 3; k++) {
+      const spaceId = buyableIds.pop();
+      if (spaceId !== undefined) {
+        state.properties[spaceId] = { owner: pIdx, houses: 0 };
+        deeds.push(BOARD_SPACES[spaceId].name);
+      }
+    }
+    dealtSummary.push({ player: p, deeds });
+  });
+
+  // Setup Roll-off phase to decide who goes first
+  state.phase = 'rolloff';
+  state.rolloffCandidates = players.map((_, i) => i);
+  state.rolloffScores = {};
+  state.currentTurn = state.rolloffCandidates[0];
+
+  addLog('🎉 เริ่มเกม ซุปเปอร์เศรษฐี! แจกเงินตั้งต้นคนละ 15,000 บาท และสุ่มโฉนดคนละ 3 ใบ');
+  dealtSummary.forEach(item => {
+    addLog(`📜 <strong>${item.player.name}</strong> ได้รับโฉนดเริ่มต้น: ${item.deeds.join(', ')}`);
+  });
+  addLog(`🎲 รอบทอยลูกเต๋าหาผู้เริ่มเล่นก่อน — เชิญ <strong>${players[state.currentTurn].name}</strong> ทอยลูกเต๋า!`);
+
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+
+  // Show dealt deeds modal
+  const summaryHTML = dealtSummary.map(item => `
+    <div style="background:#0f172a; border-left:4px solid ${item.player.color}; padding:8px 10px; border-radius:6px; margin-bottom:8px;">
+      <div style="font-weight:700; color:#fde047;">${item.player.name} (เงินสด 15,000 บ.)</div>
+      <div style="font-size:0.86rem; color:#e2e8f0; margin-top:3px;">โฉนดเริ่มต้น: ${item.deeds.join(' • ')}</div>
+    </div>
+  `).join('');
+
+  showActionModal(`
+    <div class="modal-header"><span>🎁 สุ่มแจกโฉนดเริ่มต้นคนละ 3 ใบ!</span></div>
+    <p style="font-size:0.9rem; color:#cbd5e1; margin-top:0;">ทุกคนได้รับเงินสด 15,000 บาท และโฉนดที่ดินว่าง (ยังไม่มีบ้าน/โรงแรม) คนละ 3 ใบเรียบร้อยแล้ว:</p>
+    ${summaryHTML}
+    <p style="font-size:0.9rem; color:#4ade80; font-weight:700;">ขั้นตอนถัดไป: ทอยลูกเต๋า 2 ลูกคนละ 1 ครั้ง ผู้ที่ได้แต้มมากที่สุดจะได้เริ่มเดินก่อน!</p>
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal()">รับทราบ — เริ่มทอยเต๋าหาคนเริ่มก่อน</button>
+  `);
+}
+
+// ==================== TURN & DICE LOGIC ====================
+function isMyTurnOnline() {
+  if (state.mode !== 'online') return true;
+  const curPlayer = state.players[state.currentTurn];
+  return curPlayer && curPlayer.peerId === myPeerId;
+}
+
+function handleRollClick() {
+  if (!isMyTurnOnline()) return;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_ROLL' });
+    return;
+  }
+  executeRoll();
+}
+
+function executeRoll() {
+  const player = state.players[state.currentTurn];
+  if (!player) return;
+
+  // Check jail fine rule before rolling in playing phase
+  if (state.phase === 'playing' && player.inJail && !state.hasRolledThisTurn) {
+    showActionModal(`
+      <div class="modal-header"><span>⛓️ ${player.name} อยู่ในคุก!</span></div>
+      <p style="font-size:0.95rem;">ตามกติกาซุปเปอร์เศรษฐี: เมื่อถึงคราวจะต้องทอยลูกเต๋า <strong>ต้องเสียค่าปรับ 500 บาทก่อนจึงจะทอยเต๋าได้</strong></p>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="payJailFineAndRoll()">💸 จ่ายค่าปรับ 500 บาท &amp; ทอยเต๋า</button>
+        <button class="btn btn-yellow" style="flex:1; justify-content:center;" onclick="closeActionModal(); openManageModal();">🏠 ขายทรัพย์สินหาเงิน</button>
+      </div>
+    `);
+    return;
+  }
+
+  performDiceAnimationAndMove();
+}
+
+function payJailFineAndRoll() {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_PAY_JAIL' });
+    closeActionModal();
+    return;
+  }
+  const player = state.players[state.currentTurn];
+  if (player.money < 500) {
+    SFX.alert();
+    alert('เงินสดไม่พอจ่ายค่าปรับ 500 บาท กรุณาขายบ้านหรือโฉนดคืนธนาคารก่อนครับ');
+    return;
+  }
+  player.money -= 500;
+  player.inJail = false;
+  closeActionModal();
+  addLog(`⛓️ <strong>${player.name}</strong> จ่ายค่าปรับออกจากคุก 500 บาท`);
+  SFX.coin();
+  renderSidebar();
+  performDiceAnimationAndMove();
+}
+
+function performDiceAnimationAndMove() {
+  const shaker = document.getElementById('dice-shaker');
+  shaker.classList.remove('shaking');
+  void shaker.offsetWidth;
+  shaker.classList.add('shaking');
+  SFX.dice();
+
+  const d1 = Math.floor(Math.random() * 6) + 1;
+  const d2 = Math.floor(Math.random() * 6) + 1;
+  state.dice = [d1, d2];
+  renderDice(state.dice);
+
+  const player = state.players[state.currentTurn];
+
+  // ROLLOFF PHASE
+  if (state.phase === 'rolloff') {
+    const sum = d1 + d2;
+    state.rolloffScores[state.currentTurn] = sum;
+    addLog(`🎲 <strong>${player.name}</strong> ทอยได้ ${d1} + ${d2} = <strong>${sum} แต้ม</strong>`);
+
+    const idxInCand = state.rolloffCandidates.indexOf(state.currentTurn);
+    if (idxInCand + 1 < state.rolloffCandidates.length) {
+      state.currentTurn = state.rolloffCandidates[idxInCand + 1];
+      renderSidebar();
+      syncOnlineState();
+    } else {
+      // Evaluate highest rolloff
+      let maxScore = -1;
+      state.rolloffCandidates.forEach(pIdx => {
+        if (state.rolloffScores[pIdx] > maxScore) maxScore = state.rolloffScores[pIdx];
+      });
+      const tied = state.rolloffCandidates.filter(pIdx => state.rolloffScores[pIdx] === maxScore);
+      if (tied.length > 1) {
+        state.rolloffCandidates = tied;
+        state.rolloffScores = {};
+        state.currentTurn = tied[0];
+        addLog(`⚖️ แต้มสูงสุดเสมอกันที่ ${maxScore} แต้ม! ทอยตัดสินเฉพาะผู้ที่เสมอ`);
+        renderSidebar();
+        syncOnlineState();
+      } else {
+        const winnerIdx = tied[0];
+        state.phase = 'playing';
+        state.currentTurn = winnerIdx;
+        state.hasRolledThisTurn = false;
+        state.canRollAgain = false;
+        state.doublesCount = 0;
+        addLog(`🏆 <strong>${state.players[winnerIdx].name}</strong> ได้แต้มสูงสุด (${maxScore} แต้ม) เป็นผู้เริ่มเดินคนแรก!`);
+        SFX.win();
+        renderSidebar();
+        updateBoardVisuals();
+        syncOnlineState();
+      }
+    }
+    return;
+  }
+
+  // PLAYING PHASE
+  const isDouble = d1 === d2;
+  if (isDouble) {
+    state.doublesCount++;
+    if (state.doublesCount >= 3) {
+      SFX.alert();
+      addLog(`🚨 <strong>${player.name}</strong> ทอยเบิ้ล 3 ครั้งติดต่อกัน! ต้องเข้าไปอยู่ในคุกทันที`);
+      sendPlayerToJail(player);
+      state.hasRolledThisTurn = true;
+      state.canRollAgain = false;
+      renderSidebar();
+      syncOnlineState();
+      return;
+    }
+    state.canRollAgain = true;
+    addLog(`🎲 <strong>${player.name}</strong> ทอยได้เบิ้ล (${d1}+${d2} = ${d1 + d2}) ได้สิทธิ์ทอยต่ออีกครั้ง!`);
+  } else {
+    state.canRollAgain = false;
+    state.hasRolledThisTurn = true;
+    addLog(`🎲 <strong>${player.name}</strong> ทอยได้ ${d1} + ${d2} = ${d1 + d2} ช่อง`);
+  }
+
+  movePlayerSteps(state.currentTurn, d1 + d2);
+}
+
+function movePlayerSteps(playerIdx, steps) {
+  const player = state.players[playerIdx];
+  let remaining = steps;
+
+  const stepInterval = setInterval(() => {
+    remaining--;
+    player.pos = (player.pos + 1) % BOARD_SPACES.length;
+    SFX.step();
+
+    // Passing or landing on Start (0)
+    if (player.pos === 0) {
+      player.money += 2000;
+      player.passedStartOnce = true;
+      SFX.coin();
+      addLog(`💵 <strong>${player.name}</strong> ผ่านจุดเริ่มต้น รับเงินเดือน 2,000 บาท!`);
+    }
+
+    renderPawns();
+    renderSidebar();
+
+    if (remaining <= 0) {
+      clearInterval(stepInterval);
+      syncOnlineState();
+      resolveSpaceLanding(playerIdx);
+    }
+  }, 190);
+}
+
+function sendPlayerToJail(player) {
+  player.pos = 10; // ช่องเข้าคุก
+  player.inJail = true;
+  state.canRollAgain = false;
+  state.hasRolledThisTurn = true;
+  updateBoardVisuals();
+}
+
+// ==================== LANDING RESOLUTION ====================
+function resolveSpaceLanding(playerIdx) {
+  const player = state.players[playerIdx];
+  const space = BOARD_SPACES[player.pos];
+
+  if (space.type === 'start' || space.type === 'rest' || space.type === 'jail') {
+    if (space.type === 'jail') {
+      addLog(`👀 <strong>${player.name}</strong> เดินมาหยุดที่ช่อง "เข้าคุก" (เป็นการแวะพัก ไม่ติดคุก)`);
+    } else if (space.type === 'rest') {
+      addLog(`🏖️ <strong>${player.name}</strong> แวะพักผ่อนตามสบาย`);
+    }
+    renderSidebar();
+    syncOnlineState();
+    return;
+  }
+
+  if (space.type === 'gotojail') {
+    SFX.alert();
+    addLog(`🚓 <strong>${player.name}</strong> ตกช่อง "ไปเข้าคุก" ถูกส่งเข้าคุกทันที!`);
+    sendPlayerToJail(player);
+    renderSidebar();
+    syncOnlineState();
+    return;
+  }
+
+  if (space.type === 'tax') {
+    SFX.alert();
+    addLog(`💸 <strong>${player.name}</strong> ตกช่อง "${space.name}" ต้องจ่ายภาษี 2,000 บาท`);
+    chargePlayer(playerIdx, space.amount, null, 'ค่าภาษี');
+    return;
+  }
+
+  if (space.type === 'destiny' || space.type === 'chest') {
+    drawEventCard(playerIdx, space.type);
+    return;
+  }
+
+  if (space.type === 'prop' || space.type === 'special') {
+    const prop = state.properties[space.id];
+    // Unowned
+    if (!prop || prop.owner === null || prop.owner === undefined) {
+      offerBuyOrAuction(playerIdx, space);
+      return;
+    }
+    // Owned by self
+    if (prop.owner === playerIdx) {
+      addLog(`🏡 <strong>${player.name}</strong> กลับมาหยุด ณ ที่ดินของตนเอง (${space.name})`);
+      if (space.type === 'prop' && prop.houses < 5 && !state.builtThisTurn) {
+        offerBuildOnOwnLanding(playerIdx, space, prop);
+      }
+      renderSidebar();
+      syncOnlineState();
+      return;
+    }
+    // Owned by another player -> Pay rent, then offer buyout!
+    const owner = state.players[prop.owner];
+    const rentDue = calculateRent(space, prop);
+    addLog(`💰 <strong>${player.name}</strong> ตกที่ดินของ <strong>${owner.name}</strong> (${space.name}) ต้องจ่ายค่าเช่า ${rentDue.toLocaleString()} บาท`);
+    chargePlayer(playerIdx, rentDue, prop.owner, `ค่าเช่า ${space.name}`, () => {
+      if (!player.bankrupt && !owner.bankrupt) {
+        offerPropertyBuyout(playerIdx, prop.owner, space, prop);
+      }
+    });
+  }
+}
+
+function calculateRent(space, prop) {
+  if (space.type === 'special') return space.rent[0];
+  const level = Math.min(prop.houses || 0, 5);
+  return space.rent[level];
+}
+
+function calculateBuyoutPrice(space, prop) {
+  if (space.type === 'special') return space.price;
+  const h = prop.houses || 0;
+  return space.price + (h * space.houseCost);
+}
+
+// ==================== BUY / AUCTION / BUYOUT / BUILD ====================
+function offerBuyOrAuction(playerIdx, space) {
+  const player = state.players[playerIdx];
+  if (!isMyTurnOnline()) return;
+
+  const canAfford = player.money >= space.price;
+  const canAffordWith1House = space.type === 'prop' && player.money >= (space.price + space.houseCost);
+
+  showActionModal(`
+    <div class="modal-header"><span>📜 ที่ดินว่างพร้อมขาย!</span></div>
+    <div class="deed-preview">
+      <div class="deed-preview-head" style="background:${space.group};">${space.name}</div>
+      <div class="deed-preview-body">
+        <div class="deed-row"><span>ราคาซื้อจากธนาคาร:</span><strong>${space.price.toLocaleString()} บาท</strong></div>
+        <div class="deed-row"><span>ค่าเช่าที่ดินเปล่า:</span><strong>${space.rent[0].toLocaleString()} บาท</strong></div>
+        ${space.type === 'prop' ? `
+          <div class="deed-row"><span>ราคาสร้างบ้านหลังละ:</span><strong>${space.houseCost.toLocaleString()} บาท</strong></div>
+          <div class="deed-row"><span>ค่าเช่าบ้าน 1 / 2 / 3 / 4 หลัง:</span><strong>${space.rent[1]} / ${space.rent[2]} / ${space.rent[3]} / ${space.rent[4]} บ.</strong></div>
+          <div class="deed-row"><span>ค่าเช่าโรงแรม:</span><strong>${space.rent[5].toLocaleString()} บาท</strong></div>
+        ` : `<div class="deed-row"><span>หมายเหตุ:</span><strong>สถานที่พิเศษ (ห้ามสร้างบ้าน/โรงแรม)</strong></div>`}
+      </div>
+    </div>
+    <div style="font-size:0.88rem; color:#fde047; margin-bottom:10px;">เงินสดของคุณ: <strong>${player.money.toLocaleString()} บาท</strong></div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-green" style="justify-content:center;" ${!canAfford ? 'disabled' : ''} onclick="buyProperty(${space.id}, false)">
+        ✅ ซื้อโฉนด (${space.price.toLocaleString()} บาท)
+      </button>
+      ${space.type === 'prop' ? `
+        <button class="btn btn-yellow" style="justify-content:center;" ${!canAffordWith1House ? 'disabled' : ''} onclick="buyProperty(${space.id}, true)">
+          🏠 ซื้อโฉนด + ซื้อบ้าน 1 หลังทันที (${(space.price + space.houseCost).toLocaleString()} บาท)
+        </button>
+      ` : ''}
+      <button class="btn btn-red" style="justify-content:center;" onclick="closeActionModal(); startAuction(${space.id});">
+        🔨 ไม่ซื้อ / เปิดประมูล
+      </button>
+    </div>
+  `);
+}
+
+function buyProperty(spaceId, withOneHouse) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_BUY', spaceId, withOneHouse });
+    closeActionModal();
+    return;
+  }
+  const player = state.players[state.currentTurn];
+  const space = BOARD_SPACES[spaceId];
+  const totalCost = space.price + (withOneHouse ? space.houseCost : 0);
+  if (player.money < totalCost) return;
+
+  player.money -= totalCost;
+  state.properties[spaceId] = { owner: state.currentTurn, houses: withOneHouse ? 1 : 0 };
+  if (withOneHouse) state.builtThisTurn = true;
+
+  SFX.build();
+  addLog(`✅ <strong>${player.name}</strong> ซื้อ <strong>${space.name}</strong>${withOneHouse ? ' พร้อมสร้างบ้าน 1 หลังทันที' : ''} (${totalCost.toLocaleString()} บาท)`);
+  closeActionModal();
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+function offerBuildOnOwnLanding(playerIdx, space, prop) {
+  const player = state.players[playerIdx];
+  if (!isMyTurnOnline() || player.money < space.houseCost) return;
+  const isHotel = prop.houses === 4;
+  const label = isHotel ? 'โรงแรม 1 หลัง' : `บ้านหลังที่ ${prop.houses + 1}`;
+
+  showActionModal(`
+    <div class="modal-header"><span>🏗️ พัฒนาที่ดินของตนเอง</span></div>
+    <p>คุณเดินมาหยุดที่ <strong>${space.name}</strong> อีกครั้ง สามารถสร้าง <strong>${label}</strong> ได้ทันทีในราคา <strong>${space.houseCost.toLocaleString()} บาท</strong></p>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="buildOneUnit(${space.id}); closeActionModal();">🏠 สร้าง ${label}</button>
+      <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="closeActionModal();">ไว้คราวหน้า</button>
+    </div>
+  `);
+}
+
+function offerPropertyBuyout(buyerIdx, ownerIdx, space, prop) {
+  const buyer = state.players[buyerIdx];
+  const owner = state.players[ownerIdx];
+  const buyoutPrice = calculateBuyoutPrice(space, prop);
+  const canAfford = buyer.money >= buyoutPrice;
+
+  let structDesc = 'ที่ดินเปล่า';
+  if (space.type === 'prop') {
+    if (prop.houses === 5) structDesc = 'ที่ดิน + โรงแรม 1 หลัง';
+    else if (prop.houses > 0) structDesc = `ที่ดิน + บ้าน ${prop.houses} หลัง`;
+  }
+
+  if (!isMyTurnOnline()) return;
+
+  showActionModal(`
+    <div class="modal-header"><span>🤝 ข้อเสนอซื้อต่อทรัพย์สิน</span></div>
+    <p style="font-size:0.92rem;">คุณได้จ่ายค่าเช่าให้ <strong>${owner.name}</strong> เรียบร้อยแล้ว ต้องการ <strong>ซื้อต่อ</strong> สถานที่นี้หรือไม่?</p>
+    <div style="background:#0f172a; padding:12px; border-radius:8px; border:1px solid #334155; margin:10px 0;">
+      <div style="font-weight:700; color:#fde047; font-size:1.05rem;">${space.name}</div>
+      <div style="font-size:0.86rem; color:#cbd5e1; margin-top:4px;">สภาพทรัพย์สิน: <strong>${structDesc}</strong></div>
+      <div style="font-size:0.95rem; color:#4ade80; margin-top:6px;">ราคาซื้อต่อรวมสิ่งปลูกสร้าง: <strong>${buyoutPrice.toLocaleString()} บาท</strong></div>
+      <div style="font-size:0.82rem; color:#94a3b8; margin-top:2px;">เงินสดคงเหลือของคุณ: ${buyer.money.toLocaleString()} บาท</div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-yellow" style="flex:1; justify-content:center;" ${!canAfford ? 'disabled' : ''} onclick="executePropertyBuyout(${space.id})">
+        💰 ซื้อต่อ (${buyoutPrice.toLocaleString()} บ.)
+      </button>
+      <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="closeActionModal()">
+        ไม่ซื้อต่อ (จ่ายค่าเช่าอย่างเดียว)
+      </button>
+    </div>
+  `);
+}
+
+function executePropertyBuyout(spaceId) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_BUYOUT', spaceId });
+    closeActionModal();
+    return;
+  }
+  const buyerIdx = state.currentTurn;
+  const buyer = state.players[buyerIdx];
+  const space = BOARD_SPACES[spaceId];
+  const prop = state.properties[spaceId];
+  if (!prop || prop.owner === buyerIdx) return;
+
+  const ownerIdx = prop.owner;
+  const owner = state.players[ownerIdx];
+  const buyoutPrice = calculateBuyoutPrice(space, prop);
+  if (buyer.money < buyoutPrice) return;
+
+  buyer.money -= buyoutPrice;
+  owner.money += buyoutPrice;
+  prop.owner = buyerIdx;
+
+  SFX.coin();
+  addLog(`🤝 <strong>${buyer.name}</strong> ซื้อต่อ <strong>${space.name}</strong> (รวมสิ่งปลูกสร้าง) จาก <strong>${owner.name}</strong> ในราคา ${buyoutPrice.toLocaleString()} บาท!`);
+  closeActionModal();
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+// ==================== AUCTION SYSTEM ====================
+let auctionState = null;
+
+function startAuction(spaceId) {
+  const space = BOARD_SPACES[spaceId];
+  auctionState = {
+    spaceId,
+    highBid: 0,
+    highBidder: null,
+    passed: {}
+  };
+  addLog(`🔨 นายธนาคารเปิดประมูล <strong>${space.name}</strong> (ราคาเริ่มต้นเท่าใดก็ได้)`);
+  renderAuctionModal();
+}
+
+function renderAuctionModal() {
+  if (!auctionState) return;
+  const space = BOARD_SPACES[auctionState.spaceId];
+  const activePlayers = state.players.map((p, idx) => ({ p, idx })).filter(x => !x.p.bankrupt && !auctionState.passed[x.idx]);
+
+  if (activePlayers.length === 0 || (activePlayers.length === 1 && auctionState.highBidder !== null)) {
+    finishAuction();
+    return;
+  }
+
+  const rows = activePlayers.map(({ p, idx }) => {
+    const minBid = auctionState.highBid + 100;
+    const canBid = p.money >= minBid;
+    return `
+      <div style="display:flex; align-items:center; justify-content:space-between; background:#0f172a; padding:8px 10px; border-radius:8px; margin-bottom:6px; border-left:4px solid ${p.color};">
+        <div>
+          <div style="font-weight:700;">${p.name}</div>
+          <div style="font-size:0.78rem; color:#94a3b8;">เงินสด: ${p.money.toLocaleString()} บ.</div>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBid ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${minBid})">+100 (${minBid})</button>
+          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${p.money < auctionState.highBid + 300 ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${auctionState.highBid + 300})">+300</button>
+          <button class="btn btn-dark" style="padding:5px 8px; font-size:0.8rem;" onclick="passAuctionBid(${idx})">ผ่าน</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const leaderText = auctionState.highBidder !== null
+    ? `<strong style="color:#4ade80;">${state.players[auctionState.highBidder].name}</strong> เสนอสูงสุดที่ <strong>${auctionState.highBid.toLocaleString()} บาท</strong>`
+    : 'ยังไม่มีผู้เสนอราคา (เริ่มต้นที่ 100 บาท)';
+
+  showActionModal(`
+    <div class="modal-header"><span>🔨 เปิดประมูล: ${space.name}</span></div>
+    <div style="background:#1e293b; border:1px solid #475569; padding:8px 10px; border-radius:8px; margin-bottom:10px; font-size:0.9rem;">
+      ราคาหน้าโฉนด: ${space.price.toLocaleString()} บ. | สถานะ: ${leaderText}
+    </div>
+    ${rows}
+    <button class="btn btn-red" style="width:100%; justify-content:center; margin-top:8px;" onclick="finishAuction()">ปิดการประมูล</button>
+  `);
+}
+
+function placeAuctionBid(playerIdx, amount) {
+  if (!auctionState) return;
+  auctionState.highBid = amount;
+  auctionState.highBidder = playerIdx;
+  SFX.coin();
+  renderAuctionModal();
+}
+
+function passAuctionBid(playerIdx) {
+  if (!auctionState) return;
+  auctionState.passed[playerIdx] = true;
+  renderAuctionModal();
+}
+
+function finishAuction() {
+  if (!auctionState) return;
+  const space = BOARD_SPACES[auctionState.spaceId];
+  if (auctionState.highBidder !== null && auctionState.highBid > 0) {
+    const winner = state.players[auctionState.highBidder];
+    winner.money -= auctionState.highBid;
+    state.properties[space.id] = { owner: auctionState.highBidder, houses: 0 };
+    SFX.build();
+    addLog(`🔨 <strong>${winner.name}</strong> ชนะการประมูล <strong>${space.name}</strong> ในราคา ${auctionState.highBid.toLocaleString()} บาท!`);
+  } else {
+    addLog(`🔨 ไม่มีผู้ประมูล <strong>${space.name}</strong> โฉนดยังคงอยู่ที่ธนาคาร`);
+  }
+  auctionState = null;
+  closeActionModal();
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+// ==================== CARDS (DESTINY & CHEST) ====================
+function drawEventCard(playerIdx, deckType) {
+  const deck = deckType === 'destiny' ? DESTINY_CARDS : CHEST_CARDS;
+  const card = deck.shift();
+  deck.push(card); // Put back at bottom of deck per rule
+
+  const title = deckType === 'destiny' ? '🏛️ เปิดบัตร ประตูดวง' : '💰 เปิดบัตร หีบสมบัติ';
+  const bg = deckType === 'destiny' ? '#fef9c3' : '#fce7f3';
+  const fg = deckType === 'destiny' ? '#9a3412' : '#9d174d';
+
+  addLog(`${deckType === 'destiny' ? '🏛️' : '💰'} <strong>${state.players[playerIdx].name}</strong> จั่วได้: "${card.text}"`);
+
+  showActionModal(`
+    <div class="modal-header"><span>${title}</span></div>
+    <div style="background:${bg}; color:${fg}; padding:18px; border-radius:12px; border:3px solid ${fg}; font-size:1.05rem; font-weight:700; text-align:center; margin:10px 0;">
+      ${card.text}
+    </div>
+    <div style="font-size:0.8rem; color:#94a3b8; text-align:center; margin-bottom:10px;">(ปฏิบัติตามข้อความแล้วสอดบัตรไว้ส่วนล่างของสำรับ)</div>
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); applyEventCard(${playerIdx}, '${deckType}');">ตกลง</button>
+  `);
+}
+
+function applyEventCard(playerIdx, deckType) {
+  const deck = deckType === 'destiny' ? DESTINY_CARDS : CHEST_CARDS;
+  const card = deck[deck.length - 1]; // Just moved to bottom
+  const player = state.players[playerIdx];
+
+  if (card.type === 'money') {
+    if (card.amount >= 0) {
+      player.money += card.amount;
+      SFX.coin();
+      renderSidebar();
+      syncOnlineState();
+    } else {
+      chargePlayer(playerIdx, Math.abs(card.amount), null, 'ตามคำทำนายบัตร');
+    }
+  } else if (card.type === 'from_players') {
+    let totalCollected = 0;
+    state.players.forEach((other, oIdx) => {
+      if (oIdx !== playerIdx && !other.bankrupt) {
+        const pay = Math.min(other.money, card.amount);
+        other.money -= pay;
+        totalCollected += pay;
+      }
+    });
+    player.money += totalCollected;
+    SFX.coin();
+    renderSidebar();
+    syncOnlineState();
+  } else if (card.type === 'jail') {
+    SFX.alert();
+    sendPlayerToJail(player);
+    renderSidebar();
+    syncOnlineState();
+  } else if (card.type === 'move') {
+    const steps = (card.target - player.pos + BOARD_SPACES.length) % BOARD_SPACES.length;
+    movePlayerSteps(playerIdx, steps === 0 ? BOARD_SPACES.length : steps);
+  } else if (card.type === 'rel') {
+    player.pos = (player.pos + card.step + BOARD_SPACES.length) % BOARD_SPACES.length;
+    updateBoardVisuals();
+    resolveSpaceLanding(playerIdx);
+  } else if (card.type === 'repair') {
+    let totalFee = 0;
+    Object.values(state.properties).forEach(prop => {
+      if (prop.owner === playerIdx) {
+        if (prop.houses === 5) totalFee += card.hotel;
+        else if (prop.houses > 0) totalFee += prop.houses * card.house;
+      }
+    });
+    if (totalFee > 0) {
+      chargePlayer(playerIdx, totalFee, null, 'ค่าซ่อมแซมบ้าน/โรงแรม');
+    } else {
+      addLog(`✅ <strong>${player.name}</strong> ยังไม่มีบ้านหรือโรงแรม จึงไม่ต้องเสียค่าซ่อมแซม`);
+    }
+  }
+}
+
+// ==================== PAYMENT, OUTRIGHT SELL TO BANK & BANKRUPTCY ====================
+function chargePlayer(payerIdx, amount, receiverIdx, reason, onPaidCallback) {
+  const payer = state.players[payerIdx];
+  if (payer.money >= amount) {
+    payer.money -= amount;
+    if (receiverIdx !== null && receiverIdx !== undefined && state.players[receiverIdx]) {
+      state.players[receiverIdx].money += amount;
+    }
+    SFX.coin();
+    renderSidebar();
+    syncOnlineState();
+    if (onPaidCallback) onPaidCallback();
+    return;
+  }
+
+  // Not enough cash -> Check total liquidation value (50% of houses + 50% of deeds)
+  const netWorth = payer.money + getLiquidationValue(payerIdx);
+  if (netWorth < amount) {
+    // Bankrupt!
+    declareBankruptcy(payerIdx, receiverIdx, reason);
+    return;
+  }
+
+  // Must sell buildings/deeds outright back to bank to cover debt
+  showActionModal(`
+    <div class="modal-header"><span>⚠️ เงินสดไม่พอจ่าย (${reason})</span></div>
+    <p><strong>${payer.name}</strong> ต้องจ่ายเงิน <strong>${amount.toLocaleString()} บาท</strong> แต่มีเงินสดเพียง <strong>${payer.money.toLocaleString()} บาท</strong></p>
+    <p style="font-size:0.88rem; color:#fde047;">กรุณาขายบ้าน/โรงแรม หรือขายขาดโฉนดคืนธนาคารให้มีเงินสดอย่างน้อย ${amount.toLocaleString()} บาท</p>
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx === null ? 'null' : receiverIdx}, '${reason}');">
+      🏦 ขายทรัพย์สินคืนธนาคารเพื่อชำระหนี้
+    </button>
+  `);
+}
+
+function getLiquidationValue(playerIdx) {
+  let sum = 0;
+  Object.keys(state.properties).forEach(sId => {
+    const prop = state.properties[sId];
+    if (prop && prop.owner === playerIdx) {
+      const space = BOARD_SPACES[sId];
+      const h = prop.houses || 0;
+      if (space.type === 'prop' && h > 0) {
+        sum += Math.floor((h * space.houseCost) * 0.5);
+      }
+      sum += Math.floor(space.price * 0.5);
+    }
+  });
+  return sum;
+}
+
+function openDebtSettlementModal(payerIdx, amount, receiverIdx, reason) {
+  const payer = state.players[payerIdx];
+  const ownedIds = Object.keys(state.properties).map(Number).filter(id => state.properties[id].owner === payerIdx);
+
+  const itemsHTML = ownedIds.map(id => {
+    const space = BOARD_SPACES[id];
+    const prop = state.properties[id];
+    const hasBuildings = space.type === 'prop' && prop.houses > 0;
+    const sellBuildingRefund = Math.floor((space.houseCost || 0) * 0.5);
+    const sellDeedRefund = Math.floor(space.price * 0.5);
+
+    return `
+      <div class="asset-item">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>${space.name}</strong>
+          <span style="color:#94a3b8; font-size:0.82rem;">${hasBuildings ? (prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${prop.houses} หลัง`) : 'ไม่มีสิ่งปลูกสร้าง'}</span>
+        </div>
+        <div class="asset-actions">
+          ${hasBuildings ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="sellBuildingUnit(${id}); openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx}, '${reason}');">ขายบ้าน/โรงแรมคืน (+${sellBuildingRefund} บ.)</button>` : ''}
+          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${hasBuildings ? 'disabled title="ต้องขายบ้าน/โรงแรมออกก่อน"' : ''} onclick="sellDeedOutright(${id}); openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx}, '${reason}');">
+            ขายขาดโฉนดคืนธนาคาร (+${sellDeedRefund} บ.)
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const canPayNow = payer.money >= amount;
+  showActionModal(`
+    <div class="modal-header"><span>🏦 ชำระหนี้: ${reason}</span></div>
+    <div style="margin-bottom:10px; font-size:0.92rem;">
+      ยอดที่ต้องจ่าย: <strong style="color:#ef4444;">${amount.toLocaleString()} บาท</strong> | เงินสดปัจจุบัน: <strong style="color:#4ade80;">${payer.money.toLocaleString()} บาท</strong>
+    </div>
+    ${itemsHTML}
+    <button class="btn btn-green" style="width:100%; justify-content:center; margin-top:8px;" ${!canPayNow ? 'disabled' : ''} onclick="closeActionModal(); chargePlayer(${payerIdx}, ${amount}, ${receiverIdx}, '${reason}');">
+      ✅ จ่ายเงิน ${amount.toLocaleString()} บาท
+    </button>
+  `);
+}
+
+function declareBankruptcy(payerIdx, receiverIdx, reason) {
+  const payer = state.players[payerIdx];
+  SFX.alert();
+  payer.bankrupt = true;
+  const remainingCash = payer.money;
+  payer.money = 0;
+
+  if (receiverIdx !== null && receiverIdx !== undefined && state.players[receiverIdx]) {
+    state.players[receiverIdx].money += remainingCash;
+  }
+
+  // Return all deeds to bank
+  Object.keys(state.properties).forEach(sId => {
+    if (state.properties[sId].owner === payerIdx) {
+      delete state.properties[sId];
+    }
+  });
+
+  addLog(`💀 <strong>${payer.name}</strong> ล้มละลายจาก "${reason}" และออกจากเกม! โฉนดทั้งหมดกลับคืนสู่ธนาคาร`);
+  updateBoardVisuals();
+  renderSidebar();
+  checkGameOver();
+  syncOnlineState();
+}
+
+function checkGameOver() {
+  const alive = state.players.filter(p => !p.bankrupt);
+  if (alive.length === 1) {
+    state.phase = 'gameover';
+    SFX.win();
+    addLog(`👑 <strong>${alive[0].name}</strong> เป็นผู้ที่ร่ำรวยที่สุดคนสุดท้ายและชนะเลิศในเกมซุปเปอร์เศรษฐี!`);
+    showActionModal(`
+      <div class="modal-header"><span>👑 จบเกม — ซุปเปอร์เศรษฐีตัวจริง!</span></div>
+      <div style="text-align:center; padding:16px;">
+        <div style="font-size:3rem;">🏆</div>
+        <h2 style="color:#fde047; margin:8px 0;">${alive[0].name}</h2>
+        <p>เป็นผู้ร่ำรวยที่สุดคนสุดท้ายด้วยเงินสด <strong>${alive[0].money.toLocaleString()} บาท</strong></p>
+      </div>
+      <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); openSetupModal();">🔄 เล่นใหม่อีกครั้ง</button>
+    `);
+  }
+}
+
+// ==================== MANAGE ASSETS (BUILD / OUTRIGHT SELL TO BANK) ====================
+function openManageModal() {
+  const playerIdx = state.currentTurn;
+  const player = state.players[playerIdx];
+  const ownedIds = Object.keys(state.properties).map(Number).filter(id => state.properties[id].owner === playerIdx);
+
+  const body = document.getElementById('manage-modal-body');
+  if (ownedIds.length === 0) {
+    body.innerHTML = `<p style="color:#94a3b8; text-align:center;">คุณยังไม่มีโฉนดในครอบครอง</p>`;
+  } else {
+    body.innerHTML = `
+      <div style="font-size:0.85rem; color:#fde047; margin-bottom:10px;">
+        เงินสด: <strong>${player.money.toLocaleString()} บาท</strong> | กติกา: สร้างบ้านเพิ่มได้เมื่อเดินครบ 1 รอบหรือหยุดที่ดินตน (ขายขาดโฉนดคืนธนาคารได้ 50%)
+      </div>
+      ${ownedIds.map(id => {
+        const space = BOARD_SPACES[id];
+        const prop = state.properties[id];
+        const h = prop.houses || 0;
+        const isBuildable = space.type === 'prop';
+        const canBuild = isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost && (player.passedStartOnce || player.pos === id);
+        const buildLabel = h === 4 ? `สร้างโรงแรม (${space.houseCost} บ.)` : `สร้างบ้านหลังที่ ${h + 1} (${space.houseCost} บ.)`;
+        const sellBuildingRefund = Math.floor((space.houseCost || 0) * 0.5);
+        const sellDeedRefund = Math.floor(space.price * 0.5);
+
+        return `
+          <div class="asset-item">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700; color:#fff;"><span style="display:inline-block; width:10px; height:10px; background:${space.group}; border-radius:2px; margin-right:6px;"></span>${space.name}</span>
+              <span class="badge-pill" style="background:#334155; color:#fde047;">
+                ${!isBuildable ? 'สถานที่พิเศษ' : (h === 5 ? '🏨 โรงแรม 1 หลัง' : (h > 0 ? `🏠 บ้าน ${h} หลัง` : 'ที่ดินว่าง'))}
+              </span>
+            </div>
+            <div style="font-size:0.8rem; color:#cbd5e1;">ค่าเช่าปัจจุบัน: <strong>${calculateRent(space, prop).toLocaleString()} บาท</strong></div>
+            <div class="asset-actions">
+              ${isBuildable && h < 5 ? `<button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBuild ? 'disabled' : ''} onclick="buildOneUnit(${id}); openManageModal();">+ ${buildLabel}</button>` : ''}
+              ${isBuildable && h > 0 ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="sellBuildingUnit(${id}); openManageModal();">ขายสิ่งปลูกสร้างคืน (+${sellBuildingRefund} บ.)</button>` : ''}
+              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${h > 0 ? 'disabled title="ต้องขายบ้าน/โรงแรมออกให้หมดก่อน"' : ''} onclick="sellDeedOutright(${id}); openManageModal();">
+                ขายขาดโฉนดคืนธนาคาร (+${sellDeedRefund} บ.)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+  document.getElementById('manage-modal').classList.add('open');
+}
+
+function closeManageModal() {
+  document.getElementById('manage-modal').classList.remove('open');
+}
+
+function buildOneUnit(spaceId) {
+  const player = state.players[state.currentTurn];
+  const space = BOARD_SPACES[spaceId];
+  const prop = state.properties[spaceId];
+  if (!prop || prop.owner !== state.currentTurn || space.type !== 'prop' || prop.houses >= 5) return;
+  if (player.money < space.houseCost) return;
+
+  player.money -= space.houseCost;
+  prop.houses++;
+  state.builtThisTurn = true;
+  SFX.build();
+  const unitName = prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้านหลังที่ ${prop.houses}`;
+  addLog(`🏗️ <strong>${player.name}</strong> สร้าง <strong>${unitName}</strong> บน <strong>${space.name}</strong> (${space.houseCost.toLocaleString()} บาท)`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+function sellBuildingUnit(spaceId) {
+  const player = state.players[state.currentTurn];
+  const space = BOARD_SPACES[spaceId];
+  const prop = state.properties[spaceId];
+  if (!prop || prop.owner !== state.currentTurn || prop.houses <= 0) return;
+
+  const refund = Math.floor(space.houseCost * 0.5);
+  prop.houses--;
+  player.money += refund;
+  SFX.coin();
+  addLog(`🏚️ <strong>${player.name}</strong> ขายสิ่งปลูกสร้างบน <strong>${space.name}</strong> คืนธนาคาร รับเงิน ${refund.toLocaleString()} บาท`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+function sellDeedOutright(spaceId) {
+  const player = state.players[state.currentTurn];
+  const space = BOARD_SPACES[spaceId];
+  const prop = state.properties[spaceId];
+  if (!prop || prop.owner !== state.currentTurn || prop.houses > 0) return;
+
+  const refund = Math.floor(space.price * 0.5);
+  delete state.properties[spaceId]; // Outright sale: deed returns to bank
+  player.money += refund;
+  SFX.coin();
+  addLog(`🏦 <strong>${player.name}</strong> ขายขาดโฉนด <strong>${space.name}</strong> คืนธนาคาร (รับเงิน ${refund.toLocaleString()} บาท) โฉนดกลับไปอยู่ที่ธนาคารแล้ว`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+// ==================== END TURN ====================
+function handleEndTurn() {
+  if (!isMyTurnOnline()) return;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_END_TURN' });
+    return;
+  }
+  advanceToNextPlayer();
+}
+
+function advanceToNextPlayer() {
+  if (state.phase !== 'playing') return;
+  const total = state.players.length;
+  for (let i = 1; i <= total; i++) {
+    const nextIdx = (state.currentTurn + i) % total;
+    if (!state.players[nextIdx].bankrupt) {
+      state.currentTurn = nextIdx;
+      break;
+    }
+  }
+  state.hasRolledThisTurn = false;
+  state.canRollAgain = false;
+  state.doublesCount = 0;
+  state.builtThisTurn = false;
+
+  addLog(`➡️ ถึงตาเดินของ <strong>${state.players[state.currentTurn].name}</strong>`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+// ==================== INSPECT TILE ====================
+function inspectTile(spaceId) {
+  const space = BOARD_SPACES[spaceId];
+  if (space.type !== 'prop' && space.type !== 'special') return;
+  const prop = state.properties[spaceId];
+  const ownerName = prop && prop.owner !== null && prop.owner !== undefined
+    ? `${state.players[prop.owner].name} (${prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${prop.houses} หลัง`})`
+    : 'ธนาคาร (ยังไม่มีเจ้าของ)';
+
+  showActionModal(`
+    <div class="modal-header"><span>📋 รายละเอียดโฉนด</span></div>
+    <div class="deed-preview">
+      <div class="deed-preview-head" style="background:${space.group};">${space.name}</div>
+      <div class="deed-preview-body">
+        <div class="deed-row"><span>เจ้าของปัจจุบัน:</span><strong>${ownerName}</strong></div>
+        <div class="deed-row"><span>ราคาซื้อจากธนาคาร:</span><strong>${space.price.toLocaleString()} บาท</strong></div>
+        <div class="deed-row"><span>ราคาขายขาดคืนธนาคาร (50%):</span><strong>${Math.floor(space.price * 0.5).toLocaleString()} บาท</strong></div>
+        <div class="deed-row"><span>ค่าเช่าพื้นฐาน:</span><strong>${space.rent[0].toLocaleString()} บาท</strong></div>
+        ${space.type === 'prop' ? `
+          <div class="deed-row"><span>ราคาสร้างบ้านหลังละ:</span><strong>${space.houseCost.toLocaleString()} บาท</strong></div>
+          <div class="deed-row"><span>ค่าเช่าบ้าน 1 / 2 / 3 / 4 หลัง:</span><strong>${space.rent[1]} / ${space.rent[2]} / ${space.rent[3]} / ${space.rent[4]} บ.</strong></div>
+          <div class="deed-row"><span>ค่าเช่าโรงแรม:</span><strong>${space.rent[5].toLocaleString()} บาท</strong></div>
+        ` : `<div class="deed-row"><span>ประเภท:</span><strong>สถานที่ห้ามสร้างบ้าน/โรงแรม</strong></div>`}
+      </div>
+    </div>
+    <button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="closeActionModal()">ปิดหน้าต่าง</button>
+  `);
+}
+
+// ==================== SIDEBAR & MODAL HELPERS ====================
+function renderSidebar() {
+  const list = document.getElementById('players-list');
+  list.innerHTML = '';
+
+  state.players.forEach((p, idx) => {
+    const ownedCount = Object.values(state.properties).filter(pr => pr.owner === idx).length;
+    const isActive = idx === state.currentTurn && (state.phase === 'playing' || state.phase === 'rolloff');
+    const card = document.createElement('div');
+    card.className = 'player-card' + (isActive ? ' active' : '') + (p.bankrupt ? ' bankrupt' : '');
+    card.innerHTML = `
+      <div class="player-info-left">
+        <div class="player-num-badge" style="background:${p.color};">${idx + 1}</div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">
+            ${p.name} ${p.inJail ? '⛓️' : ''} ${p.bankrupt ? '(ล้มละลาย)' : ''}
+          </div>
+          <div class="player-meta">โฉนด: ${ownedCount} ใบ • ช่อง: ${BOARD_SPACES[p.pos].name}</div>
+        </div>
+      </div>
+      <div class="player-money">${p.money.toLocaleString()} บ.</div>
+    `;
+    list.appendChild(card);
+  });
+
+  const curPlayer = state.players[state.currentTurn];
+  const banner = document.getElementById('turn-banner');
+  const phaseBadge = document.getElementById('phase-badge');
+  const btnRoll = document.getElementById('btn-roll');
+  const btnManage = document.getElementById('btn-manage');
+  const btnEnd = document.getElementById('btn-end-turn');
+
+  if (!curPlayer) return;
+
+  const myTurn = isMyTurnOnline();
+
+  if (state.phase === 'rolloff') {
+    phaseBadge.textContent = 'ทอยเต๋าหาคนเริ่มก่อน';
+    banner.innerHTML = `🎲 รอบหาคนเริ่มก่อน: ตาของ <span style="color:#fff;">${curPlayer.name}</span> ทอยลูกเต๋า`;
+    btnRoll.disabled = !myTurn;
+    btnRoll.textContent = '🎲 ทอยเต๋าหาคนเริ่มก่อน';
+    btnManage.disabled = true;
+    btnEnd.disabled = true;
+  } else if (state.phase === 'playing') {
+    phaseBadge.textContent = `ตาของ ${curPlayer.name}`;
+    banner.innerHTML = `🎯 ตาเดินของ: <span style="color:#fff;">${curPlayer.name}</span> (${curPlayer.money.toLocaleString()} บ.)`;
+    const canRoll = myTurn && (!state.hasRolledThisTurn || state.canRollAgain);
+    btnRoll.disabled = !canRoll;
+    btnRoll.textContent = state.canRollAgain ? '🎲 ทอยเบิ้ลได้เดินต่อ!' : '🎲 ทอยลูกเต๋า';
+    btnManage.disabled = !myTurn;
+    btnEnd.disabled = !(myTurn && state.hasRolledThisTurn && !state.canRollAgain);
+  } else {
+    phaseBadge.textContent = 'จบเกมแล้ว';
+    btnRoll.disabled = true;
+    btnManage.disabled = true;
+    btnEnd.disabled = true;
+  }
+}
+
+function addLog(htmlMsg) {
+  state.logs.unshift(htmlMsg);
+  if (state.logs.length > 60) state.logs.pop();
+  renderLogs();
+}
+
+function renderLogs() {
+  const box = document.getElementById('event-log');
+  box.innerHTML = state.logs.map(l => `<div class="log-item">${l}</div>`).join('');
+}
+
+function showActionModal(html) {
+  document.getElementById('action-modal-content').innerHTML = html;
+  document.getElementById('action-modal').classList.add('open');
+}
+
+function closeActionModal() {
+  document.getElementById('action-modal').classList.remove('open');
+}
+
+function openRulesModal() {
+  document.getElementById('rules-modal').classList.add('open');
+}
+
+function closeRulesModal() {
+  document.getElementById('rules-modal').classList.remove('open');
+}
+
+// ==================== PEERJS ONLINE MULTIPLAYER ====================
+let peer = null;
+let myPeerId = null;
+let isHost = false;
+let hostConn = null;
+let clientConns = [];
+let lobbyMembers = [];
+
+function generateRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let res = '';
+  for (let i = 0; i < 5; i++) res += chars[Math.floor(Math.random() * chars.length)];
+  return res;
+}
+
+function createOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ในขณะนี้ กรุณาลองเล่นโหมดเครื่องเดียวกันก่อนครับ');
+    return;
+  }
+  initAudio();
+  const code = generateRoomCode();
+  const myName = document.getElementById('online-my-name').value.trim() || 'หัวหน้าห้อง';
+  peer = new Peer('supersetthi90-' + code);
+
+  peer.on('open', id => {
+    myPeerId = id;
+    isHost = true;
+    lobbyMembers = [{ peerId: id, name: myName }];
+    document.getElementById('online-lobby-box').style.display = 'block';
+    document.getElementById('lobby-room-id').textContent = code;
+    document.getElementById('btn-start-online').style.display = 'flex';
+    document.getElementById('online-status-pill').style.display = 'inline-block';
+    document.getElementById('online-status-pill').textContent = `🌐 ห้อง: ${code} (Host)`;
+    updateLobbyUI();
+  });
+
+  peer.on('connection', conn => {
+    if (lobbyMembers.length >= 5) {
+      conn.close();
+      return;
+    }
+    clientConns.push(conn);
+    conn.on('data', data => handleHostReceivedData(conn, data));
+    conn.on('close', () => {
+      clientConns = clientConns.filter(c => c !== conn);
+      lobbyMembers = lobbyMembers.filter(m => m.peerId !== conn.peer);
+      broadcastLobby();
+    });
+  });
+
+  peer.on('error', err => {
+    alert('เกิดข้อผิดพลาดในการสร้างห้อง: ' + err.type);
+  });
+}
+
+function joinOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ในขณะนี้');
+    return;
+  }
+  initAudio();
+  const code = document.getElementById('join-room-code').value.trim().toUpperCase();
+  if (code.length < 4) {
+    alert('กรุณากรอกรหัสห้อง 5 ตัวอักษร');
+    return;
+  }
+  const myName = document.getElementById('online-my-name').value.trim() || 'ผู้เล่นออนไลน์';
+  peer = new Peer();
+
+  peer.on('open', id => {
+    myPeerId = id;
+    isHost = false;
+    hostConn = peer.connect('supersetthi90-' + code);
+    hostConn.on('open', () => {
+      hostConn.send({ type: 'JOIN', peerId: id, name: myName });
+      document.getElementById('online-lobby-box').style.display = 'block';
+      document.getElementById('lobby-room-id').textContent = code;
+      document.getElementById('guest-wait-msg').style.display = 'block';
+      document.getElementById('online-status-pill').style.display = 'inline-block';
+      document.getElementById('online-status-pill').textContent = `🌐 ห้อง: ${code}`;
+    });
+    hostConn.on('data', data => {
+      if (data.type === 'LOBBY') {
+        lobbyMembers = data.members;
+        updateLobbyUI();
+      } else if (data.type === 'STATE') {
+        document.getElementById('setup-modal').classList.remove('open');
+        Object.assign(state, data.state);
+        renderDice(state.dice);
+        updateBoardVisuals();
+        renderSidebar();
+        renderLogs();
+      }
+    });
+  });
+}
+
+function handleHostReceivedData(conn, data) {
+  if (data.type === 'JOIN') {
+    lobbyMembers.push({ peerId: data.peerId, name: data.name });
+    broadcastLobby();
+  } else if (data.type === 'REQ_ROLL' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    executeRoll();
+  } else if (data.type === 'REQ_PAY_JAIL' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    payJailFineAndRoll();
+  } else if (data.type === 'REQ_BUY' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    buyProperty(data.spaceId, data.withOneHouse);
+  } else if (data.type === 'REQ_BUYOUT' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    executePropertyBuyout(data.spaceId);
+  } else if (data.type === 'REQ_END_TURN' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    advanceToNextPlayer();
+  }
+}
+
+function broadcastLobby() {
+  updateLobbyUI();
+  clientConns.forEach(c => c.send({ type: 'LOBBY', members: lobbyMembers }));
+}
+
+function updateLobbyUI() {
+  const list = document.getElementById('lobby-players-list');
+  list.innerHTML = lobbyMembers.map((m, i) => `
+    <div style="padding:4px 0; display:flex; align-items:center; gap:6px;">
+      <span class="color-dot" style="width:14px; height:14px; background:${PLAYER_COLORS[i].hex};"></span>
+      <span>คนที่ ${i + 1}: <strong>${m.name}</strong></span>
+    </div>
+  `).join('');
+}
+
+function hostStartOnlineGame() {
+  if (!isHost || lobbyMembers.length < 2) {
+    alert('ต้องมีผู้เล่นในห้องอย่างน้อย 2 คนจึงจะเริ่มเกมได้ครับ');
+    return;
+  }
+  const players = lobbyMembers.map((m, i) => ({
+    id: i,
+    peerId: m.peerId,
+    name: m.name,
+    color: PLAYER_COLORS[i].hex,
+    money: 15000,
+    pos: 0,
+    inJail: false,
+    bankrupt: false,
+    passedStartOnce: false
+  }));
+  document.getElementById('setup-modal').classList.remove('open');
+  initializeMatch(players, 'online');
+}
+
+function syncOnlineState() {
+  if (state.mode !== 'online' || !isHost) return;
+  clientConns.forEach(c => c.send({ type: 'STATE', state }));
+}
+
+function sendToHost(payload) {
+  if (hostConn && hostConn.open) hostConn.send(payload);
+}
+
+function copyInviteLink() {
+  const code = document.getElementById('lobby-room-id').textContent;
+  const url = `${window.location.origin}${window.location.pathname}?room=${code}`;
+  navigator.clipboard?.writeText(url);
+  alert(`คัดลอกลิงก์ชวนเพื่อนเรียบร้อย!
+รหัสห้อง: ${code}
+ลิงก์: ${url}`);
+}
+
+// ==================== DOWNLOAD SELF-CONTAINED index.html ====================
+function downloadGameHTML() {
+  const docHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+}
+
+// ==================== INIT ON LOAD ====================
+window.addEventListener('DOMContentLoaded', () => {
+  buildBoard();
+  renderSetupRows();
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = params.get('room');
+  if (roomParam) {
+    switchSetupMode('online');
+    document.getElementById('join-room-code').value = roomParam.toUpperCase();
+  }
+});
+</script>
+</body>
+</html>
