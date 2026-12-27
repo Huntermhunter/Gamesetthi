@@ -1103,7 +1103,8 @@ let state = {
   rolloffCandidates: [],
   rolloffScores: {},
   logs: [],
-  activeModal: null // { target: 'all' | playerIndex, html: string }
+  activeModal: null, // { target: 'all' | playerIndex, html: string }
+  rollAnimId: 0
 };
 
 // ==================== SVG RETRO ILLUSTRATIONS ====================
@@ -1297,7 +1298,7 @@ window.addEventListener('resize', () => {
 });
 
 // ==================== DICE RENDERING ====================
-function renderDice(vals) {
+function renderDice(vals, isRolling = false) {
   const pipMap = {
     1: [4],
     2: [0, 8],
@@ -1318,7 +1319,9 @@ function renderDice(vals) {
       el.appendChild(dot);
     }
   });
-  document.getElementById('dice-sum-text').textContent = `แต้มรวม: ${vals[0] + vals[1]}${vals[0] === vals[1] ? ' (เบิ้ล!)' : ''}`;
+  document.getElementById('dice-sum-text').textContent = isRolling
+    ? '🎲 กำลังทอยเต๋า...'
+    : `แต้มรวม: ${vals[0] + vals[1]}${vals[0] === vals[1] ? ' (เบิ้ล!)' : ''}`;
 }
 
 // ==================== SETUP & LOBBY ====================
@@ -1503,17 +1506,37 @@ function payJailFineAndRoll() {
   performDiceAnimationAndMove();
 }
 
-function performDiceAnimationAndMove() {
+let lastPlayedRollAnimId = 0;
+
+function playDiceShakeEffect(finalVals) {
   const shaker = document.getElementById('dice-shaker');
+  if (!shaker) return;
   shaker.classList.remove('shaking');
   void shaker.offsetWidth;
   shaker.classList.add('shaking');
   SFX.dice();
 
+  let ticks = 0;
+  const spinTimer = setInterval(() => {
+    ticks++;
+    if (ticks < 5) {
+      const r1 = Math.floor(Math.random() * 6) + 1;
+      const r2 = Math.floor(Math.random() * 6) + 1;
+      renderDice([r1, r2], true);
+    } else {
+      clearInterval(spinTimer);
+      renderDice(finalVals, false);
+    }
+  }, 65);
+}
+
+function performDiceAnimationAndMove() {
   const d1 = Math.floor(Math.random() * 6) + 1;
   const d2 = Math.floor(Math.random() * 6) + 1;
   state.dice = [d1, d2];
-  renderDice(state.dice);
+  state.rollAnimId = (state.rollAnimId || 0) + 1;
+  lastPlayedRollAnimId = state.rollAnimId;
+  playDiceShakeEffect(state.dice);
 
   const player = state.players[state.currentTurn];
 
@@ -1988,7 +2011,7 @@ function drawEventCard(playerIdx, deckType) {
     </div>
     <div style="font-size:0.8rem; color:#94a3b8; text-align:center; margin-bottom:10px;">(ปฏิบัติตามข้อความแล้วสอดบัตรไว้ส่วนล่างของสำรับ)</div>
     <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="handleApplyCardClick(${playerIdx}, '${deckType}');">ตกลง</button>
-  `, 'all');
+  `, playerIdx);
   syncOnlineState();
 }
 
@@ -2223,22 +2246,24 @@ function checkGameOver() {
 function openManageModal() {
   const playerIdx = state.currentTurn;
   const player = state.players[playerIdx];
+  const canControl = isMyTurnOnline();
   const ownedIds = Object.keys(state.properties).map(Number).filter(id => state.properties[id].owner === playerIdx);
 
   const body = document.getElementById('manage-modal-body');
   if (ownedIds.length === 0) {
-    body.innerHTML = `<p style="color:#94a3b8; text-align:center;">คุณยังไม่มีโฉนดในครอบครอง</p>`;
+    body.innerHTML = `<p style="color:#94a3b8; text-align:center;">${player.name} ยังไม่มีโฉนดในครอบครอง</p>`;
   } else {
     body.innerHTML = `
+      ${!canControl ? `<div style="background:#0f172a; border:1.5px solid #38bdf8; color:#38bdf8; padding:7px 10px; border-radius:8px; margin-bottom:10px; font-size:0.84rem; font-weight:700; text-align:center;">👀 โหมดรับชมทรัพย์สินของ ${player.name} (คุณกดจัดการไม่ได้)</div>` : ''}
       <div style="font-size:0.85rem; color:#fde047; margin-bottom:10px;">
-        เงินสด: <strong>${player.money.toLocaleString()} บาท</strong> | สร้างบ้าน/โรงแรมได้คราวละ 1 หลังต่อตาเดิน (ขายขาดโฉนดคืนธนาคารได้ 50%)
+        เจ้าของตาเดิน: <strong>${player.name}</strong> | เงินสด: <strong>${player.money.toLocaleString()} บาท</strong> | สร้างบ้าน/โรงแรมได้คราวละ 1 หลังต่อตาเดิน
       </div>
       ${ownedIds.map(id => {
         const space = BOARD_SPACES[id];
         const prop = state.properties[id];
         const h = prop.houses || 0;
         const isBuildable = space.type === 'prop';
-        const canBuild = isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost;
+        const canBuild = canControl && isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost;
         const buildLabel = h === 4 ? `สร้างโรงแรม (${space.houseCost} บ.)` : `สร้างบ้านหลังที่ ${h + 1} (${space.houseCost} บ.)`;
         const sellBuildingRefund = Math.floor((space.houseCost || 0) * 0.5);
         const sellDeedRefund = Math.floor(space.price * 0.5);
@@ -2254,8 +2279,8 @@ function openManageModal() {
             <div style="font-size:0.8rem; color:#cbd5e1;">ค่าเช่าปัจจุบัน: <strong>${calculateRent(space, prop).toLocaleString()} บาท</strong></div>
             <div class="asset-actions">
               ${isBuildable && h < 5 ? `<button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBuild ? 'disabled' : ''} onclick="handleBuildClick(${id});">+ ${buildLabel}</button>` : ''}
-              ${isBuildable && h > 0 ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="handleSellBuildingClick(${id});">ขายสิ่งปลูกสร้างคืน (+${sellBuildingRefund} บ.)</button>` : ''}
-              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${h > 0 ? 'disabled title="ต้องขายบ้าน/โรงแรมออกให้หมดก่อน"' : ''} onclick="handleSellDeedClick(${id});">
+              ${isBuildable && h > 0 ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" ${!canControl ? 'disabled' : ''} onclick="handleSellBuildingClick(${id});">ขายสิ่งปลูกสร้างคืน (+${sellBuildingRefund} บ.)</button>` : ''}
+              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${(!canControl || h > 0) ? 'disabled title="ต้องเป็นเจ้าของตาเดินและขายบ้าน/โรงแรมออกก่อน"' : ''} onclick="handleSellDeedClick(${id});">
                 ขายขาดโฉนดคืนธนาคาร (+${sellDeedRefund} บ.)
               </button>
             </div>
@@ -2468,7 +2493,7 @@ function renderSidebar() {
     const canRoll = myTurn && (!state.hasRolledThisTurn || state.canRollAgain);
     btnRoll.disabled = !canRoll;
     btnRoll.textContent = state.canRollAgain ? '🎲 ทอยเบิ้ลได้เดินต่อ!' : '🎲 ทอยลูกเต๋า';
-    btnManage.disabled = !myTurn;
+    btnManage.disabled = false; btnManage.textContent = myTurn ? '🏠 จัดการโฉนด / สร้างบ้าน' : '👀 ดูโฉนดเจ้าของตา';
     btnEnd.disabled = !(myTurn && state.hasRolledThisTurn && !state.canRollAgain);
   } else {
     phaseBadge.textContent = 'จบเกมแล้ว';
@@ -2502,19 +2527,32 @@ function applyActiveModalForViewer() {
     return;
   }
   const myIdx = getMyPlayerIndex();
-  const shouldShow = state.mode !== 'online'
+  const isController = state.mode !== 'online'
     || state.activeModal.target === 'all'
     || state.activeModal.target === myIdx;
 
-  if (shouldShow) {
-    contentEl.innerHTML = state.activeModal.html;
-    modalEl.classList.add('open');
-  } else {
-    modalEl.classList.remove('open');
+  contentEl.innerHTML = state.activeModal.html;
+  if (!isController) {
+    const actorName = (typeof state.activeModal.target === 'number' && state.players[state.activeModal.target])
+      ? state.players[state.activeModal.target].name
+      : (state.players[state.currentTurn]?.name || 'ผู้เล่นเจ้าของตา');
+    const banner = document.createElement('div');
+    banner.style.cssText = 'background:#0f172a; border:1.5px solid #38bdf8; color:#38bdf8; padding:7px 10px; border-radius:8px; margin-bottom:10px; font-size:0.84rem; font-weight:700; text-align:center;';
+    banner.innerHTML = `👀 โหมดรับชม: กำลังรอ <strong>${actorName}</strong> ตัดสินใจ (คุณกดปุ่มไม่ได้)`;
+    contentEl.insertBefore(banner, contentEl.firstChild);
+    contentEl.querySelectorAll('button').forEach(btn => {
+      btn.disabled = true;
+    });
   }
+  modalEl.classList.add('open');
 }
 
 function closeActionModal() {
+  if (state.mode === 'online' && state.activeModal) {
+    const myIdx = getMyPlayerIndex();
+    const isController = state.activeModal.target === 'all' || state.activeModal.target === myIdx;
+    if (!isController) return;
+  }
   state.activeModal = null;
   document.getElementById('action-modal').classList.remove('open');
   if (state.mode === 'online') {
@@ -2693,8 +2731,16 @@ function joinOnlineRoom() {
         updateLobbyUI();
       } else if (data.type === 'STATE') {
         document.getElementById('setup-modal').classList.remove('open');
+        const prevPosMap = state.players.map(p => p.pos);
         Object.assign(state, data.state);
-        renderDice(state.dice);
+        if (state.rollAnimId && state.rollAnimId !== lastPlayedRollAnimId) {
+          lastPlayedRollAnimId = state.rollAnimId;
+          playDiceShakeEffect(state.dice);
+        } else {
+          renderDice(state.dice);
+        }
+        const anyMoved = state.players.some((p, idx) => prevPosMap[idx] !== undefined && prevPosMap[idx] !== p.pos);
+        if (anyMoved) SFX.step();
         updateBoardVisuals();
         renderSidebar();
         renderLogs();
