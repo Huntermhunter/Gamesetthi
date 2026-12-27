@@ -898,6 +898,7 @@
         </div>
       </div>
 
+      <div id="online-conn-status" style="display:none; background:#0f172a; border:1px solid #334155; padding:8px 10px; border-radius:8px; margin-bottom:10px; font-size:0.86rem; font-weight:700; text-align:center;"></div>
       <div id="online-lobby-box" style="display:none; background:#0f172a; padding:12px; border-radius:10px; border:2px solid var(--board-yellow);">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <span>รหัสห้อง: <strong id="lobby-room-id" style="color:var(--board-yellow); font-size:1.2rem;">-----</strong></span>
@@ -2540,6 +2541,45 @@ let isHost = false;
 let hostConn = null;
 let clientConns = [];
 let lobbyMembers = [];
+let joinTimeoutTimer = null;
+
+const PEER_CONFIG = {
+  debug: 1,
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
+    ]
+  }
+};
+
+function setOnlineConnStatus(msg, color = '#38bdf8') {
+  const el = document.getElementById('online-conn-status');
+  if (el) {
+    el.style.display = msg ? 'block' : 'none';
+    el.style.color = color;
+    el.textContent = msg;
+  }
+}
+
+function resetPeerInstance() {
+  if (joinTimeoutTimer) {
+    clearTimeout(joinTimeoutTimer);
+    joinTimeoutTimer = null;
+  }
+  if (hostConn) {
+    try { hostConn.close(); } catch (e) {}
+    hostConn = null;
+  }
+  clientConns.forEach(c => { try { c.close(); } catch (e) {} });
+  clientConns = [];
+  if (peer) {
+    try { peer.destroy(); } catch (e) {}
+    peer = null;
+  }
+}
 
 function generateRoomCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2550,21 +2590,26 @@ function generateRoomCode() {
 
 function createOnlineRoom() {
   if (typeof Peer === 'undefined') {
-    alert('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ในขณะนี้ กรุณาลองเล่นโหมดเครื่องเดียวกันก่อนครับ');
+    alert('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่ครับ');
     return;
   }
   initAudio();
+  resetPeerInstance();
   const code = generateRoomCode();
   const myName = document.getElementById('online-my-name').value.trim() || 'หัวหน้าห้อง';
-  peer = new Peer('supersetthi90-' + code);
+  setOnlineConnStatus('⏳ กำลังสร้างห้องออนไลน์...', '#fde047');
+
+  peer = new Peer('supersetthi90-' + code, PEER_CONFIG);
 
   peer.on('open', id => {
     myPeerId = id;
     isHost = true;
     lobbyMembers = [{ peerId: id, name: myName }];
+    setOnlineConnStatus('✅ สร้างห้องสำเร็จ! แชร์รหัสหรือลิงก์ให้เพื่อนได้เลย', '#4ade80');
     document.getElementById('online-lobby-box').style.display = 'block';
     document.getElementById('lobby-room-id').textContent = code;
     document.getElementById('btn-start-online').style.display = 'flex';
+    document.getElementById('guest-wait-msg').style.display = 'none';
     document.getElementById('online-status-pill').style.display = 'inline-block';
     document.getElementById('online-status-pill').textContent = `🌐 ห้อง: ${code} (Host)`;
     updateLobbyUI();
@@ -2575,6 +2620,7 @@ function createOnlineRoom() {
       conn.close();
       return;
     }
+    clientConns = clientConns.filter(c => c.peer !== conn.peer);
     clientConns.push(conn);
     conn.on('data', data => handleHostReceivedData(conn, data));
     conn.on('close', () => {
@@ -2584,8 +2630,14 @@ function createOnlineRoom() {
     });
   });
 
+  peer.on('disconnected', () => {
+    setOnlineConnStatus('⚠️ สัญญาณห้องหลุด กำลังเชื่อมต่อใหม่...', '#facc15');
+    try { peer.reconnect(); } catch (e) {}
+  });
+
   peer.on('error', err => {
-    alert('เกิดข้อผิดพลาดในการสร้างห้อง: ' + err.type);
+    setOnlineConnStatus('❌ สร้างห้องไม่สำเร็จ: ' + err.type, '#f87171');
+    alert('เกิดข้อผิดพลาดในการสร้างห้อง: ' + err.type + '\nกรุณากดสร้างห้องใหม่อีกครั้ง');
   });
 }
 
@@ -2595,26 +2647,46 @@ function joinOnlineRoom() {
     return;
   }
   initAudio();
-  const code = document.getElementById('join-room-code').value.trim().toUpperCase();
+  const code = document.getElementById('join-room-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length < 4) {
     alert('กรุณากรอกรหัสห้อง 5 ตัวอักษร');
     return;
   }
+  document.getElementById('join-room-code').value = code;
   const myName = document.getElementById('online-my-name').value.trim() || 'ผู้เล่นออนไลน์';
-  peer = new Peer();
+
+  resetPeerInstance();
+  setOnlineConnStatus(`⏳ กำลังเชื่อมต่อเข้าห้อง ${code}...`, '#fde047');
+
+  peer = new Peer(PEER_CONFIG);
+
+  joinTimeoutTimer = setTimeout(() => {
+    if (!hostConn || !hostConn.open) {
+      setOnlineConnStatus(`❌ เชื่อมต่อห้อง ${code} ไม่สำเร็จ (หมดเวลา) — ตรวจสอบว่าหัวหน้าห้องยังเปิดหน้าเกมอยู่ หรือลองเปลี่ยน Wi-Fi/4G`, '#f87171');
+      alert(`ไม่สามารถเข้าห้อง ${code} ได้\n\nสาเหตุที่เป็นไปได้:\n1. หัวหน้าห้องปิดหรือรีเฟรชหน้าเว็บไปแล้ว (ต้องสร้างห้องใหม่)\n2. รหัสห้องไม่ถูกต้อง\n3. Wi-Fi บางเครือข่ายบล็อกการเชื่อมต่อ (ลองสลับใช้เน็ตมือถือ 4G/5G)`);
+    }
+  }, 10000);
 
   peer.on('open', id => {
     myPeerId = id;
     isHost = false;
-    hostConn = peer.connect('supersetthi90-' + code);
+    hostConn = peer.connect('supersetthi90-' + code, { reliable: true });
+
     hostConn.on('open', () => {
+      if (joinTimeoutTimer) {
+        clearTimeout(joinTimeoutTimer);
+        joinTimeoutTimer = null;
+      }
+      setOnlineConnStatus(`✅ เข้าห้อง ${code} สำเร็จ!`, '#4ade80');
       hostConn.send({ type: 'JOIN', peerId: id, name: myName });
       document.getElementById('online-lobby-box').style.display = 'block';
       document.getElementById('lobby-room-id').textContent = code;
+      document.getElementById('btn-start-online').style.display = 'none';
       document.getElementById('guest-wait-msg').style.display = 'block';
       document.getElementById('online-status-pill').style.display = 'inline-block';
       document.getElementById('online-status-pill').textContent = `🌐 ห้อง: ${code}`;
     });
+
     hostConn.on('data', data => {
       if (data.type === 'LOBBY') {
         lobbyMembers = data.members;
@@ -2629,11 +2701,37 @@ function joinOnlineRoom() {
         applyActiveModalForViewer();
       }
     });
+
+    hostConn.on('close', () => {
+      setOnlineConnStatus('⚠️ การเชื่อมต่อกับหัวหน้าห้องถูกตัดขาด', '#f87171');
+    });
+
+    hostConn.on('error', err => {
+      if (joinTimeoutTimer) {
+        clearTimeout(joinTimeoutTimer);
+        joinTimeoutTimer = null;
+      }
+      setOnlineConnStatus('❌ เชื่อมต่อห้องไม่สำเร็จ: ' + err.type, '#f87171');
+      alert('ไม่สามารถเชื่อมต่อกับหัวหน้าห้องได้: ' + err.type);
+    });
+  });
+
+  peer.on('error', err => {
+    if (joinTimeoutTimer) {
+      clearTimeout(joinTimeoutTimer);
+      joinTimeoutTimer = null;
+    }
+    const msg = err.type === 'peer-unavailable'
+      ? `ไม่พบห้องรหัส "${code}" (หัวหน้าห้องอาจปิดหน้าเว็บไปแล้วหรือกรอกรหัสผิด)`
+      : `เกิดข้อผิดพลาดเครือข่าย: ${err.type}`;
+    setOnlineConnStatus('❌ ' + msg, '#f87171');
+    alert(msg);
   });
 }
 
 function handleHostReceivedData(conn, data) {
   if (data.type === 'JOIN') {
+    lobbyMembers = lobbyMembers.filter(m => m.peerId !== data.peerId);
     lobbyMembers.push({ peerId: data.peerId, name: data.name });
     broadcastLobby();
   } else if (data.type === 'REQ_CLOSE_MODAL') {
@@ -2746,8 +2844,10 @@ window.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const roomParam = params.get('room');
   if (roomParam) {
+    const cleanCode = roomParam.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     switchSetupMode('online');
-    document.getElementById('join-room-code').value = roomParam.toUpperCase();
+    document.getElementById('join-room-code').value = cleanCode;
+    setOnlineConnStatus(`🔗 เปิดจากลิงก์เชิญห้อง ${cleanCode} — กรอกชื่อแล้วกดปุ่ม "เข้า" ได้เลย`, '#38bdf8');
   }
 });
 </script>
