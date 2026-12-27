@@ -1101,7 +1101,8 @@ let state = {
   properties: {}, // spaceId -> { owner: playerIndex, houses: 0..5 }
   rolloffCandidates: [],
   rolloffScores: {},
-  logs: []
+  logs: [],
+  activeModal: null // { target: 'all' | playerIndex, html: string }
 };
 
 // ==================== SVG RETRO ILLUSTRATIONS ====================
@@ -1167,8 +1168,6 @@ function getPawnSVG(colorHex, num) {
 }
 
 // ==================== BOARD RENDERING ====================
-// Clockwise mapping on 11x11 CSS grid (1-indexed)
-// Bottom-Right (row 11, col 11) = 0 -> Bottom-Left (row 11, col 1) = 10 -> Top-Left (row 1, col 1) = 20 -> Top-Right (row 1, col 11) = 30
 function getGridCoords(index) {
   if (index === 0) return { row: 11, col: 11 };
   if (index > 0 && index < 10) return { row: 11, col: 11 - index };
@@ -1387,6 +1386,7 @@ function initializeMatch(players, mode) {
   state.hasRolledThisTurn = false;
   state.canRollAgain = false;
   state.builtThisTurn = false;
+  state.activeModal = null;
 
   // Deal 3 random vacant deeds (no houses/hotels) to each player immediately
   const buyableIds = BOARD_SPACES.filter(s => s.type === 'prop' || s.type === 'special').map(s => s.id);
@@ -1422,7 +1422,6 @@ function initializeMatch(players, mode) {
 
   updateBoardVisuals();
   renderSidebar();
-  syncOnlineState();
 
   const summaryHTML = dealtSummary.map(item => `
     <div style="background:#0f172a; border-left:4px solid ${item.player.color}; padding:8px 10px; border-radius:6px; margin-bottom:8px;">
@@ -1437,10 +1436,16 @@ function initializeMatch(players, mode) {
     ${summaryHTML}
     <p style="font-size:0.9rem; color:#4ade80; font-weight:700;">ขั้นตอนถัดไป: ทอยลูกเต๋า 2 ลูกคนละ 1 ครั้ง ผู้ที่ได้แต้มมากที่สุดจะได้เริ่มเดินก่อน!</p>
     <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal()">รับทราบ — เริ่มทอยเต๋าหาคนเริ่มก่อน</button>
-  `);
+  `, 'all');
+  syncOnlineState();
 }
 
 // ==================== TURN & DICE LOGIC ====================
+function getMyPlayerIndex() {
+  if (state.mode !== 'online') return state.currentTurn;
+  return state.players.findIndex(p => p.peerId === myPeerId);
+}
+
 function isMyTurnOnline() {
   if (state.mode !== 'online') return true;
   const curPlayer = state.players[state.currentTurn];
@@ -1468,7 +1473,8 @@ function executeRoll() {
         <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="payJailFineAndRoll()">💸 จ่ายค่าปรับ 500 บาท &amp; ทอยเต๋า</button>
         <button class="btn btn-yellow" style="flex:1; justify-content:center;" onclick="closeActionModal(); openManageModal();">🏠 ขายทรัพย์สินหาเงิน</button>
       </div>
-    `);
+    `, state.currentTurn);
+    syncOnlineState();
     return;
   }
 
@@ -1594,10 +1600,10 @@ function movePlayerSteps(playerIdx, steps) {
 
     renderPawns();
     renderSidebar();
+    syncOnlineState();
 
     if (remaining <= 0) {
       clearInterval(stepInterval);
-      syncOnlineState();
       resolveSpaceLanding(playerIdx);
     }
   }, 190);
@@ -1689,8 +1695,6 @@ function calculateBuyoutPrice(space, prop) {
 // ==================== BUY / AUCTION / BUYOUT / BUILD ====================
 function offerBuyOrAuction(playerIdx, space) {
   const player = state.players[playerIdx];
-  if (!isMyTurnOnline()) return;
-
   const canAfford = player.money >= space.price;
   const canAffordWith1House = space.type === 'prop' && player.money >= (space.price + space.houseCost);
 
@@ -1722,7 +1726,8 @@ function offerBuyOrAuction(playerIdx, space) {
         🔨 ไม่ซื้อ / เปิดประมูล
       </button>
     </div>
-  `);
+  `, playerIdx);
+  syncOnlineState();
 }
 
 function buyProperty(spaceId, withOneHouse) {
@@ -1750,7 +1755,7 @@ function buyProperty(spaceId, withOneHouse) {
 
 function offerBuildOnOwnLanding(playerIdx, space, prop) {
   const player = state.players[playerIdx];
-  if (!isMyTurnOnline() || player.money < space.houseCost) return;
+  if (player.money < space.houseCost) return;
   const isHotel = prop.houses === 4;
   const label = isHotel ? 'โรงแรม 1 หลัง' : `บ้านหลังที่ ${prop.houses + 1}`;
 
@@ -1758,10 +1763,11 @@ function offerBuildOnOwnLanding(playerIdx, space, prop) {
     <div class="modal-header"><span>🏗️ พัฒนาที่ดินของตนเอง</span></div>
     <p>คุณเดินมาหยุดที่ <strong>${space.name}</strong> อีกครั้ง สามารถสร้าง <strong>${label}</strong> ได้ทันทีในราคา <strong>${space.houseCost.toLocaleString()} บาท</strong></p>
     <div style="display:flex; gap:8px; margin-top:12px;">
-      <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="buildOneUnit(${space.id}); closeActionModal();">🏠 สร้าง ${label}</button>
+      <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="handleBuildClick(${space.id}); closeActionModal();">🏠 สร้าง ${label}</button>
       <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="closeActionModal();">ไว้คราวหน้า</button>
     </div>
-  `);
+  `, playerIdx);
+  syncOnlineState();
 }
 
 function offerPropertyBuyout(buyerIdx, ownerIdx, space, prop) {
@@ -1775,8 +1781,6 @@ function offerPropertyBuyout(buyerIdx, ownerIdx, space, prop) {
     if (prop.houses === 5) structDesc = 'ที่ดิน + โรงแรม 1 หลัง';
     else if (prop.houses > 0) structDesc = `ที่ดิน + บ้าน ${prop.houses} หลัง`;
   }
-
-  if (!isMyTurnOnline()) return;
 
   showActionModal(`
     <div class="modal-header"><span>🤝 ข้อเสนอซื้อต่อทรัพย์สิน</span></div>
@@ -1795,7 +1799,8 @@ function offerPropertyBuyout(buyerIdx, ownerIdx, space, prop) {
         ไม่ซื้อต่อ (จ่ายค่าเช่าอย่างเดียว)
       </button>
     </div>
-  `);
+  `, buyerIdx);
+  syncOnlineState();
 }
 
 function executePropertyBuyout(spaceId) {
@@ -1831,6 +1836,10 @@ function executePropertyBuyout(spaceId) {
 let auctionState = null;
 
 function startAuction(spaceId) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_START_AUCTION', spaceId });
+    return;
+  }
   const space = BOARD_SPACES[spaceId];
   auctionState = {
     spaceId,
@@ -1855,6 +1864,7 @@ function renderAuctionModal() {
   const rows = activePlayers.map(({ p, idx }) => {
     const minBid = auctionState.highBid + 100;
     const canBid = p.money >= minBid;
+    const isMyRow = state.mode !== 'online' || p.peerId === myPeerId;
     return `
       <div style="display:flex; align-items:center; justify-content:space-between; background:#0f172a; padding:8px 10px; border-radius:8px; margin-bottom:6px; border-left:4px solid ${p.color};">
         <div>
@@ -1862,9 +1872,9 @@ function renderAuctionModal() {
           <div style="font-size:0.78rem; color:#94a3b8;">เงินสด: ${p.money.toLocaleString()} บ.</div>
         </div>
         <div style="display:flex; gap:5px;">
-          <button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBid ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${minBid})">+100 (${minBid})</button>
-          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${p.money < auctionState.highBid + 300 ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${auctionState.highBid + 300})">+300</button>
-          <button class="btn btn-dark" style="padding:5px 8px; font-size:0.8rem;" onclick="passAuctionBid(${idx})">ผ่าน</button>
+          <button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${(!canBid || !isMyRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${minBid})">+100 (${minBid})</button>
+          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${(p.money < auctionState.highBid + 300 || !isMyRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${auctionState.highBid + 300})">+300</button>
+          <button class="btn btn-dark" style="padding:5px 8px; font-size:0.8rem;" ${!isMyRow ? 'disabled' : ''} onclick="passAuctionBid(${idx})">ผ่าน</button>
         </div>
       </div>
     `;
@@ -1874,17 +1884,54 @@ function renderAuctionModal() {
     ? `<strong style="color:#4ade80;">${state.players[auctionState.highBidder].name}</strong> เสนอสูงสุดที่ <strong>${auctionState.highBid.toLocaleString()} บาท</strong>`
     : 'ยังไม่มีผู้เสนอราคา (เริ่มต้นที่ 100 บาท)';
 
-  showActionModal(`
+  const html = `
     <div class="modal-header"><span>🔨 เปิดประมูล: ${space.name}</span></div>
     <div style="background:#1e293b; border:1px solid #475569; padding:8px 10px; border-radius:8px; margin-bottom:10px; font-size:0.9rem;">
       ราคาหน้าโฉนด: ${space.price.toLocaleString()} บ. | สถานะ: ${leaderText}
     </div>
     ${rows}
-    <button class="btn btn-red" style="width:100%; justify-content:center; margin-top:8px;" onclick="finishAuction()">ปิดการประมูล</button>
-  `);
+    ${(state.mode !== 'online' || isHost) ? `<button class="btn btn-red" style="width:100%; justify-content:center; margin-top:8px;" onclick="finishAuction()">ปิดการประมูล</button>` : ''}
+  `;
+
+  showActionModal(html, 'all');
+  if (state.mode === 'online' && isHost) {
+    clientConns.forEach(c => {
+      const guestIdx = state.players.findIndex(p => p.peerId === c.peer);
+      const guestRows = activePlayers.map(({ p, idx }) => {
+        const minBid = auctionState.highBid + 100;
+        const canBid = p.money >= minBid;
+        const isGuestRow = idx === guestIdx;
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#0f172a; padding:8px 10px; border-radius:8px; margin-bottom:6px; border-left:4px solid ${p.color};">
+            <div>
+              <div style="font-weight:700;">${p.name}</div>
+              <div style="font-size:0.78rem; color:#94a3b8;">เงินสด: ${p.money.toLocaleString()} บ.</div>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${(!canBid || !isGuestRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${minBid})">+100 (${minBid})</button>
+              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${(p.money < auctionState.highBid + 300 || !isGuestRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${auctionState.highBid + 300})">+300</button>
+              <button class="btn btn-dark" style="padding:5px 8px; font-size:0.8rem;" ${!isGuestRow ? 'disabled' : ''} onclick="passAuctionBid(${idx})">ผ่าน</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const guestHTML = `
+        <div class="modal-header"><span>🔨 เปิดประมูล: ${space.name}</span></div>
+        <div style="background:#1e293b; border:1px solid #475569; padding:8px 10px; border-radius:8px; margin-bottom:10px; font-size:0.9rem;">
+          ราคาหน้าโฉนด: ${space.price.toLocaleString()} บ. | สถานะ: ${leaderText}
+        </div>
+        ${guestRows}
+      `;
+      c.send({ type: 'STATE', state: { ...state, activeModal: { target: 'all', html: guestHTML } } });
+    });
+  }
 }
 
 function placeAuctionBid(playerIdx, amount) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_AUCTION_BID', playerIdx, amount });
+    return;
+  }
   if (!auctionState) return;
   auctionState.highBid = amount;
   auctionState.highBidder = playerIdx;
@@ -1893,6 +1940,10 @@ function placeAuctionBid(playerIdx, amount) {
 }
 
 function passAuctionBid(playerIdx) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_AUCTION_PASS', playerIdx });
+    return;
+  }
   if (!auctionState) return;
   auctionState.passed[playerIdx] = true;
   renderAuctionModal();
@@ -1935,8 +1986,21 @@ function drawEventCard(playerIdx, deckType) {
       ${card.text}
     </div>
     <div style="font-size:0.8rem; color:#94a3b8; text-align:center; margin-bottom:10px;">(ปฏิบัติตามข้อความแล้วสอดบัตรไว้ส่วนล่างของสำรับ)</div>
-    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); applyEventCard(${playerIdx}, '${deckType}');">ตกลง</button>
-  `);
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="handleApplyCardClick(${playerIdx}, '${deckType}');">ตกลง</button>
+  `, 'all');
+  syncOnlineState();
+}
+
+function handleApplyCardClick(playerIdx, deckType) {
+  if (state.mode === 'online' && !isHost) {
+    if (getMyPlayerIndex() === playerIdx) {
+      sendToHost({ type: 'REQ_APPLY_CARD', playerIdx, deckType });
+    }
+    closeActionModal();
+    return;
+  }
+  closeActionModal();
+  applyEventCard(playerIdx, deckType);
 }
 
 function applyEventCard(playerIdx, deckType) {
@@ -1990,6 +2054,7 @@ function applyEventCard(playerIdx, deckType) {
       chargePlayer(playerIdx, totalFee, null, 'ค่าซ่อมแซมบ้าน/โรงแรม');
     } else {
       addLog(`✅ <strong>${player.name}</strong> ยังไม่มีบ้านหรือโรงแรม จึงไม่ต้องเสียค่าซ่อมแซม`);
+      syncOnlineState();
     }
   }
 }
@@ -2019,10 +2084,11 @@ function chargePlayer(payerIdx, amount, receiverIdx, reason, onPaidCallback) {
     <div class="modal-header"><span>⚠️ เงินสดไม่พอจ่าย (${reason})</span></div>
     <p><strong>${payer.name}</strong> ต้องจ่ายเงิน <strong>${amount.toLocaleString()} บาท</strong> แต่มีเงินสดเพียง <strong>${payer.money.toLocaleString()} บาท</strong></p>
     <p style="font-size:0.88rem; color:#fde047;">กรุณาขายบ้าน/โรงแรม หรือขายขาดโฉนดคืนธนาคารให้มีเงินสดอย่างน้อย ${amount.toLocaleString()} บาท</p>
-    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx === null ? 'null' : receiverIdx}, '${reason}');">
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx === null ? 'null' : receiverIdx}, '${reason}');">
       🏦 ขายทรัพย์สินคืนธนาคารเพื่อชำระหนี้
     </button>
-  `);
+  `, payerIdx);
+  syncOnlineState();
 }
 
 function getLiquidationValue(playerIdx) {
@@ -2059,8 +2125,8 @@ function openDebtSettlementModal(payerIdx, amount, receiverIdx, reason) {
           <span style="color:#94a3b8; font-size:0.82rem;">${hasBuildings ? (prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${prop.houses} หลัง`) : 'ไม่มีสิ่งปลูกสร้าง'}</span>
         </div>
         <div class="asset-actions">
-          ${hasBuildings ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="sellBuildingUnit(${id}); openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx}, '${reason}');">ขายบ้าน/โรงแรมคืน (+${sellBuildingRefund} บ.)</button>` : ''}
-          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${hasBuildings ? 'disabled title="ต้องขายบ้าน/โรงแรมออกก่อน"' : ''} onclick="sellDeedOutright(${id}); openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx}, '${reason}');">
+          ${hasBuildings ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="debtSellBuilding(${id}, ${payerIdx}, ${amount}, ${receiverIdx === null ? 'null' : receiverIdx}, '${reason}');">ขายบ้าน/โรงแรมคืน (+${sellBuildingRefund} บ.)</button>` : ''}
+          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${hasBuildings ? 'disabled title="ต้องขายบ้าน/โรงแรมออกก่อน"' : ''} onclick="debtSellDeed(${id}, ${payerIdx}, ${amount}, ${receiverIdx === null ? 'null' : receiverIdx}, '${reason}');">
             ขายขาดโฉนดคืนธนาคาร (+${sellDeedRefund} บ.)
           </button>
         </div>
@@ -2075,10 +2141,39 @@ function openDebtSettlementModal(payerIdx, amount, receiverIdx, reason) {
       ยอดที่ต้องจ่าย: <strong style="color:#ef4444;">${amount.toLocaleString()} บาท</strong> | เงินสดปัจจุบัน: <strong style="color:#4ade80;">${payer.money.toLocaleString()} บาท</strong>
     </div>
     ${itemsHTML}
-    <button class="btn btn-green" style="width:100%; justify-content:center; margin-top:8px;" ${!canPayNow ? 'disabled' : ''} onclick="closeActionModal(); chargePlayer(${payerIdx}, ${amount}, ${receiverIdx}, '${reason}');">
+    <button class="btn btn-green" style="width:100%; justify-content:center; margin-top:8px;" ${!canPayNow ? 'disabled' : ''} onclick="debtFinishPay(${payerIdx}, ${amount}, ${receiverIdx === null ? 'null' : receiverIdx}, '${reason}');">
       ✅ จ่ายเงิน ${amount.toLocaleString()} บาท
     </button>
-  `);
+  `, payerIdx);
+  if (state.mode === 'online' && isHost) syncOnlineState();
+}
+
+function debtSellBuilding(spaceId, payerIdx, amount, receiverIdx, reason) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_DEBT_SELL_BUILDING', spaceId, payerIdx, amount, receiverIdx, reason });
+    return;
+  }
+  sellBuildingUnit(spaceId, payerIdx);
+  openDebtSettlementModal(payerIdx, amount, receiverIdx, reason);
+}
+
+function debtSellDeed(spaceId, payerIdx, amount, receiverIdx, reason) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_DEBT_SELL_DEED', spaceId, payerIdx, amount, receiverIdx, reason });
+    return;
+  }
+  sellDeedOutright(spaceId, payerIdx);
+  openDebtSettlementModal(payerIdx, amount, receiverIdx, reason);
+}
+
+function debtFinishPay(payerIdx, amount, receiverIdx, reason) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_DEBT_PAY', payerIdx, amount, receiverIdx, reason });
+    closeActionModal();
+    return;
+  }
+  closeActionModal();
+  chargePlayer(payerIdx, amount, receiverIdx, reason);
 }
 
 function declareBankruptcy(payerIdx, receiverIdx, reason) {
@@ -2119,7 +2214,7 @@ function checkGameOver() {
         <p>เป็นผู้ร่ำรวยที่สุดคนสุดท้ายด้วยเงินสด <strong>${alive[0].money.toLocaleString()} บาท</strong></p>
       </div>
       <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); openSetupModal();">🔄 เล่นใหม่อีกครั้ง</button>
-    `);
+    `, 'all');
   }
 }
 
@@ -2142,7 +2237,6 @@ function openManageModal() {
         const prop = state.properties[id];
         const h = prop.houses || 0;
         const isBuildable = space.type === 'prop';
-        // Allow building on any owned buildable property (including the 3 random starting deeds) once per turn
         const canBuild = isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost;
         const buildLabel = h === 4 ? `สร้างโรงแรม (${space.houseCost} บ.)` : `สร้างบ้านหลังที่ ${h + 1} (${space.houseCost} บ.)`;
         const sellBuildingRefund = Math.floor((space.houseCost || 0) * 0.5);
@@ -2184,7 +2278,9 @@ function handleBuildClick(spaceId) {
     return;
   }
   buildOneUnit(spaceId);
-  openManageModal();
+  if (document.getElementById('manage-modal').classList.contains('open')) {
+    openManageModal();
+  }
 }
 
 function handleSellBuildingClick(spaceId) {
@@ -2227,11 +2323,12 @@ function buildOneUnit(spaceId) {
   syncOnlineState();
 }
 
-function sellBuildingUnit(spaceId) {
-  const player = state.players[state.currentTurn];
+function sellBuildingUnit(spaceId, ownerIdxOverride) {
+  const pIdx = ownerIdxOverride !== undefined ? ownerIdxOverride : state.currentTurn;
+  const player = state.players[pIdx];
   const space = BOARD_SPACES[spaceId];
   const prop = state.properties[spaceId];
-  if (!prop || prop.owner !== state.currentTurn || prop.houses <= 0) return;
+  if (!prop || prop.owner !== pIdx || prop.houses <= 0) return;
 
   const refund = Math.floor(space.houseCost * 0.5);
   prop.houses--;
@@ -2243,11 +2340,12 @@ function sellBuildingUnit(spaceId) {
   syncOnlineState();
 }
 
-function sellDeedOutright(spaceId) {
-  const player = state.players[state.currentTurn];
+function sellDeedOutright(spaceId, ownerIdxOverride) {
+  const pIdx = ownerIdxOverride !== undefined ? ownerIdxOverride : state.currentTurn;
+  const player = state.players[pIdx];
   const space = BOARD_SPACES[spaceId];
   const prop = state.properties[spaceId];
-  if (!prop || prop.owner !== state.currentTurn || prop.houses > 0) return;
+  if (!prop || prop.owner !== pIdx || prop.houses > 0) return;
 
   const refund = Math.floor(space.price * 0.5);
   delete state.properties[spaceId];
@@ -2299,7 +2397,7 @@ function inspectTile(spaceId) {
     ? `${state.players[prop.owner].name} (${prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${prop.houses} หลัง`})`
     : 'ธนาคาร (ยังไม่มีเจ้าของ)';
 
-  showActionModal(`
+  document.getElementById('action-modal-content').innerHTML = `
     <div class="modal-header"><span>📋 รายละเอียดโฉนด</span></div>
     <div class="deed-preview">
       <div class="deed-preview-head" style="background:${space.group};">${space.name}</div>
@@ -2316,7 +2414,8 @@ function inspectTile(spaceId) {
       </div>
     </div>
     <button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="closeActionModal()">ปิดหน้าต่าง</button>
-  `);
+  `;
+  document.getElementById('action-modal').classList.add('open');
 }
 
 // ==================== SIDEBAR & MODAL HELPERS ====================
@@ -2389,13 +2488,41 @@ function renderLogs() {
   box.innerHTML = state.logs.map(l => `<div class="log-item">${l}</div>`).join('');
 }
 
-function showActionModal(html) {
-  document.getElementById('action-modal-content').innerHTML = html;
-  document.getElementById('action-modal').classList.add('open');
+function showActionModal(html, target = 'all') {
+  state.activeModal = { target, html };
+  applyActiveModalForViewer();
+}
+
+function applyActiveModalForViewer() {
+  const modalEl = document.getElementById('action-modal');
+  const contentEl = document.getElementById('action-modal-content');
+  if (!state.activeModal) {
+    modalEl.classList.remove('open');
+    return;
+  }
+  const myIdx = getMyPlayerIndex();
+  const shouldShow = state.mode !== 'online'
+    || state.activeModal.target === 'all'
+    || state.activeModal.target === myIdx;
+
+  if (shouldShow) {
+    contentEl.innerHTML = state.activeModal.html;
+    modalEl.classList.add('open');
+  } else {
+    modalEl.classList.remove('open');
+  }
 }
 
 function closeActionModal() {
+  state.activeModal = null;
   document.getElementById('action-modal').classList.remove('open');
+  if (state.mode === 'online') {
+    if (isHost) {
+      syncOnlineState();
+    } else {
+      sendToHost({ type: 'REQ_CLOSE_MODAL' });
+    }
+  }
 }
 
 function openRulesModal() {
@@ -2499,6 +2626,7 @@ function joinOnlineRoom() {
         updateBoardVisuals();
         renderSidebar();
         renderLogs();
+        applyActiveModalForViewer();
       }
     });
   });
@@ -2508,12 +2636,32 @@ function handleHostReceivedData(conn, data) {
   if (data.type === 'JOIN') {
     lobbyMembers.push({ peerId: data.peerId, name: data.name });
     broadcastLobby();
+  } else if (data.type === 'REQ_CLOSE_MODAL') {
+    state.activeModal = null;
+    document.getElementById('action-modal').classList.remove('open');
+    syncOnlineState();
+  } else if (data.type === 'REQ_AUCTION_BID') {
+    placeAuctionBid(data.playerIdx, data.amount);
+  } else if (data.type === 'REQ_AUCTION_PASS') {
+    passAuctionBid(data.playerIdx);
+  } else if (data.type === 'REQ_APPLY_CARD' && state.players[data.playerIdx]?.peerId === conn.peer) {
+    closeActionModal();
+    applyEventCard(data.playerIdx, data.deckType);
+  } else if (data.type === 'REQ_DEBT_SELL_BUILDING' && state.players[data.payerIdx]?.peerId === conn.peer) {
+    debtSellBuilding(data.spaceId, data.payerIdx, data.amount, data.receiverIdx, data.reason);
+  } else if (data.type === 'REQ_DEBT_SELL_DEED' && state.players[data.payerIdx]?.peerId === conn.peer) {
+    debtSellDeed(data.spaceId, data.payerIdx, data.amount, data.receiverIdx, data.reason);
+  } else if (data.type === 'REQ_DEBT_PAY' && state.players[data.payerIdx]?.peerId === conn.peer) {
+    debtFinishPay(data.payerIdx, data.amount, data.receiverIdx, data.reason);
   } else if (data.type === 'REQ_ROLL' && state.players[state.currentTurn]?.peerId === conn.peer) {
     executeRoll();
   } else if (data.type === 'REQ_PAY_JAIL' && state.players[state.currentTurn]?.peerId === conn.peer) {
     payJailFineAndRoll();
   } else if (data.type === 'REQ_BUY' && state.players[state.currentTurn]?.peerId === conn.peer) {
     buyProperty(data.spaceId, data.withOneHouse);
+  } else if (data.type === 'REQ_START_AUCTION' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    closeActionModal();
+    startAuction(data.spaceId);
   } else if (data.type === 'REQ_BUYOUT' && state.players[state.currentTurn]?.peerId === conn.peer) {
     executePropertyBuyout(data.spaceId);
   } else if (data.type === 'REQ_BUILD' && state.players[state.currentTurn]?.peerId === conn.peer) {
@@ -2582,7 +2730,8 @@ function copyInviteLink() {
 
 // ==================== DOWNLOAD SELF-CONTAINED index.html ====================
 function downloadGameHTML() {
-  const docHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const docHTML = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
   const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
