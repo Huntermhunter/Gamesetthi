@@ -1382,17 +1382,17 @@ const BOARD_SPACES = [
   { id: 17, type: 'chest',   name: 'หีบสมบัติ', group: '#db2777', art: 'chest' },
   { id: 18, type: 'prop',    num: 14, name: 'เลข 14 สุราษฎร์ธานี', group: '#c2410c', price: 1800, rent: [180, 800, 2000, 4000, 5600, 7500], houseCost: 1000, art: 'island' },
   { id: 19, type: 'prop',    num: 15, name: 'เลข 15 สงขลา', group: '#c2410c', price: 2000, rent: [200, 900, 2200, 4400, 6200, 8200], houseCost: 1000, art: 'songkhla' },
-  { id: 20, type: 'rest',    name: 'แวะพัก', short: 'แวะพัก', sub: 'พักผ่อนตามสบาย' },
+  { id: 20, type: 'rest',    name: 'แวะพัก', short: 'แวะพัก', sub: 'พักผ่อนตามสบาย', art: 'tourism' },
   { id: 21, type: 'prop',    num: 16, name: 'เลข 16 เพชรบุรี', group: '#be123c', price: 2200, rent: [220, 1000, 2500, 5000, 7000, 9000], houseCost: 1500, art: 'phetchaburi' },
   { id: 22, type: 'destiny', name: 'ประตูดวง', group: '#d97706', art: 'destiny' },
   { id: 23, type: 'prop',    num: 17, name: 'เลข 17 เชียงใหม่', group: '#be123c', price: 2200, rent: [220, 1000, 2500, 5000, 7000, 9000], houseCost: 1500, art: 'chiangmai' },
-  { id: 24, type: 'prop',    num: 18, name: 'เลข 18 เชียงราย', group: '#be123c', price: 2400, rent: [240, 1100, 2800, 5500, 7600, 9800], houseCost: 1500, art: 'chiangmai' },
+  { id: 24, type: 'prop',    num: 18, name: 'เลข 18 เชียงราย', group: '#be123c', price: 2400, rent: [240, 1100, 2800, 5500, 7600, 9800], houseCost: 1500, art: 'chiangrai' },
   { id: 25, type: 'special', num: 19, name: 'เลข 19 รร.แกรนด์จอมเทียน', group: '#1d4ed8', price: 2000, rent: [400], art: 'hotel' },
   { id: 26, type: 'prop',    num: 20, name: 'เลข 20 แม่ฮ่องสอน', group: '#0f766e', price: 2600, rent: [260, 1200, 3000, 6000, 8200, 10500], houseCost: 1500, art: 'mountain' },
   { id: 27, type: 'prop',    num: 21, name: 'เลข 21 ลำปาง', group: '#0f766e', price: 2600, rent: [260, 1200, 3000, 6000, 8200, 10500], houseCost: 1500, art: 'lampang' },
   { id: 28, type: 'special', num: 22, name: 'เลข 22 การประปา', group: '#0284c7', price: 1500, rent: [350], art: 'water' },
   { id: 29, type: 'prop',    num: 23, name: 'เลข 23 โคราช', group: '#0f766e', price: 2800, rent: [280, 1300, 3300, 6500, 8800, 11200], houseCost: 1500, art: 'korat' },
-  { id: 30, type: 'gotojail',name: 'ไปเข้าคุก', short: 'ไปเข้าคุก!', sub: 'ตรงไปเข้าคุกทันที' },
+  { id: 30, type: 'gotojail',name: 'ไปเข้าคุก', short: 'ไปเข้าคุก!', sub: 'ตรงไปเข้าคุกทันที', art: 'police' },
   { id: 31, type: 'prop',    num: 24, name: 'เลข 24 ดรีมเวิล์ด', group: '#4338ca', price: 3000, rent: [300, 1400, 3600, 7200, 9600, 12200], houseCost: 2000, art: 'dreamworld' },
   { id: 32, type: 'prop',    num: 25, name: 'เลข 25 สุรินทร์', group: '#4338ca', price: 3000, rent: [300, 1400, 3600, 7200, 9600, 12200], houseCost: 2000, art: 'elephant' },
   { id: 33, type: 'chest',   name: 'หีบสมบัติ', group: '#db2777', art: 'chest' },
@@ -1470,7 +1470,7 @@ const TILE_WEBP_FILES = new Set([
   'phetchaburi', 'chiangmai', 'mountain', 'lampang', 'korat',
   'dreamworld', 'elephant', 'ubon', 'airport', 'swing',
   'hotel', 'jail', 'water', 'electric', 'tourism',
-  'chest', 'destiny', 'start', 'tax'
+  'chest', 'destiny', 'start', 'tax', 'police', 'chiangrai'
 ]);
 
 function getTileArtSVG(art, groupColor, label = '') {
@@ -1908,15 +1908,22 @@ function buildBoard() {
       if (space.type === 'rest') icon = '🏖️';
       if (space.type === 'gotojail') icon = '🚓';
       if (space.type === 'jail' || space.type === 'gotojail') {
+        const cornerArt = space.type === 'gotojail' ? 'police' : 'jail';
         tile.innerHTML = `
           <div class="tile-header" style="width:100%;background:${space.type === 'gotojail' ? '#991b1b' : '#334155'};"><span>${space.short}</span></div>
-          <div class="tile-art" style="width:100%;">${getTileArtSVG('jail', '#334155', space.name)}</div>
+          <div class="tile-art" style="width:100%;">${getTileArtSVG(cornerArt, '#334155', space.name)}</div>
           <div class="tile-price" style="width:100%;">${space.sub}</div>
         `;
       } else if (space.type === 'start') {
         tile.innerHTML = `
           <div class="tile-header" style="width:100%;background:#15803d;"><span>${space.short}</span></div>
           <div class="tile-art" style="width:100%;">${getTileArtSVG('start', '#15803d', space.name)}</div>
+          <div class="tile-price" style="width:100%;">${space.sub}</div>
+        `;
+      } else if (space.type === 'rest') {
+        tile.innerHTML = `
+          <div class="tile-header" style="width:100%;background:#0284c7;"><span>${space.short}</span></div>
+          <div class="tile-art" style="width:100%;">${getTileArtSVG('tourism', '#0284c7', space.name)}</div>
           <div class="tile-price" style="width:100%;">${space.sub}</div>
         `;
       } else {
