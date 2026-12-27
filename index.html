@@ -936,7 +936,7 @@
     </div>
     <div style="font-size:0.9rem; line-height:1.55; color:#e2e8f0; display:flex; flex-direction:column; gap:8px;">
       <div><strong>1. เริ่มเกม &amp; สุ่มโฉนด:</strong> ผู้เล่นทุกคนได้รับเงินตั้งต้น <strong>15,000 บาท</strong> และสุ่มรับ <strong>โฉนดว่างคนละ 3 ใบ</strong> (ยังไม่มีบ้าน/โรงแรม) จากนั้นทอยลูกเต๋า 2 ลูก ผู้ที่ได้แต้มสูงสุดได้เริ่มเดินก่อน</div>
-      <div><strong>2. การซื้อที่ดิน &amp; สร้างบ้าน:</strong> เมื่อตกที่ดินว่าง สามารถซื้อตามราคาหน้าช่อง และ <strong>ซื้อบ้าน 1 หลังได้ทันที</strong> จากนั้นซื้อเพิ่มได้อีกคราวละ 1 หลังเมื่อ <strong>เดินครบ 1 รอบ</strong> หรือ <strong>เดินมาหยุด ณ ที่ดินของตนอีก</strong> (สูงสุด 4 หลัง แล้วจึงซื้อโรงแรม 1 หลัง)</div>
+      <div><strong>2. การซื้อที่ดิน &amp; สร้างบ้าน:</strong> เมื่อตกที่ดินว่าง สามารถซื้อตามราคาหน้าช่อง และ <strong>ซื้อบ้าน 1 หลังได้ทันที</strong> รวมถึงสามารถกดสร้างบ้านบนโฉนดที่มีอยู่ได้คราวละ 1 หลังต่อตาเดิน (สูงสุด 4 หลัง แล้วจึงซื้อโรงแรม 1 หลัง)</div>
       <div><strong>3. สถานที่ห้ามสร้างบ้าน/โรงแรม:</strong> <em>การไฟฟ้า, การประปา, รร.เซนทรัล, รร.การ์เด้น, รร.เอมเมอรัล, รร.แกรนด์จอมเทียน, โนโวเทล</em> เก็บค่าเช่าตามโฉนดแต่สร้างบ้านเพิ่มไม่ได้</div>
       <div><strong>4. การเปิดประมูล:</strong> หากไม่ซื้อที่ดินว่าง สามารถเปิดประมูลให้นายธนาคารเริ่มประมูลแข่งขันกันได้</div>
       <div><strong>5. การซื้อต่อทรัพย์สิน:</strong> เมื่อเดินตกที่ดินของผู้เล่นอื่น หลังจ่ายค่าเช่าแล้ว สามารถเลือก <strong>ซื้อต่อ</strong> ได้ในราคาที่ดินรวมมูลค่าบ้านและโรงแรมทั้งหมดที่มีอยู่</div>
@@ -1182,7 +1182,6 @@ function getGridCoords(index) {
 
 function buildBoard() {
   const grid = document.getElementById('board-grid');
-  // Remove existing tiles while keeping .board-center
   grid.querySelectorAll('.tile').forEach(el => el.remove());
 
   BOARD_SPACES.forEach((space, idx) => {
@@ -1257,7 +1256,6 @@ function renderPawns() {
   const cRect = container.getBoundingClientRect();
   if (cRect.width === 0) return;
 
-  // Group players by position to offset overlapping pawns
   const posGroups = {};
   state.players.forEach((p, idx) => {
     if (p.bankrupt) return;
@@ -1390,7 +1388,7 @@ function initializeMatch(players, mode) {
   state.canRollAgain = false;
   state.builtThisTurn = false;
 
-  // Deal 3 random vacant deeds (no houses/hotels) to each player
+  // Deal 3 random vacant deeds (no houses/hotels) to each player immediately
   const buyableIds = BOARD_SPACES.filter(s => s.type === 'prop' || s.type === 'special').map(s => s.id);
   for (let i = buyableIds.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1416,7 +1414,7 @@ function initializeMatch(players, mode) {
   state.rolloffScores = {};
   state.currentTurn = state.rolloffCandidates[0];
 
-  addLog('🎉 เริ่มเกม ซุปเปอร์เศรษฐี! แจกเงินตั้งต้นคนละ 15,000 บาท และสุ่มโฉนดคนละ 3 ใบ');
+  addLog('🎉 เริ่มเกม ซุปเปอร์เศรษฐี! แจกเงินตั้งต้นคนละ 15,000 บาท และสุ่มโฉนดคนละ 3 ใบทันที');
   dealtSummary.forEach(item => {
     addLog(`📜 <strong>${item.player.name}</strong> ได้รับโฉนดเริ่มต้น: ${item.deeds.join(', ')}`);
   });
@@ -1426,7 +1424,6 @@ function initializeMatch(players, mode) {
   renderSidebar();
   syncOnlineState();
 
-  // Show dealt deeds modal
   const summaryHTML = dealtSummary.map(item => `
     <div style="background:#0f172a; border-left:4px solid ${item.player.color}; padding:8px 10px; border-radius:6px; margin-bottom:8px;">
       <div style="font-weight:700; color:#fde047;">${item.player.name} (เงินสด 15,000 บ.)</div>
@@ -1463,7 +1460,6 @@ function executeRoll() {
   const player = state.players[state.currentTurn];
   if (!player) return;
 
-  // Check jail fine rule before rolling in playing phase
   if (state.phase === 'playing' && player.inJail && !state.hasRolledThisTurn) {
     showActionModal(`
       <div class="modal-header"><span>⛓️ ${player.name} อยู่ในคุก!</span></div>
@@ -1526,7 +1522,6 @@ function performDiceAnimationAndMove() {
       renderSidebar();
       syncOnlineState();
     } else {
-      // Evaluate highest rolloff
       let maxScore = -1;
       state.rolloffCandidates.forEach(pIdx => {
         if (state.rolloffScores[pIdx] > maxScore) maxScore = state.rolloffScores[pIdx];
@@ -1590,7 +1585,6 @@ function movePlayerSteps(playerIdx, steps) {
     player.pos = (player.pos + 1) % BOARD_SPACES.length;
     SFX.step();
 
-    // Passing or landing on Start (0)
     if (player.pos === 0) {
       player.money += 2000;
       player.passedStartOnce = true;
@@ -1610,7 +1604,7 @@ function movePlayerSteps(playerIdx, steps) {
 }
 
 function sendPlayerToJail(player) {
-  player.pos = 10; // ช่องเข้าคุก
+  player.pos = 10;
   player.inJail = true;
   state.canRollAgain = false;
   state.hasRolledThisTurn = true;
@@ -1656,12 +1650,10 @@ function resolveSpaceLanding(playerIdx) {
 
   if (space.type === 'prop' || space.type === 'special') {
     const prop = state.properties[space.id];
-    // Unowned
     if (!prop || prop.owner === null || prop.owner === undefined) {
       offerBuyOrAuction(playerIdx, space);
       return;
     }
-    // Owned by self
     if (prop.owner === playerIdx) {
       addLog(`🏡 <strong>${player.name}</strong> กลับมาหยุด ณ ที่ดินของตนเอง (${space.name})`);
       if (space.type === 'prop' && prop.houses < 5 && !state.builtThisTurn) {
@@ -1671,7 +1663,6 @@ function resolveSpaceLanding(playerIdx) {
       syncOnlineState();
       return;
     }
-    // Owned by another player -> Pay rent, then offer buyout!
     const owner = state.players[prop.owner];
     const rentDue = calculateRent(space, prop);
     addLog(`💰 <strong>${player.name}</strong> ตกที่ดินของ <strong>${owner.name}</strong> (${space.name}) ต้องจ่ายค่าเช่า ${rentDue.toLocaleString()} บาท`);
@@ -1930,7 +1921,7 @@ function finishAuction() {
 function drawEventCard(playerIdx, deckType) {
   const deck = deckType === 'destiny' ? DESTINY_CARDS : CHEST_CARDS;
   const card = deck.shift();
-  deck.push(card); // Put back at bottom of deck per rule
+  deck.push(card);
 
   const title = deckType === 'destiny' ? '🏛️ เปิดบัตร ประตูดวง' : '💰 เปิดบัตร หีบสมบัติ';
   const bg = deckType === 'destiny' ? '#fef9c3' : '#fce7f3';
@@ -1950,7 +1941,7 @@ function drawEventCard(playerIdx, deckType) {
 
 function applyEventCard(playerIdx, deckType) {
   const deck = deckType === 'destiny' ? DESTINY_CARDS : CHEST_CARDS;
-  const card = deck[deck.length - 1]; // Just moved to bottom
+  const card = deck[deck.length - 1];
   const player = state.players[playerIdx];
 
   if (card.type === 'money') {
@@ -2018,15 +2009,12 @@ function chargePlayer(payerIdx, amount, receiverIdx, reason, onPaidCallback) {
     return;
   }
 
-  // Not enough cash -> Check total liquidation value (50% of houses + 50% of deeds)
   const netWorth = payer.money + getLiquidationValue(payerIdx);
   if (netWorth < amount) {
-    // Bankrupt!
     declareBankruptcy(payerIdx, receiverIdx, reason);
     return;
   }
 
-  // Must sell buildings/deeds outright back to bank to cover debt
   showActionModal(`
     <div class="modal-header"><span>⚠️ เงินสดไม่พอจ่าย (${reason})</span></div>
     <p><strong>${payer.name}</strong> ต้องจ่ายเงิน <strong>${amount.toLocaleString()} บาท</strong> แต่มีเงินสดเพียง <strong>${payer.money.toLocaleString()} บาท</strong></p>
@@ -2104,7 +2092,6 @@ function declareBankruptcy(payerIdx, receiverIdx, reason) {
     state.players[receiverIdx].money += remainingCash;
   }
 
-  // Return all deeds to bank
   Object.keys(state.properties).forEach(sId => {
     if (state.properties[sId].owner === payerIdx) {
       delete state.properties[sId];
@@ -2148,14 +2135,15 @@ function openManageModal() {
   } else {
     body.innerHTML = `
       <div style="font-size:0.85rem; color:#fde047; margin-bottom:10px;">
-        เงินสด: <strong>${player.money.toLocaleString()} บาท</strong> | กติกา: สร้างบ้านเพิ่มได้เมื่อเดินครบ 1 รอบหรือหยุดที่ดินตน (ขายขาดโฉนดคืนธนาคารได้ 50%)
+        เงินสด: <strong>${player.money.toLocaleString()} บาท</strong> | สร้างบ้าน/โรงแรมได้คราวละ 1 หลังต่อตาเดิน (ขายขาดโฉนดคืนธนาคารได้ 50%)
       </div>
       ${ownedIds.map(id => {
         const space = BOARD_SPACES[id];
         const prop = state.properties[id];
         const h = prop.houses || 0;
         const isBuildable = space.type === 'prop';
-        const canBuild = isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost && (player.passedStartOnce || player.pos === id);
+        // Allow building on any owned buildable property (including the 3 random starting deeds) once per turn
+        const canBuild = isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost;
         const buildLabel = h === 4 ? `สร้างโรงแรม (${space.houseCost} บ.)` : `สร้างบ้านหลังที่ ${h + 1} (${space.houseCost} บ.)`;
         const sellBuildingRefund = Math.floor((space.houseCost || 0) * 0.5);
         const sellDeedRefund = Math.floor(space.price * 0.5);
@@ -2170,9 +2158,9 @@ function openManageModal() {
             </div>
             <div style="font-size:0.8rem; color:#cbd5e1;">ค่าเช่าปัจจุบัน: <strong>${calculateRent(space, prop).toLocaleString()} บาท</strong></div>
             <div class="asset-actions">
-              ${isBuildable && h < 5 ? `<button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBuild ? 'disabled' : ''} onclick="buildOneUnit(${id}); openManageModal();">+ ${buildLabel}</button>` : ''}
-              ${isBuildable && h > 0 ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="sellBuildingUnit(${id}); openManageModal();">ขายสิ่งปลูกสร้างคืน (+${sellBuildingRefund} บ.)</button>` : ''}
-              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${h > 0 ? 'disabled title="ต้องขายบ้าน/โรงแรมออกให้หมดก่อน"' : ''} onclick="sellDeedOutright(${id}); openManageModal();">
+              ${isBuildable && h < 5 ? `<button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBuild ? 'disabled' : ''} onclick="handleBuildClick(${id});">+ ${buildLabel}</button>` : ''}
+              ${isBuildable && h > 0 ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="handleSellBuildingClick(${id});">ขายสิ่งปลูกสร้างคืน (+${sellBuildingRefund} บ.)</button>` : ''}
+              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${h > 0 ? 'disabled title="ต้องขายบ้าน/โรงแรมออกให้หมดก่อน"' : ''} onclick="handleSellDeedClick(${id});">
                 ขายขาดโฉนดคืนธนาคาร (+${sellDeedRefund} บ.)
               </button>
             </div>
@@ -2188,12 +2176,45 @@ function closeManageModal() {
   document.getElementById('manage-modal').classList.remove('open');
 }
 
+function handleBuildClick(spaceId) {
+  if (!isMyTurnOnline()) return;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_BUILD', spaceId });
+    closeManageModal();
+    return;
+  }
+  buildOneUnit(spaceId);
+  openManageModal();
+}
+
+function handleSellBuildingClick(spaceId) {
+  if (!isMyTurnOnline()) return;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_SELL_BUILDING', spaceId });
+    closeManageModal();
+    return;
+  }
+  sellBuildingUnit(spaceId);
+  openManageModal();
+}
+
+function handleSellDeedClick(spaceId) {
+  if (!isMyTurnOnline()) return;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_SELL_DEED', spaceId });
+    closeManageModal();
+    return;
+  }
+  sellDeedOutright(spaceId);
+  openManageModal();
+}
+
 function buildOneUnit(spaceId) {
   const player = state.players[state.currentTurn];
   const space = BOARD_SPACES[spaceId];
   const prop = state.properties[spaceId];
   if (!prop || prop.owner !== state.currentTurn || space.type !== 'prop' || prop.houses >= 5) return;
-  if (player.money < space.houseCost) return;
+  if (state.builtThisTurn || player.money < space.houseCost) return;
 
   player.money -= space.houseCost;
   prop.houses++;
@@ -2229,7 +2250,7 @@ function sellDeedOutright(spaceId) {
   if (!prop || prop.owner !== state.currentTurn || prop.houses > 0) return;
 
   const refund = Math.floor(space.price * 0.5);
-  delete state.properties[spaceId]; // Outright sale: deed returns to bank
+  delete state.properties[spaceId];
   player.money += refund;
   SFX.coin();
   addLog(`🏦 <strong>${player.name}</strong> ขายขาดโฉนด <strong>${space.name}</strong> คืนธนาคาร (รับเงิน ${refund.toLocaleString()} บาท) โฉนดกลับไปอยู่ที่ธนาคารแล้ว`);
@@ -2495,6 +2516,12 @@ function handleHostReceivedData(conn, data) {
     buyProperty(data.spaceId, data.withOneHouse);
   } else if (data.type === 'REQ_BUYOUT' && state.players[state.currentTurn]?.peerId === conn.peer) {
     executePropertyBuyout(data.spaceId);
+  } else if (data.type === 'REQ_BUILD' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    buildOneUnit(data.spaceId);
+  } else if (data.type === 'REQ_SELL_BUILDING' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    sellBuildingUnit(data.spaceId);
+  } else if (data.type === 'REQ_SELL_DEED' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    sellDeedOutright(data.spaceId);
   } else if (data.type === 'REQ_END_TURN' && state.players[state.currentTurn]?.peerId === conn.peer) {
     advanceToNextPlayer();
   }
