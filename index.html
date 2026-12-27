@@ -939,7 +939,6 @@
       <div><strong>1. เริ่มเกม &amp; สุ่มโฉนด:</strong> ผู้เล่นทุกคนได้รับเงินตั้งต้น <strong>15,000 บาท</strong> และสุ่มรับ <strong>โฉนดว่างคนละ 3 ใบ</strong> (ยังไม่มีบ้าน/โรงแรม) จากนั้นทอยลูกเต๋า 2 ลูก ผู้ที่ได้แต้มสูงสุดได้เริ่มเดินก่อน</div>
       <div><strong>2. การซื้อที่ดิน &amp; สร้างบ้าน:</strong> เมื่อตกที่ดินว่าง สามารถซื้อตามราคาหน้าช่อง และ <strong>ซื้อบ้าน 1 หลังได้ทันที</strong> รวมถึงสามารถกดสร้างบ้านบนโฉนดที่มีอยู่ได้คราวละ 1 หลังต่อตาเดิน (สูงสุด 4 หลัง แล้วจึงซื้อโรงแรม 1 หลัง)</div>
       <div><strong>3. สถานที่ห้ามสร้างบ้าน/โรงแรม:</strong> <em>การไฟฟ้า, การประปา, รร.เซนทรัล, รร.การ์เด้น, รร.เอมเมอรัล, รร.แกรนด์จอมเทียน, โนโวเทล</em> เก็บค่าเช่าตามโฉนดแต่สร้างบ้านเพิ่มไม่ได้</div>
-      <div><strong>4. การเปิดประมูล:</strong> หากไม่ซื้อที่ดินว่าง สามารถเปิดประมูลให้นายธนาคารเริ่มประมูลแข่งขันกันได้</div>
       <div><strong>5. การซื้อต่อทรัพย์สิน:</strong> เมื่อเดินตกที่ดินของผู้เล่นอื่น หลังจ่ายค่าเช่าแล้ว สามารถเลือก <strong>ซื้อต่อ</strong> ได้ในราคาที่ดินรวมมูลค่าบ้านและโรงแรมทั้งหมดที่มีอยู่</div>
       <div><strong>6. การขายขาดคืนธนาคาร (ไม่มีจำนอง):</strong> หากต้องการเงินสด สามารถขายบ้าน/โรงแรมครึ่งราคา และ <strong>ขายขาดโฉนดคืนธนาคาร 50%</strong> โดยโฉนดจะกลับไปอยู่ที่ธนาคารให้คนอื่นซื้อได้ใหม่</div>
       <div><strong>7. คุก &amp; เงินเดือน:</strong> เดินผ่านจุดเริ่มต้นรับเงินเดือน <strong>2,000 บาท</strong> / ทอยเบิ้ลได้เดินต่อ (เบิ้ล 3 ครั้งติดเข้าคุก) / เมื่ออยู่ในคุกต้องเสียค่าปรับ <strong>500 บาทก่อนทอยลูกเต๋า</strong> (ส่วนการเดินตกช่องเข้าคุกเป็นการแวะพัก ไม่ติดคุก)</div>
@@ -1507,27 +1506,35 @@ function payJailFineAndRoll() {
 }
 
 let lastPlayedRollAnimId = 0;
+let activeSpinTimer = null;
 
 function playDiceShakeEffect(finalVals) {
   const shaker = document.getElementById('dice-shaker');
   if (!shaker) return;
+  if (activeSpinTimer) {
+    clearInterval(activeSpinTimer);
+    activeSpinTimer = null;
+  }
   shaker.classList.remove('shaking');
   void shaker.offsetWidth;
   shaker.classList.add('shaking');
   SFX.dice();
 
   let ticks = 0;
-  const spinTimer = setInterval(() => {
+  renderDice([Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1], true);
+  activeSpinTimer = setInterval(() => {
     ticks++;
-    if (ticks < 5) {
+    if (ticks < 7) {
       const r1 = Math.floor(Math.random() * 6) + 1;
       const r2 = Math.floor(Math.random() * 6) + 1;
       renderDice([r1, r2], true);
     } else {
-      clearInterval(spinTimer);
+      clearInterval(activeSpinTimer);
+      activeSpinTimer = null;
+      shaker.classList.remove('shaking');
       renderDice(finalVals, false);
     }
-  }, 65);
+  }, 75);
 }
 
 function performDiceAnimationAndMove() {
@@ -1537,6 +1544,7 @@ function performDiceAnimationAndMove() {
   state.rollAnimId = (state.rollAnimId || 0) + 1;
   lastPlayedRollAnimId = state.rollAnimId;
   playDiceShakeEffect(state.dice);
+  broadcastDiceRoll(state.dice, state.rollAnimId, state.currentTurn);
 
   const player = state.players[state.currentTurn];
 
@@ -1746,8 +1754,8 @@ function offerBuyOrAuction(playerIdx, space) {
           🏠 ซื้อโฉนด + ซื้อบ้าน 1 หลังทันที (${(space.price + space.houseCost).toLocaleString()} บาท)
         </button>
       ` : ''}
-      <button class="btn btn-red" style="justify-content:center;" onclick="closeActionModal(); startAuction(${space.id});">
-        🔨 ไม่ซื้อ / เปิดประมูล
+      <button class="btn btn-dark" style="justify-content:center;" onclick="closeActionModal()">
+        ไม่ซื้อ (ผ่าน)
       </button>
     </div>
   `, playerIdx);
@@ -1850,142 +1858,6 @@ function executePropertyBuyout(spaceId) {
 
   SFX.coin();
   addLog(`🤝 <strong>${buyer.name}</strong> ซื้อต่อ <strong>${space.name}</strong> (รวมสิ่งปลูกสร้าง) จาก <strong>${owner.name}</strong> ในราคา ${buyoutPrice.toLocaleString()} บาท!`);
-  closeActionModal();
-  updateBoardVisuals();
-  renderSidebar();
-  syncOnlineState();
-}
-
-// ==================== AUCTION SYSTEM ====================
-let auctionState = null;
-
-function startAuction(spaceId) {
-  if (state.mode === 'online' && !isHost) {
-    sendToHost({ type: 'REQ_START_AUCTION', spaceId });
-    return;
-  }
-  const space = BOARD_SPACES[spaceId];
-  auctionState = {
-    spaceId,
-    highBid: 0,
-    highBidder: null,
-    passed: {}
-  };
-  addLog(`🔨 นายธนาคารเปิดประมูล <strong>${space.name}</strong> (ราคาเริ่มต้นเท่าใดก็ได้)`);
-  renderAuctionModal();
-}
-
-function renderAuctionModal() {
-  if (!auctionState) return;
-  const space = BOARD_SPACES[auctionState.spaceId];
-  const activePlayers = state.players.map((p, idx) => ({ p, idx })).filter(x => !x.p.bankrupt && !auctionState.passed[x.idx]);
-
-  if (activePlayers.length === 0 || (activePlayers.length === 1 && auctionState.highBidder !== null)) {
-    finishAuction();
-    return;
-  }
-
-  const rows = activePlayers.map(({ p, idx }) => {
-    const minBid = auctionState.highBid + 100;
-    const canBid = p.money >= minBid;
-    const isMyRow = state.mode !== 'online' || p.peerId === myPeerId;
-    return `
-      <div style="display:flex; align-items:center; justify-content:space-between; background:#0f172a; padding:8px 10px; border-radius:8px; margin-bottom:6px; border-left:4px solid ${p.color};">
-        <div>
-          <div style="font-weight:700;">${p.name}</div>
-          <div style="font-size:0.78rem; color:#94a3b8;">เงินสด: ${p.money.toLocaleString()} บ.</div>
-        </div>
-        <div style="display:flex; gap:5px;">
-          <button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${(!canBid || !isMyRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${minBid})">+100 (${minBid})</button>
-          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${(p.money < auctionState.highBid + 300 || !isMyRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${auctionState.highBid + 300})">+300</button>
-          <button class="btn btn-dark" style="padding:5px 8px; font-size:0.8rem;" ${!isMyRow ? 'disabled' : ''} onclick="passAuctionBid(${idx})">ผ่าน</button>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  const leaderText = auctionState.highBidder !== null
-    ? `<strong style="color:#4ade80;">${state.players[auctionState.highBidder].name}</strong> เสนอสูงสุดที่ <strong>${auctionState.highBid.toLocaleString()} บาท</strong>`
-    : 'ยังไม่มีผู้เสนอราคา (เริ่มต้นที่ 100 บาท)';
-
-  const html = `
-    <div class="modal-header"><span>🔨 เปิดประมูล: ${space.name}</span></div>
-    <div style="background:#1e293b; border:1px solid #475569; padding:8px 10px; border-radius:8px; margin-bottom:10px; font-size:0.9rem;">
-      ราคาหน้าโฉนด: ${space.price.toLocaleString()} บ. | สถานะ: ${leaderText}
-    </div>
-    ${rows}
-    ${(state.mode !== 'online' || isHost) ? `<button class="btn btn-red" style="width:100%; justify-content:center; margin-top:8px;" onclick="finishAuction()">ปิดการประมูล</button>` : ''}
-  `;
-
-  showActionModal(html, 'all');
-  if (state.mode === 'online' && isHost) {
-    clientConns.forEach(c => {
-      const guestIdx = state.players.findIndex(p => p.peerId === c.peer);
-      const guestRows = activePlayers.map(({ p, idx }) => {
-        const minBid = auctionState.highBid + 100;
-        const canBid = p.money >= minBid;
-        const isGuestRow = idx === guestIdx;
-        return `
-          <div style="display:flex; align-items:center; justify-content:space-between; background:#0f172a; padding:8px 10px; border-radius:8px; margin-bottom:6px; border-left:4px solid ${p.color};">
-            <div>
-              <div style="font-weight:700;">${p.name}</div>
-              <div style="font-size:0.78rem; color:#94a3b8;">เงินสด: ${p.money.toLocaleString()} บ.</div>
-            </div>
-            <div style="display:flex; gap:5px;">
-              <button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${(!canBid || !isGuestRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${minBid})">+100 (${minBid})</button>
-              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${(p.money < auctionState.highBid + 300 || !isGuestRow) ? 'disabled' : ''} onclick="placeAuctionBid(${idx}, ${auctionState.highBid + 300})">+300</button>
-              <button class="btn btn-dark" style="padding:5px 8px; font-size:0.8rem;" ${!isGuestRow ? 'disabled' : ''} onclick="passAuctionBid(${idx})">ผ่าน</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      const guestHTML = `
-        <div class="modal-header"><span>🔨 เปิดประมูล: ${space.name}</span></div>
-        <div style="background:#1e293b; border:1px solid #475569; padding:8px 10px; border-radius:8px; margin-bottom:10px; font-size:0.9rem;">
-          ราคาหน้าโฉนด: ${space.price.toLocaleString()} บ. | สถานะ: ${leaderText}
-        </div>
-        ${guestRows}
-      `;
-      c.send({ type: 'STATE', state: { ...state, activeModal: { target: 'all', html: guestHTML } } });
-    });
-  }
-}
-
-function placeAuctionBid(playerIdx, amount) {
-  if (state.mode === 'online' && !isHost) {
-    sendToHost({ type: 'REQ_AUCTION_BID', playerIdx, amount });
-    return;
-  }
-  if (!auctionState) return;
-  auctionState.highBid = amount;
-  auctionState.highBidder = playerIdx;
-  SFX.coin();
-  renderAuctionModal();
-}
-
-function passAuctionBid(playerIdx) {
-  if (state.mode === 'online' && !isHost) {
-    sendToHost({ type: 'REQ_AUCTION_PASS', playerIdx });
-    return;
-  }
-  if (!auctionState) return;
-  auctionState.passed[playerIdx] = true;
-  renderAuctionModal();
-}
-
-function finishAuction() {
-  if (!auctionState) return;
-  const space = BOARD_SPACES[auctionState.spaceId];
-  if (auctionState.highBidder !== null && auctionState.highBid > 0) {
-    const winner = state.players[auctionState.highBidder];
-    winner.money -= auctionState.highBid;
-    state.properties[space.id] = { owner: auctionState.highBidder, houses: 0 };
-    SFX.build();
-    addLog(`🔨 <strong>${winner.name}</strong> ชนะการประมูล <strong>${space.name}</strong> ในราคา ${auctionState.highBid.toLocaleString()} บาท!`);
-  } else {
-    addLog(`🔨 ไม่มีผู้ประมูล <strong>${space.name}</strong> โฉนดยังคงอยู่ที่ธนาคาร`);
-  }
-  auctionState = null;
   closeActionModal();
   updateBoardVisuals();
   renderSidebar();
@@ -2729,15 +2601,21 @@ function joinOnlineRoom() {
       if (data.type === 'LOBBY') {
         lobbyMembers = data.members;
         updateLobbyUI();
+      } else if (data.type === 'DICE_ROLL') {
+        lastPlayedRollAnimId = data.rollAnimId || lastPlayedRollAnimId;
+        state.dice = data.dice || [1, 1];
+        playDiceShakeEffect(state.dice);
       } else if (data.type === 'STATE') {
         document.getElementById('setup-modal').classList.remove('open');
         const prevPosMap = state.players.map(p => p.pos);
+        const incomingAnimId = data.state.rollAnimId || 0;
+        const incomingDice = data.state.dice || [1, 1];
         Object.assign(state, data.state);
-        if (state.rollAnimId && state.rollAnimId !== lastPlayedRollAnimId) {
-          lastPlayedRollAnimId = state.rollAnimId;
-          playDiceShakeEffect(state.dice);
-        } else {
-          renderDice(state.dice);
+        if (incomingAnimId && incomingAnimId !== lastPlayedRollAnimId) {
+          lastPlayedRollAnimId = incomingAnimId;
+          playDiceShakeEffect(incomingDice);
+        } else if (!document.getElementById('dice-shaker')?.classList.contains('shaking')) {
+          renderDice(incomingDice);
         }
         const anyMoved = state.players.some((p, idx) => prevPosMap[idx] !== undefined && prevPosMap[idx] !== p.pos);
         if (anyMoved) SFX.step();
@@ -2784,10 +2662,6 @@ function handleHostReceivedData(conn, data) {
     state.activeModal = null;
     document.getElementById('action-modal').classList.remove('open');
     syncOnlineState();
-  } else if (data.type === 'REQ_AUCTION_BID') {
-    placeAuctionBid(data.playerIdx, data.amount);
-  } else if (data.type === 'REQ_AUCTION_PASS') {
-    passAuctionBid(data.playerIdx);
   } else if (data.type === 'REQ_APPLY_CARD' && state.players[data.playerIdx]?.peerId === conn.peer) {
     closeActionModal();
     applyEventCard(data.playerIdx, data.deckType);
@@ -2803,9 +2677,6 @@ function handleHostReceivedData(conn, data) {
     payJailFineAndRoll();
   } else if (data.type === 'REQ_BUY' && state.players[state.currentTurn]?.peerId === conn.peer) {
     buyProperty(data.spaceId, data.withOneHouse);
-  } else if (data.type === 'REQ_START_AUCTION' && state.players[state.currentTurn]?.peerId === conn.peer) {
-    closeActionModal();
-    startAuction(data.spaceId);
   } else if (data.type === 'REQ_BUYOUT' && state.players[state.currentTurn]?.peerId === conn.peer) {
     executePropertyBuyout(data.spaceId);
   } else if (data.type === 'REQ_BUILD' && state.players[state.currentTurn]?.peerId === conn.peer) {
@@ -2857,6 +2728,11 @@ function hostStartOnlineGame() {
 function syncOnlineState() {
   if (state.mode !== 'online' || !isHost) return;
   clientConns.forEach(c => c.send({ type: 'STATE', state }));
+}
+
+function broadcastDiceRoll(diceVals, rollAnimId, rollerIdx) {
+  if (state.mode !== 'online' || !isHost) return;
+  clientConns.forEach(c => c.send({ type: 'DICE_ROLL', dice: diceVals, rollAnimId, rollerIdx }));
 }
 
 function sendToHost(payload) {
