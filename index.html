@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ซุปเปอร์เศรษฐี ยุค 90 (Super Setthi 90s)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,10 +153,11 @@
   /* Board Wrapper */
   .board-container {
     position: relative;
-    width: min(86vh, 860px);
-    height: min(86vh, 860px);
-    min-width: 580px;
-    min-height: 580px;
+    width: min(86dvh, 860px);
+    height: min(86dvh, 860px);
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
     background: linear-gradient(145deg, #3aa687 0%, #2c8f73 55%, #1d6954 100%);
     padding: 14px;
     border-radius: 14px;
@@ -1072,7 +1073,204 @@
     font-weight: 700;
   }
 
-  @media (max-width: 980px) {
+  /* Mobile Landscape: Desktop-like side-by-side layout */
+  @media (orientation: landscape) and (max-height: 620px) {
+    body {
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+    .top-bar {
+      padding: 4px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left));
+      gap: 6px;
+      border-bottom-width: 2px;
+    }
+    .brand-badge {
+      font-size: 0.95rem;
+      padding: 2px 8px;
+    }
+    .top-bar .brand-title span:last-child,
+    #sound-btn,
+    .top-controls .btn-blue {
+      display: none;
+    }
+    .top-controls .btn {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+    .main-layout {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      height: calc(100dvh - 40px);
+      padding: 6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));
+      gap: 8px;
+    }
+    .board-container {
+      width: auto;
+      height: 100%;
+      max-width: 65vw;
+      padding: 5px;
+      border-width: 3px;
+      border-radius: 10px;
+    }
+    .board-center {
+      gap: 4px;
+      padding: 6px;
+    }
+    .center-logo-wrap {
+      padding: 3px 10px;
+    }
+    .center-logo-text {
+      font-size: clamp(16px, 5.5dvh, 30px);
+      text-shadow:
+        -1.5px -1.5px 0 #111,
+         1.5px -1.5px 0 #111,
+        -1.5px  1.5px 0 #111,
+         1.5px  1.5px 0 #111,
+         2px 3px 0 #1e3a8a;
+    }
+    .center-logo-sub {
+      font-size: clamp(11px, 3.2dvh, 18px);
+    }
+    .center-logo-tagline {
+      display: none;
+    }
+    .center-banknote {
+      width: 38px;
+      height: 18px;
+    }
+    .center-banknote::after {
+      width: 12px;
+      height: 12px;
+      font-size: 8px;
+    }
+    .card-deck-box {
+      width: clamp(54px, 13dvh, 80px);
+      height: clamp(36px, 9dvh, 54px);
+      font-size: 9.5px;
+      padding: 2px;
+      border-width: 1.5px;
+    }
+    .card-deck-box div:last-child {
+      display: none;
+    }
+    .dice-shaker-box {
+      width: clamp(74px, 17dvh, 108px);
+      height: clamp(52px, 13dvh, 74px);
+      gap: 3px;
+      border-radius: 10px;
+      border-width: 2px;
+    }
+    .die-cube {
+      width: clamp(20px, 5.2dvh, 30px);
+      height: clamp(20px, 5.2dvh, 30px);
+      padding: 2.5px;
+      border-radius: 6px;
+    }
+    .pip {
+      width: 4px;
+      height: 4px;
+    }
+    .pip.red {
+      width: 5px;
+      height: 5px;
+    }
+    .dice-sum-badge {
+      font-size: 9.5px;
+      padding: 1px 7px;
+    }
+    #turn-banner {
+      font-size: 0.72rem !important;
+      padding: 3px 9px !important;
+    }
+    .tile-header {
+      min-height: 14px;
+      font-size: 7px;
+      padding: 0 2px;
+    }
+    .tile-num-big {
+      font-size: 9.5px;
+    }
+    .tile-name-sub {
+      font-size: 6px;
+    }
+    .tile-price {
+      font-size: 7px;
+      padding: 0.5px 1px;
+    }
+    .owner-bar {
+      bottom: 10px;
+      height: 5px;
+    }
+    .buildings-row {
+      top: 13px;
+    }
+    .pawn-token {
+      width: 20px;
+      height: 24px;
+    }
+    .sidebar {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      height: 100%;
+      overflow-y: auto;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .panel-box {
+      padding: 7px 9px;
+      border-radius: 10px;
+    }
+    .panel-title {
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+    }
+    .players-list {
+      gap: 4px;
+    }
+    .player-card {
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .player-num-badge {
+      width: 22px;
+      height: 22px;
+      font-size: 0.82rem !important;
+    }
+    .player-money {
+      font-size: 0.88rem;
+    }
+    .player-meta {
+      font-size: 0.68rem;
+    }
+    .action-buttons {
+      gap: 5px;
+    }
+    .action-buttons .btn {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+    .action-buttons .btn-roll {
+      padding: 7px;
+      font-size: 0.92rem;
+    }
+    .chat-messages,
+    .event-log {
+      height: 76px;
+      font-size: 0.76rem;
+      padding: 5px;
+    }
+    .chat-input-row input {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+  }
+
+  /* Portrait Mobile */
+  @media (orientation: portrait) and (max-width: 980px) {
     .main-layout {
       flex-direction: column;
       align-items: center;
@@ -1080,8 +1278,8 @@
     .board-container {
       width: 96vw;
       height: 96vw;
-      min-width: 340px;
-      min-height: 340px;
+      min-width: 300px;
+      min-height: 300px;
     }
     .sidebar {
       width: 96vw;
@@ -1100,6 +1298,7 @@
   <div class="top-controls">
     <span id="online-status-pill" style="display:none; background:#0f172a; border:1px solid #38bdf8; color:#38bdf8; padding:4px 10px; border-radius:99px; font-size:0.82rem; font-weight:700;"></span>
     <button class="btn btn-dark" onclick="openRulesModal()">📜 กติกาการเล่น</button>
+    <button class="btn btn-dark" id="fullscreen-btn" onclick="enterLandscapeFullscreen()">⛶ เต็มจอแนวนอน</button>
     <button class="btn btn-dark" id="sound-btn" onclick="toggleSound()">🔊 เสียง: เปิด</button>
     <button class="btn btn-blue" onclick="downloadGameHTML()">💾 บันทึกไฟล์ index.html</button>
     <button class="btn btn-yellow" onclick="openSetupModal()">🔄 เริ่มเกมใหม่</button>
@@ -1316,6 +1515,20 @@ function initAudio() {
 function toggleSound() {
   soundEnabled = !soundEnabled;
   document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 เสียง: เปิด' : '🔇 เสียง: ปิด';
+}
+
+async function enterLandscapeFullscreen() {
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      await document.exitFullscreen();
+    }
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock('landscape').catch(() => {});
+    }
+  } catch (e) {}
+  setTimeout(() => { if (state.players.length > 0) renderPawns(); }, 250);
 }
 
 const SFX = {
@@ -2125,6 +2338,7 @@ function openSetupModal() {
 
 function startLocalGame() {
   initAudio();
+  enterLandscapeFullscreen();
   const players = [];
   for (let i = 0; i < setupCount; i++) {
     const rawName = document.getElementById(`setup-name-${i}`).value.trim();
@@ -3569,6 +3783,7 @@ function updateLobbyUI() {
 }
 
 function hostStartOnlineGame() {
+  enterLandscapeFullscreen();
   if (!isHost || lobbyMembers.length < 2) {
     alert('ต้องมีผู้เล่นในห้องอย่างน้อย 2 คนจึงจะเริ่มเกมได้ครับ');
     return;
