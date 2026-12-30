@@ -54,6 +54,16 @@
     z-index: 0;
   }
 
+  /* Christmas Light Snow Canvas */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 95;
+  }
+
   h1, h2, h3, .retro-font {
     font-family: 'Chakra Petch', sans-serif;
   }
@@ -172,8 +182,8 @@
 
   .board-grid {
     display: grid;
-    grid-template-columns: 1.45fr repeat(9, 1fr) 1.45fr;
-    grid-template-rows: 1.45fr repeat(9, 1fr) 1.45fr;
+    grid-template-columns: repeat(11, 1fr);
+    grid-template-rows: repeat(11, 1fr);
     width: 100%;
     height: 100%;
     background: #10151c;
@@ -1337,14 +1347,17 @@
 </head>
 <body>
 
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
 <header class="top-bar">
   <div class="brand-title">
-    <span class="brand-badge">ซุปเปอร์เศรษฐี 90s</span>
+    <span class="brand-badge">🎄 ซุปเปอร์เศรษฐี 90s</span>
     <span style="font-size:0.9rem; color:#fef08a; font-weight:600;">เกมกระดานคลาสสิกของคนไทย (2–5 คน)</span>
   </div>
   <div class="top-controls">
     <span id="online-status-pill" style="display:none; background:#0f172a; border:1px solid #38bdf8; color:#38bdf8; padding:4px 10px; border-radius:99px; font-size:0.82rem; font-weight:700;"></span>
     <button class="btn btn-dark" onclick="openRulesModal()">📜 กติกาการเล่น</button>
+    <button class="btn btn-dark" id="snow-btn" onclick="toggleSnow()">❄️ หิมะ: เปิด</button>
     <button class="btn btn-dark" id="fullscreen-btn" onclick="enterLandscapeFullscreen()">⛶ เต็มจอแนวนอน</button>
     <button class="btn btn-dark" id="sound-btn" onclick="toggleSound()">🔊 เสียง: เปิด</button>
     <button class="btn btn-blue" onclick="downloadGameHTML()">💾 บันทึกไฟล์ index.html</button>
@@ -1545,6 +1558,81 @@
 </div>
 
 <script>
+// ==================== GENTLE CHRISTMAS SNOW ENGINE ====================
+let snowEnabled = true;
+let snowAnimFrame = null;
+
+function initChristmasSnow() {
+  const canvas = document.getElementById('snow-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const flakeCount = 58;
+  const flakes = Array.from({ length: flakeCount }, () => createFlake(width, height, true));
+
+  function createFlake(w, h, randomY = false) {
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -10,
+      radius: 1.4 + Math.random() * 2.6,
+      speedY: 0.35 + Math.random() * 0.75,
+      driftPhase: Math.random() * Math.PI * 2,
+      driftSpeed: 0.008 + Math.random() * 0.015,
+      driftAmp: 0.25 + Math.random() * 0.45,
+      opacity: 0.35 + Math.random() * 0.5
+    };
+  }
+
+  function renderSnow() {
+    ctx.clearRect(0, 0, width, height);
+    if (snowEnabled) {
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.speedY;
+        f.driftPhase += f.driftSpeed;
+        f.x += Math.sin(f.driftPhase) * f.driftAmp;
+
+        if (f.y > height + 8) {
+          flakes[i] = createFlake(width, height, false);
+          continue;
+        }
+        if (f.x > width + 8) f.x = -8;
+        else if (f.x < -8) f.x = width + 8;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity.toFixed(2)})`;
+        ctx.fill();
+      }
+    }
+    snowAnimFrame = requestAnimationFrame(renderSnow);
+  }
+
+  if (snowAnimFrame) cancelAnimationFrame(snowAnimFrame);
+  renderSnow();
+}
+
+function toggleSnow() {
+  snowEnabled = !snowEnabled;
+  const btn = document.getElementById('snow-btn');
+  if (btn) btn.textContent = snowEnabled ? '❄️ หิมะ: เปิด' : '❄️ หิมะ: ปิด';
+  if (!snowEnabled) {
+    const canvas = document.getElementById('snow-canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+}
+
 // ==================== SOUND ENGINE ====================
 let audioCtx = null;
 let soundEnabled = true;
@@ -1753,7 +1841,7 @@ function getTileArtSVG(art, groupColor, label = '') {
 
 function getFallbackTileSVG(art, groupColor) {
   switch (art) {
-    case 'bangkok': // พระปรางค์วัดอรุณฯ ริมแม่น้ำเจ้าพระยา ยามอาทิตย์อัสดง
+    case 'bangkok':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgBkk" x1="0" y1="0" x2="0" y2="1">
@@ -1773,7 +1861,7 @@ function getFallbackTileSVG(art, groupColor) {
         <polygon points="8,66 8,54 20,48 28,54 28,66" fill="#991b1b"/>
         <polygon points="92,66 92,54 102,48 112,54 112,66" fill="#991b1b"/>
       </svg>`;
-    case 'nakhonpathom': // พระปฐมเจดีย์องค์ใหญ่สีทองอร่าม
+    case 'nakhonpathom':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgNp" x1="0" y1="0" x2="0" y2="1">
@@ -1793,7 +1881,7 @@ function getFallbackTileSVG(art, groupColor) {
         <rect x="42" y="48" width="36" height="3.5" rx="1" fill="#b45309"/>
         <circle cx="60" cy="4" r="2.2" fill="#fde047"/>
       </svg>`;
-    case 'market': // ตลาด อ.ต.ก. ผลไม้สดสีสันสดใส
+    case 'market':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="90" fill="#fef3c7"/>
         <rect y="66" width="120" height="24" fill="#78350f"/>
@@ -1804,7 +1892,7 @@ function getFallbackTileSVG(art, groupColor) {
         <circle cx="68" cy="56" r="8.5" fill="#facc15"/><circle cx="85" cy="56" r="8.5" fill="#dc2626"/>
         <circle cx="34" cy="54" r="2" fill="#bbf7d0"/><circle cx="68" cy="54" r="2" fill="#fef9c3"/>
       </svg>`;
-    case 'chinatown': // ซุ้มประตูเฉลิมพระเกียรติเยาวราช & โคมแดง
+    case 'chinatown':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgCt2" x1="0" y1="0" x2="0" y2="1">
@@ -1821,7 +1909,7 @@ function getFallbackTileSVG(art, groupColor) {
         <line x1="28" y1="60" x2="28" y2="66" stroke="#fde047" stroke-width="1.5"/>
         <line x1="92" y1="60" x2="92" y2="66" stroke="#fde047" stroke-width="1.5"/>
       </svg>`;
-    case 'chanthaburi': // พลอยเมืองจันท์ & ทุเรียน
+    case 'chanthaburi':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgCh2" x1="0" y1="0" x2="0" y2="1">
@@ -1838,7 +1926,7 @@ function getFallbackTileSVG(art, groupColor) {
         <circle cx="22" cy="20" r="3" fill="#fde047"/>
         <circle cx="100" cy="20" r="3.5" fill="#fde047"/>
       </svg>`;
-    case 'kanchanaburi': // สะพานข้ามแม่น้ำแคว
+    case 'kanchanaburi':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgKn2" x1="0" y1="0" x2="0" y2="1">
@@ -1855,7 +1943,7 @@ function getFallbackTileSVG(art, groupColor) {
         <line x1="66" y1="46" x2="66" y2="60" stroke="#1e293b" stroke-width="2"/>
         <line x1="104" y1="46" x2="104" y2="60" stroke="#1e293b" stroke-width="2"/>
       </svg>`;
-    case 'beach': // หาดทรายทะเลใต้ & เกาะมะพร้าว
+    case 'beach':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgBch2" x1="0" y1="0" x2="0" y2="1">
@@ -1870,7 +1958,7 @@ function getFallbackTileSVG(art, groupColor) {
         <path d="M26 74 Q32 46 22 26" stroke="#78350f" stroke-width="5" stroke-linecap="round" fill="none"/>
         <path d="M22 26 Q6 22 8 34 M22 26 Q24 10 40 18 M22 26 Q40 26 36 38 M22 26 Q8 14 18 10" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" fill="none"/>
       </svg>`;
-    case 'island': // หมู่เกาะอ่างทอง & เรือหางยาว สุราษฎร์ธานี
+    case 'island':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="46" fill="#38bdf8"/>
         <circle cx="28" cy="20" r="9" fill="#fef08a"/>
@@ -1880,7 +1968,7 @@ function getFallbackTileSVG(art, groupColor) {
         <polygon points="40,70 76,70 68,78 48,78" fill="#78350f"/>
         <path d="M40 70 L32 60" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
       </svg>`;
-    case 'songkhla': // นางเงือกทอง หาดสมิหลา สงขลา
+    case 'songkhla':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="50" fill="#0ea5e9"/>
         <rect y="50" width="120" height="20" fill="#0369a1"/>
@@ -1890,7 +1978,7 @@ function getFallbackTileSVG(art, groupColor) {
         <path d="M54 46 Q64 34 74 48 Q66 58 52 58 Z" fill="#d97706"/>
         <circle cx="94" cy="20" r="10" fill="#fef08a"/>
       </svg>`;
-    case 'sukhothai': // อุทยานประวัติศาสตร์สุโขทัย
+    case 'sukhothai':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgSk2" x1="0" y1="0" x2="0" y2="1">
@@ -1904,7 +1992,7 @@ function getFallbackTileSVG(art, groupColor) {
         <polygon points="52,26 60,8 68,26" fill="#7c2d12"/>
         <circle cx="60" cy="40" r="7" fill="#fde047" opacity="0.85"/>
       </svg>`;
-    case 'phetchaburi': // เขาวัง พระนครคีรี เพชรบุรี
+    case 'phetchaburi':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="90" fill="#bae6fd"/>
         <path d="M0 78 Q60 28 120 78 L120 90 L0 90 Z" fill="#15803d"/>
@@ -1913,7 +2001,7 @@ function getFallbackTileSVG(art, groupColor) {
         <path d="M26 48 L30 22 L34 48 Z" fill="#f8fafc"/>
         <circle cx="96" cy="20" r="10" fill="#facc15"/>
       </svg>`;
-    case 'chiangmai': // พระธาตุดอยสุเทพ & ภูเขา
+    case 'chiangmai':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgCm2" x1="0" y1="0" x2="0" y2="1">
@@ -1927,7 +2015,7 @@ function getFallbackTileSVG(art, groupColor) {
         <rect x="62" y="38" width="24" height="9" fill="#eab308"/>
         <ellipse cx="28" cy="20" rx="16" ry="5" fill="#fff" opacity="0.85"/>
       </svg>`;
-    case 'mountain': // ทะเลหมอกแม่ฮ่องสอน
+    case 'mountain':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="90" fill="#7dd3fc"/>
         <polygon points="-4,88 34,30 74,88" fill="#0f766e"/>
@@ -1936,7 +2024,7 @@ function getFallbackTileSVG(art, groupColor) {
         <ellipse cx="38" cy="72" rx="48" ry="11" fill="#fff" opacity="0.82"/>
         <circle cx="92" cy="18" r="10" fill="#fde047"/>
       </svg>`;
-    case 'lampang': // รถม้าเมืองลำปาง
+    case 'lampang':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="90" fill="#fef3c7"/>
         <rect y="70" width="120" height="20" fill="#78350f"/>
@@ -1946,7 +2034,7 @@ function getFallbackTileSVG(art, groupColor) {
         <circle cx="68" cy="66" r="10" fill="none" stroke="#1e293b" stroke-width="3.8"/>
         <circle cx="94" cy="54" r="7" fill="#92400e"/>
       </svg>`;
-    case 'korat': // อนุสาวรีย์ท้าวสุรนารี (ย่าโม) โคราช
+    case 'korat':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="90" fill="#fee2e2"/>
         <rect y="68" width="120" height="22" fill="#475569"/>
@@ -1956,7 +2044,7 @@ function getFallbackTileSVG(art, groupColor) {
         <rect x="52" y="36" width="16" height="6" fill="#dc2626"/>
         <circle cx="60" cy="14" r="3.5" fill="#facc15"/>
       </svg>`;
-    case 'dreamworld': // ปราสาทแฟนตาซี ดรีมเวิล์ด
+    case 'dreamworld':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgDw2" x1="0" y1="0" x2="0" y2="1">
@@ -1972,7 +2060,7 @@ function getFallbackTileSVG(art, groupColor) {
         <circle cx="20" cy="20" r="3.5" fill="#fde047"/>
         <circle cx="100" cy="24" r="4" fill="#fde047"/>
       </svg>`;
-    case 'elephant': // ช้างไทยเมืองสุรินทร์
+    case 'elephant':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <rect width="120" height="90" fill="#fde68a"/>
         <rect y="68" width="120" height="22" fill="#15803d"/>
@@ -1984,7 +2072,7 @@ function getFallbackTileSVG(art, groupColor) {
         <rect x="48" y="62" width="10" height="16" fill="#475569"/>
         <rect x="72" y="62" width="10" height="16" fill="#475569"/>
       </svg>`;
-    case 'ubon': // เทียนพรรษาอุบลราชธานี
+    case 'ubon':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgUb2" x1="0" y1="0" x2="0" y2="1">
@@ -1998,7 +2086,7 @@ function getFallbackTileSVG(art, groupColor) {
         <path d="M60 14 Q65 21 60 26 Q55 21 60 14 Z" fill="#fef08a"/>
         <rect x="40" y="66" width="40" height="9" rx="2" fill="#d97706"/>
       </svg>`;
-    case 'airport': // สนามบินดอนเมือง
+    case 'airport':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgAp2" x1="0" y1="0" x2="0" y2="1">
@@ -2012,7 +2100,7 @@ function getFallbackTileSVG(art, groupColor) {
         <polygon points="48,46 66,20 74,42" fill="#2563eb"/>
         <polygon points="18,52 10,38 26,44" fill="#dc2626"/>
       </svg>`;
-    case 'swing': // เสาชิงช้า กรุงเทพมหานคร
+    case 'swing':
       return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="bgSw2" x1="0" y1="0" x2="0" y2="1">
@@ -2108,31 +2196,52 @@ function getPawnSVG(colorHex, num, icon = '🐶') {
   `;
 }
 
-function getHouseSVG() {
+function adjustHexColor(hex, amount = 0) {
+  const clean = String(hex || '#22c55e').replace('#', '');
+  const full = clean.length === 3
+    ? clean.split('').map(c => c + c).join('')
+    : clean.padEnd(6, '0').slice(0, 6);
+  const num = parseInt(full, 16);
+  const clamp = v => Math.max(0, Math.min(255, v));
+  const r = clamp(((num >> 16) & 255) + amount);
+  const g = clamp(((num >> 8) & 255) + amount);
+  const b = clamp((num & 255) + amount);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
+function getHouseSVG(colorHex = '#22c55e') {
+  const base = colorHex || '#22c55e';
+  const roof = adjustHexColor(base, -48);
+  const wallDark = adjustHexColor(base, -65);
   return `<svg viewBox="0 0 22 22" width="15" height="15">
-    <polygon points="11,2 20,10 2,10" fill="#166534" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
-    <rect x="4.5" y="10" width="13" height="9.5" rx="1.2" fill="#22c55e" stroke="#ffffff" stroke-width="1.1"/>
+    <polygon points="11,2 20,10 2,10" fill="${roof}" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
+    <rect x="4.5" y="10" width="13" height="9.5" rx="1.2" fill="${base}" stroke="#ffffff" stroke-width="1.1"/>
     <rect x="6.5" y="12.2" width="2.8" height="2.8" rx="0.4" fill="#fef9c3"/>
     <rect x="12.7" y="12.2" width="2.8" height="2.8" rx="0.4" fill="#fef9c3"/>
-    <rect x="9.4" y="14.5" width="3.2" height="5" fill="#14532d"/>
+    <rect x="9.4" y="14.5" width="3.2" height="5" fill="${wallDark}"/>
   </svg>`;
 }
 
-function getHotelSVG() {
+function getHotelSVG(colorHex = '#dc2626') {
+  const base = colorHex || '#dc2626';
+  const roofLight = adjustHexColor(base, 36);
+  const roofDark = adjustHexColor(base, -58);
+  const doorDark = adjustHexColor(base, -85);
+  const uid = `ht_${base.replace(/[^a-zA-Z0-9]/g, '')}`;
   return `<svg viewBox="0 0 30 26" width="26" height="22">
     <defs>
-      <linearGradient id="htRoof" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#991b1b"/>
+      <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${roofLight}"/><stop offset="100%" stop-color="${roofDark}"/>
       </linearGradient>
     </defs>
-    <polygon points="15,1.5 28,8.5 2,8.5" fill="url(#htRoof)" stroke="#fde047" stroke-width="1.2" stroke-linejoin="round"/>
-    <rect x="4.5" y="8.5" width="21" height="15.5" rx="2" fill="#dc2626" stroke="#fde047" stroke-width="1.3"/>
+    <polygon points="15,1.5 28,8.5 2,8.5" fill="url(#${uid})" stroke="#fde047" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="4.5" y="8.5" width="21" height="15.5" rx="2" fill="${base}" stroke="#fde047" stroke-width="1.3"/>
     <rect x="7.5" y="11" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
     <rect x="13.25" y="11" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
     <rect x="19" y="11" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
     <rect x="7.5" y="16" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
     <rect x="19" y="16" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
-    <rect x="12.5" y="16.5" width="5" height="7.5" rx="0.6" fill="#450a0a"/>
+    <rect x="12.5" y="16.5" width="5" height="7.5" rx="0.6" fill="${doorDark}"/>
   </svg>`;
 }
 
@@ -2229,10 +2338,10 @@ function updateBoardVisuals() {
       ownerBar.style.background = ownerColor;
       buildingsRow.innerHTML = '';
       if (prop.houses === 5) {
-        buildingsRow.innerHTML = `<div class="hotel-icon" title="โรงแรม">${getHotelSVG()}</div>`;
+        buildingsRow.innerHTML = `<div class="hotel-icon" title="โรงแรม">${getHotelSVG(ownerColor)}</div>`;
       } else if (prop.houses > 0) {
         for (let i = 0; i < prop.houses; i++) {
-          buildingsRow.innerHTML += `<div class="house-icon" title="บ้าน">${getHouseSVG()}</div>`;
+          buildingsRow.innerHTML += `<div class="house-icon" title="บ้าน">${getHouseSVG(ownerColor)}</div>`;
         }
       }
     } else {
@@ -2419,7 +2528,6 @@ function initializeMatch(players, mode) {
   state.landedOwnPropId = null;
   state.activeModal = null;
 
-  // Deal 3 random vacant deeds (no houses/hotels) to each player immediately
   const buyableIds = BOARD_SPACES.filter(s => s.type === 'prop' || s.type === 'special').map(s => s.id);
   for (let i = buyableIds.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -2439,7 +2547,6 @@ function initializeMatch(players, mode) {
     dealtSummary.push({ player: p, deeds });
   });
 
-  // Setup Roll-off phase to decide who goes first
   state.phase = 'rolloff';
   state.rolloffCandidates = players.map((_, i) => i);
   state.rolloffScores = {};
@@ -2734,7 +2841,9 @@ function resolveSpaceLanding(playerIdx) {
     const owner = state.players[prop.owner];
     const rentDue = calculateRent(space, prop);
     addLog(`💰 <strong>${player.name}</strong> ตกที่ดินของ <strong>${owner.name}</strong> (${space.name}) ต้องจ่ายค่าเช่า ${rentDue.toLocaleString()} บาท`);
+    pendingDebtBuyout = { buyerIdx: playerIdx, ownerIdx: prop.owner, spaceId: space.id };
     chargePlayer(playerIdx, rentDue, prop.owner, `ค่าเช่า ${space.name}`, () => {
+      pendingDebtBuyout = null;
       if (!player.bankrupt && !owner.bankrupt) {
         offerPropertyBuyout(playerIdx, prop.owner, space, prop);
       }
@@ -2825,7 +2934,6 @@ function offerBuildOnOwnLanding(playerIdx, space, prop) {
   const h = prop.houses || 0;
 
   if (h === 4) {
-    // Already had 4 houses before landing here -> allow buying Hotel
     showActionModal(`
       <div class="modal-header"><span>🏨 อัปเกรดเป็นโรงแรม</span></div>
       <p>คุณเดินมาหยุดที่ <strong>${space.name}</strong> ซึ่งมีบ้านครบ <strong>4 หลัง</strong> แล้ว สามารถอัปเกรดเป็น <strong>โรงแรม 1 หลัง</strong> ได้ในราคา <strong>${space.houseCost.toLocaleString()} บาท</strong></p>
@@ -2839,7 +2947,6 @@ function offerBuildOnOwnLanding(playerIdx, space, prop) {
     return;
   }
 
-  // If h === 0 (e.g. deed dealt at start), allow 1 house first; if 1 <= h <= 3, allow adding up to 4 houses (no hotel yet)
   const maxHousesToAdd = h === 0
     ? 1
     : Math.min(4 - h, Math.floor(player.money / space.houseCost));
@@ -3023,6 +3130,8 @@ function applyEventCard(playerIdx, deckType) {
 }
 
 // ==================== PAYMENT, OUTRIGHT SELL TO BANK & BANKRUPTCY ====================
+let pendingDebtBuyout = null;
+
 function chargePlayer(payerIdx, amount, receiverIdx, reason, onPaidCallback) {
   const payer = state.players[payerIdx];
   if (payer.money >= amount) {
@@ -3039,6 +3148,7 @@ function chargePlayer(payerIdx, amount, receiverIdx, reason, onPaidCallback) {
 
   const netWorth = payer.money + getLiquidationValue(payerIdx);
   if (netWorth < amount) {
+    pendingDebtBuyout = null;
     declareBankruptcy(payerIdx, receiverIdx, reason);
     return;
   }
@@ -3137,7 +3247,19 @@ function debtFinishPay(payerIdx, amount, receiverIdx, reason) {
     return;
   }
   closeActionModal();
-  chargePlayer(payerIdx, amount, receiverIdx, reason);
+  const buyoutInfo = pendingDebtBuyout;
+  pendingDebtBuyout = null;
+  chargePlayer(payerIdx, amount, receiverIdx, reason, () => {
+    if (buyoutInfo && buyoutInfo.buyerIdx === payerIdx) {
+      const space = BOARD_SPACES[buyoutInfo.spaceId];
+      const prop = state.properties[buyoutInfo.spaceId];
+      const buyer = state.players[buyoutInfo.buyerIdx];
+      const owner = state.players[buyoutInfo.ownerIdx];
+      if (prop && prop.owner === buyoutInfo.ownerIdx && !buyer.bankrupt && !owner.bankrupt) {
+        offerPropertyBuyout(buyoutInfo.buyerIdx, buyoutInfo.ownerIdx, space, prop);
+      }
+    }
+  });
 }
 
 function declareBankruptcy(payerIdx, receiverIdx, reason) {
@@ -3271,9 +3393,8 @@ function buildMultiUnits(spaceId, count = 1) {
   const h = prop.houses || 0;
   let actualCount = count;
   if (h === 4) {
-    actualCount = 1; // Hotel upgrade
+    actualCount = 1;
   } else {
-    // Cannot buy houses and hotel in the same turn -> cap at 4 - h
     actualCount = Math.max(1, Math.min(count, 4 - h));
   }
 
@@ -3823,7 +3944,7 @@ function updateLobbyUI() {
   const list = document.getElementById('lobby-players-list');
   list.innerHTML = lobbyMembers.map((m, i) => `
     <div style="padding:4px 0; display:flex; align-items:center; gap:6px;">
-      <span class="color-dot" style="width:14px; height:14px; background:${PLAYER_COLORS[i].hex};"></span>
+      <span class="color-dot" style="width:14px; height:14px; background:${m.color || PLAYER_COLORS[i].hex};"></span>
       <span>คนที่ ${i + 1}: <strong>${m.name}</strong></span>
     </div>
   `).join('');
@@ -3884,7 +4005,6 @@ function downloadGameHTML() {
   a.click();
 }
 
-
 // ==================== IN-GAME CHAT SYSTEM ====================
 function sendChatMessage() {
   const input = document.getElementById('chat-input');
@@ -3932,6 +4052,7 @@ function renderChat() {
 
 // ==================== INIT ON LOAD ====================
 window.addEventListener('DOMContentLoaded', () => {
+  initChristmasSnow();
   buildBoard();
   renderSetupRows();
   renderOnlineIconPicker();
