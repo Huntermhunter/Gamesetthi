@@ -358,27 +358,64 @@
     border-top: 1px solid rgba(255,255,255,0.8);
   }
 
-  /* 3D Upright Buildings on Isometric Board */
+  /* 3D Plane-Aligned Buildings on Isometric Board */
+  .buildings-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 22;
+    transform-style: preserve-3d;
+  }
   .buildings-row {
     position: absolute;
-    top: 50%;
-    left: 50%;
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     justify-content: center;
-    align-items: flex-end;
-    gap: 1px;
-    z-index: 16;
+    align-items: center;
     pointer-events: none;
     transform-style: preserve-3d;
-    transform: translate(-50%, -65%) rotateZ(45deg) rotateX(-52deg) translateY(-10px);
-    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.75));
+    transform-origin: center center;
+    transform: translate(-50%, -50%) translateZ(6px) scale(0.95);
+    filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.72));
   }
   .board-container.flat-view .buildings-row {
-    top: 18px;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, -50%) scale(1.0);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
   }
-  .house-icon { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
-  .hotel-icon { width: 26px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
+  .building-sprite-wrap {
+    position: relative;
+    width: clamp(34px, 4.8vmin, 48px);
+    height: clamp(34px, 4.8vmin, 48px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .building-badge-bg {
+    position: absolute;
+    width: 82%;
+    height: 82%;
+    border-radius: 50%;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 0 0 1px #111827, 0 2px 4px rgba(0, 0, 0, 0.65);
+    z-index: 1;
+  }
+  .building-sprite-wrap img,
+  .building-sprite-wrap .building-fallback-unit {
+    position: relative;
+    width: 96%;
+    height: 96%;
+    object-fit: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+  }
+  .house-icon { width: 14px; height: 14px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .house-icon svg { width: 14px; height: 14px; display: block; }
+  .hotel-icon { width: 22px; height: 19px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .hotel-icon svg { width: 22px; height: 19px; display: block; }
 
   /* 3D Upright Pawns */
   .pawns-layer {
@@ -394,12 +431,12 @@
     height: 40px;
     transform-origin: 50% 92%;
     transform-style: preserve-3d;
-    transform: translate(-50%, -92%) rotateZ(45deg) rotateX(-52deg) scale(1.12);
+    transform: translate(-50%, -72%) translateZ(6px) rotateZ(45deg) rotateX(-52deg) scale(1.06);
     transition: left 0.2s cubic-bezier(0.22, 1, 0.36, 1), top 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 6px 5px rgba(0,0,0,0.85));
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.75));
   }
   .board-container.flat-view .pawn-token {
     transform: translate(-50%, -85%);
@@ -412,8 +449,8 @@
     animation: pawnBounce2D 0.8s infinite alternate ease-in-out;
   }
   @keyframes pawnBounce3D {
-    0% { transform: translate(-50%, -92%) rotateZ(45deg) rotateX(-52deg) translateY(0px) scale(1.12); filter: drop-shadow(0 0 8px #fde047) drop-shadow(0 6px 5px rgba(0,0,0,0.85)); }
-    100% { transform: translate(-50%, -92%) rotateZ(45deg) rotateX(-52deg) translateY(-10px) scale(1.22); filter: drop-shadow(0 0 16px #fff) drop-shadow(0 12px 8px rgba(0,0,0,0.85)); }
+    0% { transform: translate(-50%, -72%) translateZ(6px) rotateZ(45deg) rotateX(-52deg) translateY(0px) scale(1.06); filter: drop-shadow(0 0 7px #fde047) drop-shadow(0 3px 3px rgba(0,0,0,0.75)); }
+    100% { transform: translate(-50%, -72%) translateZ(10px) rotateZ(45deg) rotateX(-52deg) translateY(-5px) scale(1.13); filter: drop-shadow(0 0 12px #fff) drop-shadow(0 6px 4px rgba(0,0,0,0.72)); }
   }
   @keyframes pawnBounce2D {
     0% { transform: translate(-50%, -85%) translateY(0px) scale(1.0); }
@@ -1152,6 +1189,7 @@
           <div class="center-watermark">ซุปเปอร์เศรษฐี 90s</div>
         </div>
       </div>
+      <div class="buildings-layer" id="buildings-layer"></div>
       <div class="pawns-layer" id="pawns-layer"></div>
     </div>
 
@@ -1503,7 +1541,7 @@ async function enterLandscapeFullscreen() {
       await screen.orientation.lock('landscape').catch(() => {});
     }
   } catch (e) {}
-  setTimeout(() => { if (state.players.length > 0) renderPawns(); }, 250);
+  setTimeout(() => { if (state.players.length > 0) { renderBuildings(); renderPawns(); } }, 250);
 }
 
 const SFX = {
@@ -2027,7 +2065,7 @@ function getPawnSVG(colorHex, num, icon = '🐶') {
           <stop offset="100%" stop-color="#0f172a" stop-opacity="0.72"/>
         </radialGradient>
       </defs>
-      <ellipse cx="22" cy="46" rx="10" ry="3.2" fill="rgba(0,0,0,0.42)"/>
+      <ellipse cx="22" cy="47.5" rx="7.5" ry="2.2" fill="rgba(0,0,0,0.32)"/>
       <path d="M22 44 C12 31, 5 25, 5 17 A17 17 0 1 1 39 17 C39 25, 32 31, 22 44 Z" fill="url(#${uid}_grad)" stroke="#f8fafc" stroke-width="2.4" stroke-linejoin="round"/>
       <circle cx="22" cy="17" r="12.2" fill="#0f172a" stroke="#fde047" stroke-width="1.5"/>
       <circle cx="22" cy="17" r="10.6" fill="#ffffff"/>
@@ -2150,7 +2188,6 @@ function buildBoard() {
         : `<span>${space.name}</span>`;
       tile.innerHTML = `
         <div class="tile-header" style="background:${space.group || '#334155'};" title="${space.name}">${headerInner}</div>
-        <div class="buildings-row" id="buildings-${idx}"></div>
         <div class="tile-art">${getTileArtSVG(space.art, space.group, space.name)}</div>
         <div class="owner-bar" id="owner-bar-${idx}"></div>
         <div class="tile-price">${priceLabel}</div>
@@ -2166,8 +2203,7 @@ function updateBoardVisuals() {
   BOARD_SPACES.forEach((space, idx) => {
     const tileEl = document.getElementById(`tile-${idx}`);
     const ownerBar = document.getElementById(`owner-bar-${idx}`);
-    const buildingsRow = document.getElementById(`buildings-${idx}`);
-    if (!ownerBar || !buildingsRow || !tileEl) return;
+    if (!ownerBar || !tileEl) return;
 
     const prop = state.properties[idx];
     if (prop && prop.owner !== null && prop.owner !== undefined && state.players[prop.owner]) {
@@ -2176,23 +2212,97 @@ function updateBoardVisuals() {
       tileEl.style.setProperty('--owner-color', ownerColor);
       ownerBar.style.display = 'block';
       ownerBar.style.background = ownerColor;
-      buildingsRow.innerHTML = '';
-      if (prop.houses === 5) {
-        buildingsRow.innerHTML = `<div class="hotel-icon" title="โรงแรม">${getHotelSVG(ownerColor)}</div>`;
-      } else if (prop.houses > 0) {
-        for (let i = 0; i < prop.houses; i++) {
-          buildingsRow.innerHTML += `<div class="house-icon" title="บ้าน">${getHouseSVG(ownerColor)}</div>`;
-        }
-      }
     } else {
       tileEl.classList.remove('owned-tile');
       tileEl.style.removeProperty('--owner-color');
       ownerBar.style.display = 'none';
-      buildingsRow.innerHTML = '';
     }
   });
 
+  renderBuildings();
   renderPawns();
+}
+
+const BUILDING_SPRITE_FILES = {
+  1: 'houses_1.webp',
+  2: 'houses_2.webp',
+  3: 'houses_3.webp',
+  4: 'houses_4.webp',
+  5: 'hotel_1.webp'
+};
+
+function buildFallbackBuildingSVGHTML(housesCount, ownerColor) {
+  if (housesCount === 5) {
+    return `<div class="hotel-icon" title="โรงแรม">${getHotelSVG(ownerColor)}</div>`;
+  }
+  let unitsHTML = '';
+  for (let i = 0; i < housesCount; i++) {
+    unitsHTML += `<div class="house-icon" title="บ้าน">${getHouseSVG(ownerColor)}</div>`;
+  }
+  return unitsHTML;
+}
+
+function renderBuildings() {
+  const layer = document.getElementById('buildings-layer');
+  const container = document.getElementById('board-container');
+  const grid = document.getElementById('board-grid');
+  if (!layer || !container || !grid) return;
+  layer.innerHTML = '';
+
+  const boardW = container.clientWidth;
+  const boardH = container.clientHeight;
+  if (boardW === 0) return;
+
+  BOARD_SPACES.forEach((space, idx) => {
+    const prop = state.properties[idx];
+    if (!prop || prop.owner === null || prop.owner === undefined || !state.players[prop.owner]) return;
+    if (!prop.houses || prop.houses <= 0) return;
+
+    const ownerColor = state.players[prop.owner].color || '#ef4444';
+    const coords = getGridCoords(idx);
+    const tileEl = document.getElementById(`tile-${idx}`);
+
+    let centerX, centerY;
+    if (tileEl && tileEl.offsetWidth > 0) {
+      centerX = grid.offsetLeft + tileEl.offsetLeft + (tileEl.offsetWidth / 2);
+      centerY = grid.offsetTop + tileEl.offsetTop + (tileEl.offsetHeight / 2);
+    } else {
+      const pad = 14;
+      const cellW = (boardW - pad * 2) / 11;
+      const cellH = (boardH - pad * 2) / 11;
+      centerX = pad + (coords.col - 0.5) * cellW;
+      centerY = pad + (coords.row - 0.5) * cellH;
+    }
+
+    let nudgeX = 0, nudgeY = 0;
+    if (idx > 0 && idx < 10) nudgeY = -4;
+    else if (idx > 10 && idx < 20) nudgeX = 4;
+    else if (idx > 20 && idx < 30) nudgeY = 4;
+    else if (idx > 30 && idx < 40) nudgeX = -4;
+
+    const rowEl = document.createElement('div');
+    rowEl.className = 'buildings-row';
+    rowEl.style.left = `${centerX + nudgeX}px`;
+    rowEl.style.top = `${centerY + nudgeY}px`;
+    rowEl.style.zIndex = String(18 + coords.row + (11 - coords.col));
+
+    const level = Math.min(5, Math.max(1, prop.houses));
+    const isHotel = level === 5;
+    const labelTitle = isHotel ? 'โรงแรม 1 หลัง' : `บ้าน ${level} หลัง`;
+    const spriteSrc = `${TILE_WEBP_BASE}/${BUILDING_SPRITE_FILES[level]}`;
+    const fallbackHTML = buildFallbackBuildingSVGHTML(level, ownerColor);
+
+    rowEl.innerHTML = `
+      <div class="building-sprite-wrap" title="${labelTitle}">
+        <span class="building-badge-bg" style="background:${ownerColor};"></span>
+        <img src="${spriteSrc}" width="250" height="250" alt="${labelTitle}"
+             onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';">
+        <div class="building-fallback-unit" style="display:none;">${fallbackHTML}</div>
+      </div>
+    `;
+
+    layer.appendChild(rowEl);
+  });
 }
 
 function renderPawns() {
@@ -2260,7 +2370,7 @@ function toggleBoardView() {
   const btn = document.getElementById('view-btn');
   if (bc) bc.classList.toggle('flat-view', !is3DView);
   if (btn) btn.textContent = is3DView ? '📐 มุมมอง: 3D เอียง' : '📐 มุมมอง: 2D บน';
-  setTimeout(renderPawns, 60);
+  setTimeout(() => { renderBuildings(); renderPawns(); }, 60);
 }
 
 function toggleHudDrawer(mode) {
@@ -2280,7 +2390,7 @@ function toggleHudDrawer(mode) {
 }
 
 window.addEventListener('resize', () => {
-  if (state.players.length > 0) renderPawns();
+  if (state.players.length > 0) { renderBuildings(); renderPawns(); }
 });
 
 // ==================== DICE RENDERING ====================
