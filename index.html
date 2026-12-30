@@ -54,6 +54,7 @@
     z-index: 0;
   }
 
+  /* Christmas Light Snow Canvas */
   #snow-canvas {
     position: fixed;
     inset: 0;
@@ -67,6 +68,7 @@
     font-family: 'Chakra Petch', sans-serif;
   }
 
+  /* Top Header */
   .top-bar {
     background: linear-gradient(180deg, #19a854 0%, var(--kelly-green) 48%, var(--kelly-dark) 100%);
     border-bottom: 3px solid var(--board-yellow);
@@ -143,6 +145,7 @@
   .btn-blue   { background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%); color: #082f49; border: 2px solid #0369a1; }
   .btn-dark   { background: linear-gradient(180deg, #475569 0%, #334155 100%); color: #f8fafc; border: 1px solid #64748b; }
 
+  /* Main Layout */
   .main-layout {
     display: flex;
     flex: 1;
@@ -157,6 +160,7 @@
     z-index: 1;
   }
 
+  /* Board Wrapper */
   .board-container {
     position: relative;
     width: min(86dvh, 860px);
@@ -189,6 +193,7 @@
     overflow: hidden;
   }
 
+  /* Individual Tile */
   .tile {
     background: linear-gradient(180deg, #fffdf5 0%, #f6eed9 100%);
     color: var(--ink);
@@ -290,6 +295,7 @@
     border-top: 1.5px solid #334155;
   }
 
+  /* Corner Tiles */
   .tile.corner {
     background: radial-gradient(circle at top, #ffffff 0%, #fffbeb 72%, #fef3c7 100%);
     padding: 4px;
@@ -315,6 +321,7 @@
     margin-top: 2px;
   }
 
+  /* Owner Strip & Highlight Tint */
   .tile.owned-tile {
     box-shadow: inset 0 0 0 3px var(--owner-color, #fff), inset 0 0 18px rgba(0,0,0,0.18);
   }
@@ -355,245 +362,987 @@
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));
   }
 
-  .house-icon { width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center; }
-  .hotel-icon { width: 24px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
-
-  .icon-picker-row { display: flex; gap: 4px; align-items: center; }
-  .icon-choice-btn {
-    width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid #475569;
-    background: #1e293b; color: #fff; font-size: 1rem; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  .house-icon {
+    width: 14px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
+
+  .hotel-icon {
+    width: 24px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Character Icon Selector in Setup */
+  .icon-picker-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .icon-choice-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1.5px solid #475569;
+    background: #1e293b;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.12s ease;
+  }
+
   .icon-choice-btn.selected {
-    border-color: var(--board-yellow); background: #334155;
-    box-shadow: 0 0 8px rgba(255, 232, 26, 0.55); transform: scale(1.08);
+    border-color: var(--board-yellow);
+    background: #334155;
+    box-shadow: 0 0 8px rgba(255, 232, 26, 0.55);
+    transform: scale(1.08);
   }
 
   .color-picker-input {
-    width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50%;
-    padding: 0; cursor: pointer; background: none; overflow: hidden;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+    overflow: hidden;
   }
 
+  /* In-game Chat Box */
   .chat-messages {
-    height: 140px; overflow-y: auto; background: rgba(11, 18, 30, 0.92);
-    border: 1px solid #334155; border-radius: 10px; padding: 8px;
-    font-size: 0.85rem; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px;
+    height: 140px;
+    overflow-y: auto;
+    background: rgba(11, 18, 30, 0.92);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
   }
-  .chat-msg-item { padding: 5px 8px; border-radius: 8px; background: rgba(255,255,255,0.06); line-height: 1.35; word-break: break-word; }
-  .chat-input-row { display: flex; gap: 6px; }
-  .chat-input-row input {
-    flex: 1; background: #0f172a; border: 1px solid #475569; color: #fff;
-    padding: 7px 10px; border-radius: 8px; font-family: 'Sarabun', sans-serif; font-size: 0.88rem;
-  }
-  .chat-input-row input:focus { outline: none; border-color: var(--board-yellow); }
 
-  .pawns-layer { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+  .chat-msg-item {
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+  }
+
+  .chat-input-row input {
+    flex: 1;
+    background: #0f172a;
+    border: 1px solid #475569;
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.88rem;
+  }
+
+  .chat-input-row input:focus {
+    outline: none;
+    border-color: var(--board-yellow);
+  }
+
+  /* High-Visibility Player Pawns */
+  .pawns-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 12;
+  }
+
   .pawn-token {
-    position: absolute; width: 28px; height: 32px; transform: translate(-50%, -55%);
+    position: absolute;
+    width: 28px;
+    height: 32px;
+    transform: translate(-50%, -55%);
     transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex; align-items: center; justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     filter: drop-shadow(0 4px 5px rgba(0,0,0,0.78));
   }
-  .pawn-token.active-pawn { z-index: 18; animation: pawnBounce 0.85s infinite alternate ease-in-out; }
-  @keyframes pawnBounce {
-    0% { transform: translate(-50%, -55%) scale(1.08); }
-    100% { transform: translate(-50%, -78%) scale(1.22); }
+
+  .pawn-token.active-pawn {
+    z-index: 18;
+    animation: pawnBounce 0.85s infinite alternate ease-in-out;
   }
 
+  @keyframes pawnBounce {
+    0% { transform: translate(-50%, -55%) scale(1.08); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 4px 6px rgba(0,0,0,0.85)); }
+    100% { transform: translate(-50%, -78%) scale(1.22); filter: drop-shadow(0 0 12px #fde047) drop-shadow(0 8px 9px rgba(0,0,0,0.85)); }
+  }
+
+  /* Center Board Area (Classic Bright Yellow 90s Style) */
   .board-center {
-    grid-column: 2 / 11; grid-row: 2 / 11;
-    background: radial-gradient(circle at 50% 45%, #fff84d 0%, #ffe800 58%, #f2d000 100%);
-    position: relative; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; gap: 14px; padding: 18px; overflow: hidden;
+    grid-column: 2 / 11;
+    grid-row: 2 / 11;
+    background:
+      radial-gradient(circle at 50% 45%, #fff84d 0%, #ffe800 58%, #f2d000 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px;
+    overflow: hidden;
+    box-shadow: inset 0 0 36px rgba(120, 88, 0, 0.22);
+  }
+
+  .board-center::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2.5px solid rgba(44, 143, 115, 0.55);
+    border-radius: 10px;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
   }
 
   .center-banknote {
-    position: absolute; width: 66px; height: 30px; border-radius: 4px;
-    border: 1.5px solid #1f2937; display: flex; align-items: center; justify-content: center;
-    pointer-events: none; z-index: 1; opacity: 0.92;
+    position: absolute;
+    width: 66px;
+    height: 30px;
+    border-radius: 4px;
+    border: 1.5px solid #1f2937;
+    box-shadow: 2px 3px 6px rgba(0,0,0,0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.92;
   }
   .bn-tl { top: 14px; left: 14px; transform: rotate(-28deg); background: linear-gradient(90deg, #e0f2fe 0%, #93c5fd 50%, #e0f2fe 100%); }
   .bn-tr { top: 14px; right: 14px; transform: rotate(28deg); background: linear-gradient(90deg, #f3e8ff 0%, #d8b4fe 50%, #f3e8ff 100%); }
   .bn-bl { bottom: 14px; left: 14px; transform: rotate(24deg); background: linear-gradient(90deg, #dcfce7 0%, #86efac 50%, #dcfce7 100%); }
   .bn-br { bottom: 14px; right: 14px; transform: rotate(-24deg); background: linear-gradient(90deg, #fee2e2 0%, #fca5a5 50%, #fee2e2 100%); }
   .center-banknote::after {
-    content: "฿"; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,0.75);
-    border: 1px solid #334155; color: #1e293b; font-size: 11px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center;
+    content: "฿";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #334155;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .center-logo-wrap {
-    text-align: center; pointer-events: none; z-index: 3;
-    background: rgba(255, 255, 255, 0.16); padding: 8px 18px; border-radius: 14px;
+    text-align: center;
+    transform: none;
+    margin: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 8px 18px;
+    border-radius: 14px;
   }
+
   .center-logo-text {
-    font-family: 'Chakra Petch', sans-serif; font-size: clamp(32px, 5.2vh, 58px);
-    font-weight: 900; color: #e11d48; line-height: 0.98;
-    text-shadow: -3px -3px 0 #111, 3px -3px 0 #111, -3px 3px 0 #111, 3px 3px 0 #111, 5px 6px 0 #1e3a8a;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: clamp(32px, 5.2vh, 58px);
+    font-weight: 900;
+    color: #e11d48;
+    letter-spacing: 1.5px;
+    text-shadow:
+      -3px -3px 0 #111,
+       3px -3px 0 #111,
+      -3px  3px 0 #111,
+       3px  3px 0 #111,
+       0 -3px 0 #111,
+       0  3px 0 #111,
+      -3px 0 0 #111,
+       3px 0 0 #111,
+       5px 6px 0 #1e3a8a,
+       8px 10px 14px rgba(0,0,0,0.38);
+    line-height: 0.98;
   }
+
   .center-logo-sub {
-    font-family: 'Chakra Petch', sans-serif; font-size: clamp(18px, 2.5vh, 30px);
-    font-weight: 800; color: #ef4444; margin-top: 2px;
-    text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 3px 4px 0 #1d5b9e;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: clamp(18px, 2.5vh, 30px);
+    font-weight: 800;
+    color: #ef4444;
+    margin-top: 2px;
+    text-shadow:
+      -2px -2px 0 #fff,
+       2px -2px 0 #fff,
+      -2px  2px 0 #fff,
+       2px  2px 0 #fff,
+       3px 4px 0 #1d5b9e;
   }
+
   .center-logo-tagline {
-    font-family: 'Sarabun', sans-serif; font-size: clamp(10px, 1.25vh, 14px);
-    font-weight: 800; color: #1f2937; margin-top: 4px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: clamp(10px, 1.25vh, 14px);
+    font-weight: 800;
+    color: #1f2937;
+    margin-top: 4px;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.85);
   }
 
-  .center-decks-row { width: 100%; display: flex; align-items: center; justify-content: space-around; gap: 10px; z-index: 4; }
+  .center-decks-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    z-index: 4;
+  }
+
   .card-deck-box {
-    width: clamp(92px, 11vh, 132px); height: clamp(62px, 7.5vh, 88px); border-radius: 10px;
-    border: 2.5px solid #27272a; display: flex; flex-direction: column; align-items: center;
-    justify-content: center; font-family: 'Chakra Petch', sans-serif; font-weight: 800;
-    font-size: clamp(12px, 1.35vh, 16px); text-align: center; padding: 4px;
+    width: clamp(92px, 11vh, 132px);
+    height: clamp(62px, 7.5vh, 88px);
+    border-radius: 10px;
+    border: 2.5px solid #27272a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    font-size: clamp(12px, 1.35vh, 16px);
+    box-shadow:
+      3px 3px 0 #cbd5e1,
+      6px 6px 0 rgba(0,0,0,0.24),
+      inset 0 1px 0 rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 4px;
   }
-  .deck-destiny { background: linear-gradient(145deg, #fde68a 0%, #f5b935 100%); color: #78350f; transform: rotate(-11deg); }
-  .deck-chest { background: linear-gradient(145deg, #f472b6 0%, #db2777 100%); color: #fff; transform: rotate(10deg); }
 
-  .dice-shaker-box {
-    width: clamp(124px, 14.5vh, 168px); height: clamp(92px, 10.5vh, 122px);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.26) 100%);
-    border: 3px solid rgba(255, 255, 255, 0.92); border-radius: 18px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  .deck-destiny {
+    background: linear-gradient(145deg, #fde68a 0%, #f5b935 100%);
+    color: #78350f;
+    border-color: #78350f;
+    transform: rotate(-11deg);
   }
-  .dice-shaker-box.shaking { animation: shakeBox 0.42s ease-in-out; }
+
+  .deck-chest {
+    background: linear-gradient(145deg, #f472b6 0%, #db2777 100%);
+    color: #ffffff;
+    border-color: #831843;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+    transform: rotate(10deg);
+  }
+
+  /* Clear Plastic Dice Box */
+  .dice-shaker-box {
+    width: clamp(124px, 14.5vh, 168px);
+    height: clamp(92px, 10.5vh, 122px);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.26) 100%);
+    border: 3px solid rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    box-shadow:
+      inset 0 0 18px rgba(255,255,255,0.9),
+      inset 0 -6px 12px rgba(148,163,184,0.25),
+      0 10px 22px rgba(0,0,0,0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    backdrop-filter: blur(4px);
+  }
+
+  .dice-shaker-box.shaking {
+    animation: shakeBox 0.42s ease-in-out;
+  }
+
   @keyframes shakeBox {
     0%, 100% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(-9deg) scale(1.06); }
-    50% { transform: rotate(8deg) scale(1.06); }
-    75% { transform: rotate(-6deg) scale(1.03); }
+    20% { transform: rotate(-9deg) scale(1.06); }
+    40% { transform: rotate(8deg) scale(1.06); }
+    60% { transform: rotate(-6deg) scale(1.03); }
+    80% { transform: rotate(5deg) scale(1.03); }
   }
-  .dice-pair { display: flex; gap: 12px; }
+
+  .dice-pair {
+    display: flex;
+    gap: 12px;
+  }
+
   .die-cube {
-    width: clamp(34px, 4vh, 44px); height: clamp(34px, 4vh, 44px);
+    width: clamp(34px, 4vh, 44px);
+    height: clamp(34px, 4vh, 44px);
     background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
-    border: 2px solid #1e293b; border-radius: 9px;
-    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-    padding: 4px; place-items: center;
+    border: 2px solid #1e293b;
+    border-radius: 9px;
+    box-shadow: 2px 4px 0 #64748b, inset 0 1px 0 #fff;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 4px;
+    place-items: center;
   }
-  .pip { width: 6px; height: 6px; border-radius: 50%; background: #111; }
+
+  .pip {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #111;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.35);
+  }
   .pip.red { background: #dc2626; width: 7.5px; height: 7.5px; }
+
   .dice-sum-badge {
-    font-family: 'Chakra Petch', sans-serif; font-size: 12px; font-weight: 700;
-    background: rgba(15, 23, 42, 0.9); color: #fde047; padding: 2px 11px; border-radius: 99px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.9);
+    color: #fde047;
+    padding: 2px 11px;
+    border-radius: 99px;
+    border: 1px solid rgba(253, 224, 71, 0.45);
   }
 
-  .sidebar { flex: 1; min-width: 320px; max-width: 460px; display: flex; flex-direction: column; gap: 12px; }
+  /* Right Sidebar */
+  .sidebar {
+    flex: 1;
+    min-width: 320px;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .panel-box {
-    background: var(--panel-bg); border: 1.5px solid var(--glass-border);
-    border-radius: 14px; padding: 13px; backdrop-filter: blur(8px);
+    background: var(--panel-bg);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 13px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
   }
+
   .panel-title {
-    font-family: 'Chakra Petch', sans-serif; font-size: 1.05rem; font-weight: 700;
-    color: var(--board-yellow); margin: 0 0 10px 0; display: flex; align-items: center;
-    justify-content: space-between; border-bottom: 1px solid rgba(148, 163, 184, 0.25); padding-bottom: 7px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--board-yellow);
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding-bottom: 7px;
   }
 
-  .players-list { display: flex; flex-direction: column; gap: 8px; }
+  /* Player Cards */
+  .players-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .player-card {
-    background: var(--panel-card); border: 2px solid #475569; border-radius: 11px;
-    padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--panel-card);
+    border: 2px solid #475569;
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
   }
-  .player-card.active { border-color: var(--board-yellow); background: linear-gradient(90deg, rgba(255, 232, 26, 0.14) 0%, #334254 100%); }
-  .player-card.bankrupt { opacity: 0.45; filter: grayscale(1); }
-  .player-info-left { display: flex; align-items: center; gap: 8px; }
+
+  .player-card.active {
+    border-color: var(--board-yellow);
+    background: linear-gradient(90deg, rgba(255, 232, 26, 0.14) 0%, #334254 100%);
+    box-shadow: 0 0 16px rgba(255, 232, 26, 0.24);
+  }
+
+  .player-card.bankrupt {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+
+  .player-info-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   .player-num-badge {
-    width: 29px; height: 29px; border-radius: 50%; color: #fff;
-    font-family: 'Chakra Petch', sans-serif; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; border: 2px solid #fff; flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    flex-shrink: 0;
   }
-  .player-money { font-family: 'Chakra Petch', sans-serif; font-size: 1.05rem; font-weight: 700; color: #4ade80; }
-  .player-meta { font-size: 0.78rem; color: #cbd5e1; }
 
-  .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .action-buttons .btn-roll { grid-column: span 2; font-size: 1.1rem; padding: 12px; justify-content: center; }
+  .player-money {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.2);
+  }
 
+  .player-meta {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  /* Action Controls */
+  .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .action-buttons .btn-roll {
+    grid-column: span 2;
+    font-size: 1.1rem;
+    padding: 12px;
+    justify-content: center;
+  }
+
+  /* Event Log */
   .event-log {
-    height: 185px; overflow-y: auto; background: rgba(11, 18, 30, 0.9);
-    border: 1px solid #334155; border-radius: 10px; padding: 8px;
-    font-size: 0.85rem; display: flex; flex-direction: column; gap: 5px;
+    height: 185px;
+    overflow-y: auto;
+    background: rgba(11, 18, 30, 0.9);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
   }
-  .log-item { padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,0.045); border-left: 2px solid rgba(253, 224, 71, 0.45); line-height: 1.35; }
 
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px);
-    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  .log-item {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.045);
+    border-left: 2px solid rgba(253, 224, 71, 0.45);
+    line-height: 1.35;
   }
-  .modal-backdrop.open { display: flex; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
   .modal-box {
     background: linear-gradient(180deg, #243244 0%, #17202c 100%);
-    border: 3px solid var(--board-yellow); border-radius: 18px;
-    max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; color: #fff;
+    border: 3px solid var(--board-yellow);
+    border-radius: 18px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.14);
+    color: #fff;
   }
+
   .modal-header {
-    font-family: 'Chakra Petch', sans-serif; font-size: 1.3rem; font-weight: 700;
-    color: var(--board-yellow); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--board-yellow);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .setup-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  /* Setup Screen */
+  .setup-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
   .setup-tab {
-    flex: 1; padding: 10px; border-radius: 9px; border: 2px solid #475569;
-    background: #0f172a; color: #cbd5e1; font-family: 'Chakra Petch', sans-serif;
-    font-weight: 700; cursor: pointer; text-align: center;
+    flex: 1;
+    padding: 10px;
+    border-radius: 9px;
+    border: 2px solid #475569;
+    background: #0f172a;
+    color: #cbd5e1;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
   }
-  .setup-tab.active { background: linear-gradient(180deg, #19a854 0%, var(--kelly-green) 100%); border-color: var(--board-yellow); color: #fff; }
+
+  .setup-tab.active {
+    background: linear-gradient(180deg, #19a854 0%, var(--kelly-green) 100%);
+    border-color: var(--board-yellow);
+    color: #fff;
+    box-shadow: 0 0 14px rgba(20, 148, 72, 0.45);
+  }
+
   .player-setup-row {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
-    background: #0f172a; padding: 8px 10px; border-radius: 9px; border: 1px solid #334155;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    background: #0f172a;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid #334155;
   }
+
   .player-setup-row input[type="text"] {
-    flex: 1; background: #1e293b; border: 1px solid #64748b; color: #fff;
-    padding: 6px 10px; border-radius: 6px; font-family: 'Sarabun', sans-serif; font-size: 0.95rem;
+    flex: 1;
+    background: #1e293b;
+    border: 1px solid #64748b;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
   }
-  .color-dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; flex-shrink: 0; }
 
+  .color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.45);
+  }
+
+  /* Deed Card Visual (Vintage 90s Style) */
   .deed-preview {
-    background: linear-gradient(180deg, #fffdf5 0%, #f5edd4 100%); color: #1f2937;
-    border-radius: 12px; overflow: hidden; border: 3px solid #1f2937; margin: 10px 0; position: relative;
+    background: linear-gradient(180deg, #fffdf5 0%, #f5edd4 100%);
+    color: #1f2937;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #1f2937;
+    margin: 10px 0;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.4), inset 0 0 0 3px #e5d6a7;
+    position: relative;
   }
+
   .deed-preview-head {
-    padding: 10px 12px; color: #fff; font-family: 'Chakra Petch', sans-serif;
-    font-weight: 800; font-size: 1.2rem; text-align: center; border-bottom: 2.5px solid #1f2937;
+    padding: 10px 12px;
+    color: #fff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+    border-bottom: 2.5px solid #1f2937;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
   }
-  .deed-art-banner { height: 112px; width: 100%; overflow: hidden; border-bottom: 2px solid #1f2937; position: relative; background: #0f172a; }
-  .deed-art-banner img, .deed-art-banner svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .deed-art-banner {
+    height: 112px;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 2px solid #1f2937;
+    position: relative;
+    background: #0f172a;
+  }
+
+  .deed-art-banner img,
+  .deed-art-banner svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
   .deed-stamp {
-    position: absolute; bottom: 6px; right: 8px; background: rgba(249, 239, 192, 0.94);
-    color: #1f2937; border: 1.5px solid #1f2937; border-radius: 6px; padding: 2px 7px;
-    font-family: 'Chakra Petch', sans-serif; font-size: 0.72rem; font-weight: 800;
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    background: rgba(249, 239, 192, 0.94);
+    color: #1f2937;
+    border: 1.5px solid #1f2937;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    box-shadow: 1px 2px 4px rgba(0,0,0,0.3);
   }
-  .deed-preview-body { padding: 12px 14px; font-size: 0.9rem; }
-  .deed-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 4px; border-bottom: 1px dashed #a89f81; }
-  .deed-row:last-child { border-bottom: none; }
 
+  .deed-preview-body {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+
+  .deed-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 4px;
+    border-bottom: 1px dashed #a89f81;
+  }
+  .deed-row:last-child {
+    border-bottom: none;
+  }
+
+  /* Mini Deed Thumbnail inside Manage Modal */
   .deed-mini-card {
-    display: flex; gap: 10px; align-items: center;
-    background: linear-gradient(180deg, #fffdf5 0%, #f5edd4 100%); color: #1f2937;
-    border: 2px solid #1f2937; border-radius: 10px; padding: 6px 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: linear-gradient(180deg, #fffdf5 0%, #f5edd4 100%);
+    color: #1f2937;
+    border: 2px solid #1f2937;
+    border-radius: 10px;
+    padding: 6px 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.28);
   }
-  .deed-mini-thumb { width: 64px; height: 52px; border-radius: 6px; overflow: hidden; border: 1.5px solid #1f2937; flex-shrink: 0; background: #0f172a; }
-  .deed-mini-thumb img, .deed-mini-thumb svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .deed-mini-thumb {
+    width: 64px;
+    height: 52px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1.5px solid #1f2937;
+    flex-shrink: 0;
+    background: #0f172a;
+  }
+  .deed-mini-thumb img,
+  .deed-mini-thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
 
-  .asset-item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
-  .asset-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .badge-pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+  /* Manage Assets List */
+  .asset-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
 
+  .asset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge-pill {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  /* Mobile Landscape: Desktop-like side-by-side layout */
   @media (orientation: landscape) and (max-height: 620px) {
-    body { height: 100dvh; min-height: 100dvh; overflow: hidden; }
-    .top-bar { padding: 4px 10px; gap: 6px; }
-    .brand-badge { font-size: 0.95rem; padding: 2px 8px; }
-    .top-bar .brand-title span:last-child, #sound-btn, #bgm-btn, .top-controls .btn-blue { display: none; }
-    .main-layout { flex-direction: row; height: calc(100dvh - 40px); padding: 6px 10px; gap: 8px; }
-    .board-container { width: auto; height: 100%; max-width: 65vw; padding: 5px; }
-    .sidebar { flex: 1; min-width: 220px; max-width: 360px; height: 100%; overflow-y: auto; gap: 6px; }
-    .sidebar > .panel-box:nth-child(2) { order: -1; position: sticky; top: 0; z-index: 25; }
+    body {
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+    .top-bar {
+      padding: 4px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left));
+      gap: 6px;
+      border-bottom-width: 2px;
+    }
+    .brand-badge {
+      font-size: 0.95rem;
+      padding: 2px 8px;
+    }
+    .top-bar .brand-title span:last-child,
+    #sound-btn,
+    #bgm-btn,
+    .top-controls .btn-blue {
+      display: none;
+    }
+    .top-controls .btn {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+    .main-layout {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      height: calc(100dvh - 40px);
+      padding: 6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));
+      gap: 8px;
+    }
+    .board-container {
+      width: auto;
+      height: 100%;
+      max-width: 65vw;
+      padding: 5px;
+      border-width: 3px;
+      border-radius: 10px;
+    }
+    .board-center {
+      gap: 4px;
+      padding: 6px;
+    }
+    .center-logo-wrap {
+      padding: 3px 10px;
+    }
+    .center-logo-text {
+      font-size: clamp(16px, 5.5dvh, 30px);
+      text-shadow:
+        -1.5px -1.5px 0 #111,
+         1.5px -1.5px 0 #111,
+        -1.5px  1.5px 0 #111,
+         1.5px  1.5px 0 #111,
+         2px 3px 0 #1e3a8a;
+    }
+    .center-logo-sub {
+      font-size: clamp(11px, 3.2dvh, 18px);
+    }
+    .center-logo-tagline {
+      display: none;
+    }
+    .center-banknote {
+      width: 38px;
+      height: 18px;
+    }
+    .center-banknote::after {
+      width: 12px;
+      height: 12px;
+      font-size: 8px;
+    }
+    .card-deck-box {
+      width: clamp(54px, 13dvh, 80px);
+      height: clamp(36px, 9dvh, 54px);
+      font-size: 9.5px;
+      padding: 2px;
+      border-width: 1.5px;
+    }
+    .card-deck-box div:last-child {
+      display: none;
+    }
+    .dice-shaker-box {
+      width: clamp(74px, 17dvh, 108px);
+      height: clamp(52px, 13dvh, 74px);
+      gap: 3px;
+      border-radius: 10px;
+      border-width: 2px;
+    }
+    .die-cube {
+      width: clamp(20px, 5.2dvh, 30px);
+      height: clamp(20px, 5.2dvh, 30px);
+      padding: 2.5px;
+      border-radius: 6px;
+    }
+    .pip {
+      width: 4px;
+      height: 4px;
+    }
+    .pip.red {
+      width: 5px;
+      height: 5px;
+    }
+    .dice-sum-badge {
+      font-size: 9.5px;
+      padding: 1px 7px;
+    }
+    #turn-banner {
+      font-size: 0.72rem !important;
+      padding: 3px 9px !important;
+    }
+    .tile-header {
+      min-height: 14px;
+      font-size: 7px;
+      padding: 0 2px;
+    }
+    .tile-num-big {
+      font-size: 9.5px;
+    }
+    .tile-name-sub {
+      font-size: 6px;
+    }
+    .tile-price {
+      font-size: 7px;
+      padding: 0.5px 1px;
+    }
+    .owner-bar {
+      bottom: 10px;
+      height: 5px;
+    }
+    .buildings-row {
+      top: 13px;
+    }
+    .pawn-token {
+      width: 20px;
+      height: 24px;
+    }
+    .sidebar {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      height: 100%;
+      overflow-y: auto;
+      gap: 6px;
+      padding-right: 2px;
+    }
+    .panel-box {
+      padding: 7px 9px;
+      border-radius: 10px;
+    }
+    .panel-title {
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      padding-bottom: 4px;
+    }
+    .players-list {
+      gap: 4px;
+    }
+    .player-card {
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+    .player-num-badge {
+      width: 22px;
+      height: 22px;
+      font-size: 0.82rem !important;
+    }
+    .player-money {
+      font-size: 0.88rem;
+    }
+    .player-meta {
+      font-size: 0.68rem;
+    }
+    .action-buttons {
+      gap: 5px;
+    }
+    .action-buttons .btn {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+    .action-buttons .btn-roll {
+      padding: 7px;
+      font-size: 0.92rem;
+    }
+    .chat-messages,
+    .event-log {
+      height: 76px;
+      font-size: 0.76rem;
+      padding: 5px;
+    }
+    .chat-input-row input {
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
   }
 
+  /* Portrait Mobile */
   @media (orientation: portrait) and (max-width: 980px) {
-    .main-layout { flex-direction: column; align-items: center; }
-    .board-container { width: 96vw; height: 96vw; min-width: 300px; min-height: 300px; }
-    .sidebar { width: 96vw; max-width: none; }
+    .main-layout {
+      flex-direction: column;
+      align-items: center;
+    }
+    .board-container {
+      width: 96vw;
+      height: 96vw;
+      min-width: 300px;
+      min-height: 300px;
+    }
+    .sidebar {
+      width: 96vw;
+      max-width: none;
+    }
+  }
+
+  /* ปรับโหมดแนวนอนให้เห็นปุ่มทอยลูกเต๋าและจบตาเดินตลอดเวลา */
+  @media (orientation: landscape) and (max-height: 620px) {
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      gap: 6px;
+    }
+
+    /* ดันกล่อง "แผงควบคุมการเล่น" (กล่องที่ 2) ขึ้นมาอยู่บนสุดและปักหมุดไว้ */
+    .sidebar > .panel-box:nth-child(2) {
+      order: -1;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(15, 23, 42, 0.97);
+      border-color: var(--board-yellow);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* จัดปุ่ม ทอยลูกเต๋า / จัดการโฉนด / จบตาเดิน ให้อยู่บรรทัดเดียวประหยัดพื้นที่แนวตั้ง */
+    .sidebar > .panel-box:nth-child(2) .action-buttons {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 5px;
+    }
+
+    .sidebar > .panel-box:nth-child(2) .action-buttons .btn-roll {
+      grid-column: span 1;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    .sidebar > .panel-box:nth-child(2) .action-buttons .btn {
+      padding: 6px 6px;
+      font-size: 0.76rem;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* ย่อรายการผู้เล่นให้กระชับขึ้น */
+    .player-card {
+      padding: 4px 8px;
+    }
   }
 </style>
 </head>
@@ -619,6 +1368,7 @@
 </header>
 
 <main class="main-layout">
+  <!-- 40-Space Square Board -->
   <div class="board-container" id="board-container">
     <div class="board-grid" id="board-grid">
       <div class="board-center">
@@ -661,6 +1411,7 @@
     <div class="pawns-layer" id="pawns-layer"></div>
   </div>
 
+  <!-- Control Sidebar -->
   <aside class="sidebar">
     <div class="panel-box">
       <h2 class="panel-title">
@@ -703,12 +1454,16 @@
 <!-- Setup Modal -->
 <div class="modal-backdrop open" id="setup-modal">
   <div class="modal-box">
-    <div class="modal-header"><span>🎲 ตั้งค่าเกม ซุปเปอร์เศรษฐี 90s</span></div>
+    <div class="modal-header">
+      <span>🎲 ตั้งค่าเกม ซุปเปอร์เศรษฐี 90s</span>
+    </div>
+
     <div class="setup-tabs">
       <div class="setup-tab active" id="tab-local" onclick="switchSetupMode('local')">🖥️ เล่นเครื่องเดียวกัน (2–5 คน)</div>
       <div class="setup-tab" id="tab-online" onclick="switchSetupMode('online')">🌐 เล่นออนไลน์กับเพื่อน</div>
     </div>
 
+    <!-- Local Setup -->
     <div id="local-setup-pane">
       <div style="margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
         <span style="font-weight:700;">จำนวนผู้เล่น:</span>
@@ -725,6 +1480,7 @@
       </button>
     </div>
 
+    <!-- Online Setup -->
     <div id="online-setup-pane" style="display:none;">
       <div style="background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155; margin-bottom:10px;">
         <label style="font-size:0.85rem; color:#cbd5e1; display:block; margin-bottom:4px;">ชื่อเล่นของคุณ:</label>
@@ -769,10 +1525,12 @@
   </div>
 </div>
 
+<!-- Dynamic Event / Action Modal -->
 <div class="modal-backdrop" id="action-modal">
   <div class="modal-box" id="action-modal-content"></div>
 </div>
 
+<!-- Manage Assets Modal -->
 <div class="modal-backdrop" id="manage-modal">
   <div class="modal-box">
     <div class="modal-header">
@@ -783,6 +1541,7 @@
   </div>
 </div>
 
+<!-- Rules Modal -->
 <div class="modal-backdrop" id="rules-modal">
   <div class="modal-box">
     <div class="modal-header">
@@ -790,48 +1549,93 @@
       <button class="btn btn-dark" style="padding:4px 10px;" onclick="closeRulesModal()">✕ ปิด</button>
     </div>
     <div style="font-size:0.9rem; line-height:1.55; color:#e2e8f0; display:flex; flex-direction:column; gap:8px;">
-      <div><strong>1. เริ่มเกม &amp; สุ่มโฉนด:</strong> ผู้เล่นทุกคนได้รับเงินตั้งต้น <strong>15,000 บาท</strong> และสุ่มรับ <strong>โฉนดว่างคนละ 3 ใบ</strong> ทอยลูกเต๋า 2 ลูก หาคนเริ่มก่อน</div>
-      <div><strong>2. การซื้อต่อ &amp; สร้างบ้าน/โรงแรม:</strong> หลังซื้อต่อโฉนด (+สิ่งปลูกสร้าง) ระบบจะถามต่อว่าจะซื้อบ้านเพิ่ม (สูงสุด 4 หลัง) หรือถ้ามีบ้านครบ 4 หลังแล้วจะซื้อโรงแรมได้ทันที</div>
-      <div><strong>3. ขายขาดคืนธนาคาร:</strong> ขายบ้าน/โรงแรมคืนเต็มราคา (100%) และขายขาดโฉนดคืนธนาคารเต็มราคา</div>
+      <div><strong>1. เริ่มเกม &amp; สุ่มโฉนด:</strong> ผู้เล่นทุกคนได้รับเงินตั้งต้น <strong>15,000 บาท</strong> และสุ่มรับ <strong>โฉนดว่างคนละ 3 ใบ</strong> (ยังไม่มีบ้าน/โรงแรม) จากนั้นทอยลูกเต๋า 2 ลูก ผู้ที่ได้แต้มสูงสุดได้เริ่มเดินก่อน</div>
+      <div><strong>2. การซื้อที่ดิน &amp; สร้างบ้าน:</strong> รอบแรกที่ซื้อโฉนด สามารถซื้อบ้านได้แค่ <strong>1 หลัง</strong> เมื่อกลับมาตกที่ดินของตัวเองอีกครั้ง (กรณีมีบ้าน 1–3 หลัง) จะถามว่าต้องการซื้อเพิ่มอีกกี่หลัง (สูงสุดครบ 4 หลัง แต่ยังซื้อโรงแรมไม่ได้) และเมื่อมีบ้านครบ <strong>4 หลัง</strong> แล้วกลับมาตกที่ดินของตัวเองอีกครั้ง ค่อยขึ้นให้ซื้อ <strong>โรงแรม</strong> ได้</div>
+      <div><strong>3. สถานที่ห้ามสร้างบ้าน/โรงแรม:</strong> <em>การไฟฟ้า, การประปา, รร.เซนทรัล, รร.การ์เด้น, รร.เอมเมอรัล, รร.แกรนด์จอมเทียน, โนโวเทล</em> เก็บค่าเช่าตามโฉนดแต่สร้างบ้านเพิ่มไม่ได้</div>
+      <div><strong>5. การซื้อต่อทรัพย์สิน:</strong> เมื่อเดินตกที่ดินของผู้เล่นอื่น หลังจ่ายค่าเช่าแล้ว สามารถเลือก <strong>ซื้อต่อ</strong> ได้ในราคาที่ดินรวมมูลค่าบ้านและโรงแรมทั้งหมดที่มีอยู่</div>
+      <div><strong>6. การขายขาดคืนธนาคาร (ไม่มีจำนอง):</strong> หากต้องการเงินสด สามารถขายบ้าน/โรงแรมคืนธนาคารได้ <strong>เต็มราคาที่ซื้อมา (100%)</strong> และ <strong>ขายขาดโฉนดคืนธนาคารเต็มราคา (100%)</strong> รวมถึงสามารถขายรวมสิ่งปลูกสร้างทั้งหมดคืนในคราวเดียวได้ โดยโฉนดจะกลับไปอยู่ที่ธนาคารให้คนอื่นซื้อได้ใหม่</div>
+      <div><strong>7. คุก &amp; เงินเดือน:</strong> เดินผ่านจุดเริ่มต้นรับเงินเดือน <strong>2,000 บาท</strong> / ทอยเบิ้ลได้เดินต่อ (เบิ้ล 3 ครั้งติดเข้าคุก) / เมื่ออยู่ในคุกต้องเสียค่าปรับ <strong>500 บาทก่อนทอยลูกเต๋า</strong> (ส่วนการเดินตกช่องเข้าคุกเป็นการแวะพัก ไม่ติดคุก)</div>
     </div>
   </div>
 </div>
 
 <script>
-// ==================== SNOW ====================
+// ==================== GENTLE CHRISTMAS SNOW ENGINE ====================
 let snowEnabled = true;
+let snowAnimFrame = null;
+
 function initChristmasSnow() {
   const canvas = document.getElementById('snow-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
+
   let width = canvas.width = window.innerWidth;
   let height = canvas.height = window.innerHeight;
-  window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
-  const flakes = Array.from({ length: 58 }, () => ({
-    x: Math.random() * width, y: Math.random() * height,
-    r: 1.4 + Math.random() * 2.6, vy: 0.35 + Math.random() * 0.75,
-    phase: Math.random() * Math.PI * 2, op: 0.35 + Math.random() * 0.5
-  }));
-  function draw() {
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const flakeCount = 58;
+  const flakes = Array.from({ length: flakeCount }, () => createFlake(width, height, true));
+
+  function createFlake(w, h, randomY = false) {
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -10,
+      radius: 1.4 + Math.random() * 2.6,
+      speedY: 0.35 + Math.random() * 0.75,
+      driftPhase: Math.random() * Math.PI * 2,
+      driftSpeed: 0.008 + Math.random() * 0.015,
+      driftAmp: 0.25 + Math.random() * 0.45,
+      opacity: 0.35 + Math.random() * 0.5
+    };
+  }
+
+  function renderSnow() {
     ctx.clearRect(0, 0, width, height);
     if (snowEnabled) {
-      for (const f of flakes) {
-        f.y += f.vy; f.phase += 0.012; f.x += Math.sin(f.phase) * 0.35;
-        if (f.y > height + 8) { f.y = -8; f.x = Math.random() * width; }
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.op.toFixed(2)})`; ctx.fill();
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.speedY;
+        f.driftPhase += f.driftSpeed;
+        f.x += Math.sin(f.driftPhase) * f.driftAmp;
+
+        if (f.y > height + 8) {
+          flakes[i] = createFlake(width, height, false);
+          continue;
+        }
+        if (f.x > width + 8) f.x = -8;
+        else if (f.x < -8) f.x = width + 8;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity.toFixed(2)})`;
+        ctx.fill();
       }
     }
-    requestAnimationFrame(draw);
+    snowAnimFrame = requestAnimationFrame(renderSnow);
   }
-  draw();
-}
-function toggleSnow() {
-  snowEnabled = !snowEnabled;
-  document.getElementById('snow-btn').textContent = snowEnabled ? '❄️ หิมะ: เปิด' : '❄️ หิมะ: ปิด';
+
+  if (snowAnimFrame) cancelAnimationFrame(snowAnimFrame);
+  renderSnow();
 }
 
-// ==================== AUDIO & SOFT BG MUSIC ====================
+function toggleSnow() {
+  snowEnabled = !snowEnabled;
+  const btn = document.getElementById('snow-btn');
+  if (btn) btn.textContent = snowEnabled ? '❄️ หิมะ: เปิด' : '❄️ หิมะ: ปิด';
+  if (!snowEnabled) {
+    const canvas = document.getElementById('snow-canvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+}
+
+// ==================== SOUND & SOFT BGM ENGINE ====================
 let audioCtx = null;
 let soundEnabled = true;
 let bgmEnabled = true;
@@ -856,7 +1660,7 @@ function initAudio() {
   startBGM();
 }
 
-function playSoftNote(freq, duration = 1.4, volume = 0.022) {
+function playSoftBgmNote(freq, duration = 1.6, volume = 0.022) {
   if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
   try {
     const now = audioCtx.currentTime;
@@ -868,7 +1672,7 @@ function playSoftNote(freq, duration = 1.4, volume = 0.022) {
     osc.frequency.setValueAtTime(freq, now);
 
     filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(900, now);
+    filter.frequency.setValueAtTime(880, now);
 
     gain.gain.setValueAtTime(0.0001, now);
     gain.gain.linearRampToValueAtTime(volume, now + 0.18);
@@ -889,9 +1693,9 @@ function startBGM() {
     if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
     const chord = BGM_CHORDS[Math.floor(bgmStep / 4) % BGM_CHORDS.length];
     const note = chord[bgmStep % chord.length];
-    playSoftNote(note, 1.8, 0.022);
+    playSoftBgmNote(note, 1.8, 0.022);
     if (bgmStep % 4 === 0) {
-      playSoftNote(chord[0] * 0.5, 2.6, 0.018);
+      playSoftBgmNote(chord[0] * 0.5, 2.5, 0.018);
     }
     bgmStep++;
   }, 620);
@@ -906,7 +1710,8 @@ function stopBGM() {
 
 function toggleBGM() {
   bgmEnabled = !bgmEnabled;
-  document.getElementById('bgm-btn').textContent = bgmEnabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
+  const btn = document.getElementById('bgm-btn');
+  if (btn) btn.textContent = bgmEnabled ? '🎵 เพลง: เปิด' : '🔇 เพลง: ปิด';
   if (bgmEnabled) {
     initAudio();
     startBGM();
@@ -921,10 +1726,11 @@ function toggleSound() {
 }
 
 async function enterLandscapeFullscreen() {
-  initAudio();
   try {
     if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
       await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      await document.exitFullscreen();
     }
     if (screen.orientation && screen.orientation.lock) {
       await screen.orientation.lock('landscape').catch(() => {});
@@ -943,7 +1749,7 @@ const SFX = {
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-      gain.gain.setValueAtTime(0.11, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -951,15 +1757,31 @@ const SFX = {
       osc.stop(audioCtx.currentTime + delay + duration);
     } catch (e) {}
   },
-  dice() { for (let i = 0; i < 5; i++) this.playTone(220 + Math.random() * 260, 'triangle', 0.06, i * 0.06); },
-  step() { this.playTone(520, 'sine', 0.06, 0); },
-  coin() { this.playTone(987, 'sine', 0.1, 0); this.playTone(1318, 'sine', 0.2, 0.08); },
-  build() { this.playTone(330, 'square', 0.08, 0); this.playTone(440, 'square', 0.08, 0.08); this.playTone(660, 'square', 0.14, 0.16); },
-  alert() { this.playTone(240, 'sawtooth', 0.18, 0); this.playTone(190, 'sawtooth', 0.24, 0.16); },
-  win() { [523, 659, 784, 1046].forEach((f, idx) => this.playTone(f, 'triangle', 0.18, idx * 0.12)); }
+  dice() {
+    for (let i = 0; i < 5; i++) this.playTone(220 + Math.random() * 260, 'triangle', 0.06, i * 0.06);
+  },
+  step() {
+    this.playTone(520, 'sine', 0.06, 0);
+  },
+  coin() {
+    this.playTone(987, 'sine', 0.1, 0);
+    this.playTone(1318, 'sine', 0.2, 0.08);
+  },
+  build() {
+    this.playTone(330, 'square', 0.08, 0);
+    this.playTone(440, 'square', 0.08, 0.08);
+    this.playTone(660, 'square', 0.14, 0.16);
+  },
+  alert() {
+    this.playTone(240, 'sawtooth', 0.18, 0);
+    this.playTone(190, 'sawtooth', 0.24, 0.16);
+  },
+  win() {
+    [523, 659, 784, 1046].forEach((f, idx) => this.playTone(f, 'triangle', 0.18, idx * 0.12));
+  }
 };
 
-// ==================== BOARD DATA ====================
+// ==================== BOARD DATA (EXACT 40 SPACES) ====================
 const BOARD_SPACES = [
   { id: 0,  type: 'start',   name: 'จุดเริ่มต้นรับเงิน 2000 บาท', short: 'จุดเริ่มต้น', sub: 'รับเงิน 2000 บาท' },
   { id: 1,  type: 'prop',    num: 1,  name: 'เลข 1 กรุงเทพ', group: '#b91c1c', price: 600,  rent: [60, 300, 900, 1800, 2800, 4200], houseCost: 500, art: 'bangkok' },
@@ -1003,13 +1825,14 @@ const BOARD_SPACES = [
   { id: 39, type: 'prop',    num: 29, name: 'เลข 29 เสาชิงช้า', group: '#991b1b', price: 4000, rent: [450, 2000, 5000, 10000, 13500, 17000], houseCost: 2000, art: 'swing' }
 ];
 
+// Cards (Drawn from top, placed back at bottom)
 let DESTINY_CARDS = [
   { text: 'ถูกรางวัลสลากกินแบ่งรัฐบาล! รับเงินจากธนาคาร 2,500 บาท', type: 'money', amount: 2500 },
   { text: 'เดินหน้าไปที่ "จุดเริ่มต้นรับเงิน 2000 บาท" ทันที', type: 'move', target: 0, collectStart: true },
-  { text: 'ขับรถฝ่าไฟแดง! ไปเข้าคุกทันที', type: 'jail' },
+  { text: 'ขับรถฝ่าไฟแดง! ไปเข้าคุกทันที (ไม่ผ่านจุดเริ่มต้น)', type: 'jail' },
   { text: 'รับเงินปันผลหุ้นประจำปี รับเงิน 1,500 บาท', type: 'money', amount: 1500 },
   { text: 'เดินหน้าไปที่ "เลข 29 เสาชิงช้า"', type: 'move', target: 39, collectStart: true },
-  { text: 'ซ่อมแซมบ้านและโรงแรม จ่ายหลังละ 250 บาท และโรงแรมละ 1,000 บาท', type: 'repair', house: 250, hotel: 1000 },
+  { text: 'ซ่อมแซมบ้านและโรงแรม จ่ายค่าบำรุงหลังละ 250 บาท และโรงแรมละ 1,000 บาท', type: 'repair', house: 250, hotel: 1000 },
   { text: 'ถอยหลัง 3 ช่อง', type: 'rel', step: -3 },
   { text: 'เดินหน้าไปที่ "เลข 13 ภูเก็ต"', type: 'move', target: 16, collectStart: true },
   { text: 'ธนาคารจ่ายดอกเบี้ยเงินฝาก รับเงิน 1,000 บาท', type: 'money', amount: 1000 },
@@ -1036,11 +1859,13 @@ const PLAYER_COLORS = [
   { name: 'สีเหลืองทอง', hex: '#eab308' },
   { name: 'สีม่วง', hex: '#9333ea' }
 ];
+
 const PLAYER_ICONS = ['🐶', '🐱', '🐦', '🐰', '🐻'];
 
+// ==================== GAME STATE ====================
 let state = {
-  mode: 'local',
-  phase: 'setup',
+  mode: 'local', // 'local' | 'online'
+  phase: 'setup', // 'setup' | 'rolloff' | 'playing' | 'gameover'
   players: [],
   currentTurn: 0,
   dice: [1, 1],
@@ -1049,15 +1874,16 @@ let state = {
   canRollAgain: false,
   builtThisTurn: false,
   landedOwnPropId: null,
-  properties: {},
+  properties: {}, // spaceId -> { owner: playerIndex, houses: 0..5 }
   rolloffCandidates: [],
   rolloffScores: {},
   logs: [],
   chat: [],
-  activeModal: null,
+  activeModal: null, // { target: 'all' | playerIndex, html: string }
   rollAnimId: 0
 };
 
+// ==================== SVG RETRO ILLUSTRATIONS (ENHANCED SCENIC ART) ====================
 const TILE_WEBP_BASE = './assets/tiles';
 const TILE_WEBP_FILES = new Set([
   'bangkok', 'nakhonpathom', 'market', 'chinatown', 'chanthaburi',
@@ -1070,34 +1896,429 @@ const TILE_WEBP_FILES = new Set([
 
 function getTileArtSVG(art, groupColor, label = '') {
   const safeAlt = String(label || art || 'tile').replace(/"/g, '&quot;');
-  const fallback = `<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="${groupColor || '#334155'}"/><circle cx="60" cy="45" r="22" fill="rgba(255,255,255,0.22)"/></svg>`;
+  const fallback = getFallbackTileSVG(art, groupColor);
   if (!TILE_WEBP_FILES.has(art)) return fallback;
-  return `<img src="${TILE_WEBP_BASE}/${art}.webp" alt="${safeAlt}" loading="lazy" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';"><div style="display:none;width:100%;height:100%;">${fallback}</div>`;
+
+  return `
+    <img
+      src="${TILE_WEBP_BASE}/${art}.webp"
+      alt="${safeAlt}"
+      width="320"
+      height="240"
+      loading="lazy"
+      decoding="async"
+      onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';"
+    ><div class="tile-svg-fallback" style="display:none;width:100%;height:100%;">${fallback}</div>
+  `;
+}
+
+function getFallbackTileSVG(art, groupColor) {
+  switch (art) {
+    case 'bangkok':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgBkk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="45%" stop-color="#f97316"/><stop offset="80%" stop-color="#fde047"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgBkk)"/>
+        <circle cx="88" cy="26" r="14" fill="#fff7ed" opacity="0.9"/>
+        <ellipse cx="32" cy="20" rx="16" ry="5" fill="#fed7aa" opacity="0.6"/>
+        <path d="M0 66 Q60 60 120 66 L120 90 L0 90 Z" fill="#0369a1"/>
+        <path d="M10 72 Q35 68 58 72 M64 78 Q88 74 112 78" stroke="#fde68a" stroke-width="1.6" fill="none" opacity="0.7"/>
+        <rect x="44" y="60" width="32" height="8" fill="#fef3c7" stroke="#92400e" stroke-width="0.8"/>
+        <path d="M48 60 L54 34 L60 8 L66 34 L72 60 Z" fill="#fffbeb" stroke="#b45309" stroke-width="1"/>
+        <path d="M30 66 L36 44 L42 66 Z M78 66 L84 44 L90 66 Z" fill="#fde68a" stroke="#b45309" stroke-width="0.8"/>
+        <rect x="52" y="42" width="16" height="3.5" fill="#d97706"/>
+        <rect x="55" y="30" width="10" height="3" fill="#d97706"/>
+        <polygon points="8,66 8,54 20,48 28,54 28,66" fill="#991b1b"/>
+        <polygon points="92,66 92,54 102,48 112,54 112,66" fill="#991b1b"/>
+      </svg>`;
+    case 'nakhonpathom':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgNp" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+          <linearGradient id="goldNp2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b45309"/><stop offset="48%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgNp)"/>
+        <ellipse cx="26" cy="20" rx="14" ry="5" fill="#fff" opacity="0.85"/>
+        <ellipse cx="96" cy="24" rx="16" ry="5" fill="#fff" opacity="0.8"/>
+        <rect y="70" width="120" height="20" fill="#15803d"/>
+        <rect x="16" y="62" width="88" height="10" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+        <rect x="28" y="56" width="64" height="6" rx="1" fill="#e2e8f0"/>
+        <path d="M32 56 C32 34, 46 26, 54 22 L58 4 L62 4 L66 22 C74 26, 88 34, 88 56 Z" fill="url(#goldNp2)" stroke="#92400e" stroke-width="0.8"/>
+        <rect x="42" y="48" width="36" height="3.5" rx="1" fill="#b45309"/>
+        <circle cx="60" cy="4" r="2.2" fill="#fde047"/>
+      </svg>`;
+    case 'market':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fef3c7"/>
+        <rect y="66" width="120" height="24" fill="#78350f"/>
+        <polygon points="8,36 60,12 112,36" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+        <path d="M12 36 L26 36 L30 43 L16 43 Z M42 36 L56 36 L60 43 L46 43 Z M72 36 L86 36 L90 43 L76 43 Z M100 36 L112 36 L112 43 L100 43 Z" fill="#fef08a"/>
+        <rect x="18" y="43" width="84" height="25" fill="#d97706"/>
+        <circle cx="34" cy="56" r="8.5" fill="#16a34a"/><circle cx="51" cy="56" r="8.5" fill="#ea580c"/>
+        <circle cx="68" cy="56" r="8.5" fill="#facc15"/><circle cx="85" cy="56" r="8.5" fill="#dc2626"/>
+        <circle cx="34" cy="54" r="2" fill="#bbf7d0"/><circle cx="68" cy="54" r="2" fill="#fef9c3"/>
+      </svg>`;
+    case 'chinatown':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgCt2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#450a0a"/><stop offset="100%" stop-color="#7f1d1d"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgCt2)"/>
+        <rect y="72" width="120" height="18" fill="#1e293b"/>
+        <path d="M18 74 L24 28 L96 28 L102 74" stroke="#dc2626" stroke-width="7" fill="none"/>
+        <path d="M12 28 Q60 10 108 28 L103 35 Q60 19 17 35 Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/>
+        <rect x="40" y="30" width="40" height="12" rx="2" fill="#991b1b" stroke="#fde047" stroke-width="1.5"/>
+        <circle cx="28" cy="52" r="8" fill="#ef4444" stroke="#fde047" stroke-width="1.4"/>
+        <circle cx="92" cy="52" r="8" fill="#ef4444" stroke="#fde047" stroke-width="1.4"/>
+        <line x1="28" y1="60" x2="28" y2="66" stroke="#fde047" stroke-width="1.5"/>
+        <line x1="92" y1="60" x2="92" y2="66" stroke="#fde047" stroke-width="1.5"/>
+      </svg>`;
+    case 'chanthaburi':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgCh2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#34d399"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgCh2)"/>
+        <polygon points="46,16 74,44 46,74 18,44" fill="#06b6d4" stroke="#ecfeff" stroke-width="2"/>
+        <polygon points="46,16 60,44 46,74 32,44" fill="#22d3ee"/>
+        <polygon points="46,28 58,44 46,60 34,44" fill="#cffafe"/>
+        <circle cx="88" cy="52" r="18" fill="#65a30d" stroke="#3f6212" stroke-width="2"/>
+        <circle cx="88" cy="52" r="13" fill="#84cc16" opacity="0.6"/>
+        <rect x="85" y="28" width="6" height="8" rx="2" fill="#78350f"/>
+        <circle cx="22" cy="20" r="3" fill="#fde047"/>
+        <circle cx="100" cy="20" r="3.5" fill="#fde047"/>
+      </svg>`;
+    case 'kanchanaburi':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgKn2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgKn2)"/>
+        <polygon points="0,58 34,24 68,58" fill="#15803d"/>
+        <polygon points="52,58 88,20 120,58" fill="#166534"/>
+        <rect y="56" width="120" height="34" fill="#0284c7"/>
+        <path d="M0 60 L120 60" stroke="#0f172a" stroke-width="4.5"/>
+        <path d="M6 60 Q26 32 46 60 Q66 32 86 60 Q104 32 120 60" stroke="#1e293b" stroke-width="5" fill="none"/>
+        <line x1="26" y1="46" x2="26" y2="60" stroke="#1e293b" stroke-width="2"/>
+        <line x1="66" y1="46" x2="66" y2="60" stroke="#1e293b" stroke-width="2"/>
+        <line x1="104" y1="46" x2="104" y2="60" stroke="#1e293b" stroke-width="2"/>
+      </svg>`;
+    case 'beach':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgBch2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="48" fill="url(#bgBch2)"/>
+        <circle cx="92" cy="20" r="10" fill="#fde047"/>
+        <rect y="48" width="120" height="20" fill="#0ea5e9"/>
+        <path d="M0 62 Q30 57 60 62 T120 62 L120 70 L0 70 Z" fill="#e0f2fe"/>
+        <rect y="68" width="120" height="22" fill="#fde047"/>
+        <path d="M26 74 Q32 46 22 26" stroke="#78350f" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M22 26 Q6 22 8 34 M22 26 Q24 10 40 18 M22 26 Q40 26 36 38 M22 26 Q8 14 18 10" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      </svg>`;
+    case 'island':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="46" fill="#38bdf8"/>
+        <circle cx="28" cy="20" r="9" fill="#fef08a"/>
+        <rect y="46" width="120" height="44" fill="#0284c7"/>
+        <path d="M12 62 Q28 24 52 28 Q66 46 64 62 Z" fill="#15803d"/>
+        <path d="M68 62 Q86 30 106 36 Q116 48 112 62 Z" fill="#16a34a"/>
+        <polygon points="40,70 76,70 68,78 48,78" fill="#78350f"/>
+        <path d="M40 70 L32 60" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    case 'songkhla':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="50" fill="#0ea5e9"/>
+        <rect y="50" width="120" height="20" fill="#0369a1"/>
+        <rect y="70" width="120" height="20" fill="#fcd34d"/>
+        <path d="M30 70 L48 46 L80 46 L94 70 Z" fill="#64748b"/>
+        <circle cx="64" cy="36" r="7" fill="#f59e0b"/>
+        <path d="M54 46 Q64 34 74 48 Q66 58 52 58 Z" fill="#d97706"/>
+        <circle cx="94" cy="20" r="10" fill="#fef08a"/>
+      </svg>`;
+    case 'sukhothai':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgSk2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="100%" stop-color="#fed7aa"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgSk2)"/>
+        <rect y="68" width="120" height="22" fill="#15803d"/>
+        <rect x="30" y="46" width="60" height="24" fill="#7c2d12"/>
+        <rect x="40" y="26" width="40" height="24" rx="16" fill="#9a3412"/>
+        <polygon points="52,26 60,8 68,26" fill="#7c2d12"/>
+        <circle cx="60" cy="40" r="7" fill="#fde047" opacity="0.85"/>
+      </svg>`;
+    case 'phetchaburi':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#bae6fd"/>
+        <path d="M0 78 Q60 28 120 78 L120 90 L0 90 Z" fill="#15803d"/>
+        <rect x="38" y="38" width="44" height="20" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+        <polygon points="34,38 60,22 86,38" fill="#dc2626"/>
+        <path d="M26 48 L30 22 L34 48 Z" fill="#f8fafc"/>
+        <circle cx="96" cy="20" r="10" fill="#facc15"/>
+      </svg>`;
+    case 'chiangmai':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgCm2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgCm2)"/>
+        <polygon points="0,88 42,28 86,88" fill="#15803d"/>
+        <polygon points="40,88 82,20 124,88" fill="#166534"/>
+        <polygon points="66,38 74,14 82,38" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+        <rect x="62" y="38" width="24" height="9" fill="#eab308"/>
+        <ellipse cx="28" cy="20" rx="16" ry="5" fill="#fff" opacity="0.85"/>
+      </svg>`;
+    case 'mountain':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#7dd3fc"/>
+        <polygon points="-4,88 34,30 74,88" fill="#0f766e"/>
+        <polygon points="44,88 86,24 124,88" fill="#115e59"/>
+        <ellipse cx="60" cy="62" rx="56" ry="14" fill="#f8fafc" opacity="0.75"/>
+        <ellipse cx="38" cy="72" rx="48" ry="11" fill="#fff" opacity="0.82"/>
+        <circle cx="92" cy="18" r="10" fill="#fde047"/>
+      </svg>`;
+    case 'lampang':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fef3c7"/>
+        <rect y="70" width="120" height="20" fill="#78350f"/>
+        <rect x="30" y="38" width="46" height="24" rx="4" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+        <path d="M26 38 Q53 20 80 38 Z" fill="#b91c1c"/>
+        <circle cx="40" cy="66" r="10" fill="none" stroke="#1e293b" stroke-width="3.8"/>
+        <circle cx="68" cy="66" r="10" fill="none" stroke="#1e293b" stroke-width="3.8"/>
+        <circle cx="94" cy="54" r="7" fill="#92400e"/>
+      </svg>`;
+    case 'korat':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fee2e2"/>
+        <rect y="68" width="120" height="22" fill="#475569"/>
+        <rect x="40" y="52" width="40" height="24" fill="#78350f"/>
+        <polygon points="50,52 70,52 65,30 55,30" fill="#1e293b"/>
+        <circle cx="60" cy="24" r="8" fill="#1e293b"/>
+        <rect x="52" y="36" width="16" height="6" fill="#dc2626"/>
+        <circle cx="60" cy="14" r="3.5" fill="#facc15"/>
+      </svg>`;
+    case 'dreamworld':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgDw2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#fbcfe8"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgDw2)"/>
+        <rect x="30" y="38" width="60" height="44" fill="#f8fafc" stroke="#db2777" stroke-width="1.5"/>
+        <polygon points="26,38 38,14 50,38" fill="#2563eb"/>
+        <polygon points="70,38 82,14 94,38" fill="#2563eb"/>
+        <polygon points="46,36 60,6 74,36" fill="#ec4899"/>
+        <rect x="52" y="60" width="16" height="22" rx="8" fill="#7c3aed"/>
+        <circle cx="20" cy="20" r="3.5" fill="#fde047"/>
+        <circle cx="100" cy="24" r="4" fill="#fde047"/>
+      </svg>`;
+    case 'elephant':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fde68a"/>
+        <rect y="68" width="120" height="22" fill="#15803d"/>
+        <ellipse cx="66" cy="50" rx="28" ry="18" fill="#64748b"/>
+        <circle cx="38" cy="40" r="14" fill="#64748b"/>
+        <ellipse cx="48" cy="40" rx="8" ry="12" fill="#475569"/>
+        <path d="M26 42 Q16 58 26 66" stroke="#64748b" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M32 46 Q22 50 20 46" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <rect x="48" y="62" width="10" height="16" fill="#475569"/>
+        <rect x="72" y="62" width="10" height="16" fill="#475569"/>
+      </svg>`;
+    case 'ubon':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgUb2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fef08a"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgUb2)"/>
+        <rect y="70" width="120" height="20" fill="#047857"/>
+        <rect x="50" y="26" width="20" height="46" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+        <path d="M60 8 Q70 20 60 28 Q50 20 60 8 Z" fill="#ef4444"/>
+        <path d="M60 14 Q65 21 60 26 Q55 21 60 14 Z" fill="#fef08a"/>
+        <rect x="40" y="66" width="40" height="9" rx="2" fill="#d97706"/>
+      </svg>`;
+    case 'airport':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgAp2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgAp2)"/>
+        <ellipse cx="32" cy="22" rx="16" ry="5" fill="#fff" opacity="0.85"/>
+        <ellipse cx="92" cy="68" rx="20" ry="6" fill="#fff" opacity="0.85"/>
+        <polygon points="16,54 104,30 88,46 106,58 16,54" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+        <polygon points="48,46 66,20 74,42" fill="#2563eb"/>
+        <polygon points="18,52 10,38 26,44" fill="#dc2626"/>
+      </svg>`;
+    case 'swing':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgSw2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/><stop offset="65%" stop-color="#fef08a"/><stop offset="100%" stop-color="#fed7aa"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgSw2)"/>
+        <circle cx="88" cy="26" r="13" fill="#f97316"/>
+        <rect y="70" width="120" height="20" fill="#15803d"/>
+        <polygon points="12,70 60,44 108,70" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+        <polygon points="22,70 60,50 98,70" fill="#b91c1c"/>
+        <path d="M32 76 L44 18 L76 18 L88 76" stroke="#dc2626" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <rect x="35" y="14" width="50" height="5.5" rx="1.5" fill="#991b1b"/>
+        <rect x="37" y="22" width="46" height="4" rx="1" fill="#7f1d1d"/>
+        <circle cx="60" cy="11" r="3" fill="#facc15"/>
+      </svg>`;
+    case 'hotel':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="bgHt2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e40af"/><stop offset="100%" stop-color="#bfdbfe"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="90" fill="url(#bgHt2)"/>
+        <rect y="74" width="120" height="16" fill="#334155"/>
+        <rect x="24" y="12" width="72" height="64" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+        <rect x="32" y="5" width="56" height="10" rx="2" fill="#1e3a8a"/>
+        <text x="60" y="12.5" text-anchor="middle" fill="#fde047" font-size="8" font-weight="bold">HOTEL</text>
+        <g fill="#38bdf8" stroke="#0284c7" stroke-width="0.6">
+          <rect x="32" y="22" width="12" height="9"/><rect x="54" y="22" width="12" height="9"/><rect x="76" y="22" width="12" height="9"/>
+          <rect x="32" y="36" width="12" height="9"/><rect x="54" y="36" width="12" height="9"/><rect x="76" y="36" width="12" height="9"/>
+          <rect x="32" y="50" width="12" height="9"/><rect x="76" y="50" width="12" height="9"/>
+        </g>
+        <rect x="50" y="54" width="20" height="22" fill="#b91c1c"/>
+        <rect x="44" y="52" width="32" height="4.5" rx="1" fill="#fde047"/>
+      </svg>`;
+    case 'electric':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fef08a"/>
+        <circle cx="60" cy="45" r="34" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+        <polygon points="66,10 32,50 56,50 46,80 88,38 62,38" fill="#f59e0b" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>`;
+    case 'water':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#e0f2fe"/>
+        <circle cx="60" cy="46" r="32" fill="#bae6fd"/>
+        <path d="M60 12 C60 12 30 44 30 60 A30 30 0 0 0 90 60 C90 44 60 12 60 12 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+        <path d="M44 50 Q42 64 56 68" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>`;
+    case 'chest':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fce7f3"/>
+        <rect x="24" y="38" width="72" height="38" rx="6" fill="#b45309" stroke="#451a03" stroke-width="2.5"/>
+        <path d="M24 38 Q60 12 96 38" fill="#d97706" stroke="#451a03" stroke-width="2.5"/>
+        <rect x="52" y="42" width="16" height="16" rx="2" fill="#fde047" stroke="#78350f" stroke-width="1.5"/>
+        <circle cx="60" cy="50" r="3" fill="#451a03"/>
+      </svg>`;
+    case 'destiny':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#fef9c3"/>
+        <path d="M28 80 L28 34 Q60 6 92 34 L92 80" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+        <path d="M38 80 L38 38 Q60 18 82 38 L82 80" fill="#fef08a"/>
+        <polygon points="60,8 76,24 44,24" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+      </svg>`;
+    case 'tax':
+      return `<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <rect width="120" height="90" fill="#f1f5f9"/>
+        <circle cx="60" cy="45" r="30" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+        <text x="60" y="55" text-anchor="middle" fill="#fde047" font-size="32" font-weight="bold">฿</text>
+      </svg>`;
+    default:
+      return `<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#e2e8f0"/></svg>`;
+  }
 }
 
 function getPawnSVG(colorHex, num, icon = '🐶') {
-  return `<svg viewBox="0 0 44 50" width="34" height="38">
-    <ellipse cx="22" cy="46" rx="10" ry="3.2" fill="rgba(0,0,0,0.42)"/>
-    <path d="M22 44 C12 31, 5 25, 5 17 A17 17 0 1 1 39 17 C39 25, 32 31, 22 44 Z" fill="${colorHex}" stroke="#f8fafc" stroke-width="2.4"/>
-    <circle cx="22" cy="17" r="11" fill="#ffffff" stroke="#fde047" stroke-width="1.5"/>
-    <text x="22" y="22.5" text-anchor="middle" font-size="15">${icon}</text>
-  </svg>`;
+  const uid = `pawn_${num}_${colorHex.replace('#','')}`;
+  return `
+    <svg viewBox="0 0 44 50" width="34" height="38">
+      <defs>
+        <radialGradient id="${uid}_grad" cx="35%" cy="28%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="35%" stop-color="${colorHex}" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#0f172a" stop-opacity="0.72"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="22" cy="46" rx="10" ry="3.2" fill="rgba(0,0,0,0.42)"/>
+      <path d="M22 44 C12 31, 5 25, 5 17 A17 17 0 1 1 39 17 C39 25, 32 31, 22 44 Z" fill="url(#${uid}_grad)" stroke="#f8fafc" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="22" cy="17" r="12.2" fill="#0f172a" stroke="#fde047" stroke-width="1.5"/>
+      <circle cx="22" cy="17" r="10.6" fill="#ffffff"/>
+      <text x="22" y="22.5" text-anchor="middle" font-size="15.5">${icon}</text>
+    </svg>
+  `;
+}
+
+function adjustHexColor(hex, amount = 0) {
+  const clean = String(hex || '#22c55e').replace('#', '');
+  const full = clean.length === 3
+    ? clean.split('').map(c => c + c).join('')
+    : clean.padEnd(6, '0').slice(0, 6);
+  const num = parseInt(full, 16);
+  const clamp = v => Math.max(0, Math.min(255, v));
+  const r = clamp(((num >> 16) & 255) + amount);
+  const g = clamp(((num >> 8) & 255) + amount);
+  const b = clamp((num & 255) + amount);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
 }
 
 function getHouseSVG(colorHex = '#22c55e') {
+  const base = colorHex || '#22c55e';
+  const roof = adjustHexColor(base, -48);
+  const wallDark = adjustHexColor(base, -65);
   return `<svg viewBox="0 0 22 22" width="15" height="15">
-    <polygon points="11,2 20,10 2,10" fill="#14532d" stroke="#fef08a" stroke-width="1.1"/>
-    <rect x="4.5" y="10" width="13" height="9.5" rx="1.2" fill="${colorHex}" stroke="#fff" stroke-width="1.1"/>
+    <polygon points="11,2 20,10 2,10" fill="${roof}" stroke="#fef08a" stroke-width="1.1" stroke-linejoin="round"/>
+    <rect x="4.5" y="10" width="13" height="9.5" rx="1.2" fill="${base}" stroke="#ffffff" stroke-width="1.1"/>
+    <rect x="6.5" y="12.2" width="2.8" height="2.8" rx="0.4" fill="#fef9c3"/>
+    <rect x="12.7" y="12.2" width="2.8" height="2.8" rx="0.4" fill="#fef9c3"/>
+    <rect x="9.4" y="14.5" width="3.2" height="5" fill="${wallDark}"/>
   </svg>`;
 }
 
 function getHotelSVG(colorHex = '#dc2626') {
+  const base = colorHex || '#dc2626';
+  const roofLight = adjustHexColor(base, 36);
+  const roofDark = adjustHexColor(base, -58);
+  const doorDark = adjustHexColor(base, -85);
+  const uid = `ht_${base.replace(/[^a-zA-Z0-9]/g, '')}`;
   return `<svg viewBox="0 0 30 26" width="26" height="22">
-    <polygon points="15,1.5 28,8.5 2,8.5" fill="#991b1b" stroke="#fde047" stroke-width="1.2"/>
-    <rect x="4.5" y="8.5" width="21" height="15.5" rx="2" fill="${colorHex}" stroke="#fde047" stroke-width="1.3"/>
+    <defs>
+      <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${roofLight}"/><stop offset="100%" stop-color="${roofDark}"/>
+      </linearGradient>
+    </defs>
+    <polygon points="15,1.5 28,8.5 2,8.5" fill="url(#${uid})" stroke="#fde047" stroke-width="1.2" stroke-linejoin="round"/>
+    <rect x="4.5" y="8.5" width="21" height="15.5" rx="2" fill="${base}" stroke="#fde047" stroke-width="1.3"/>
+    <rect x="7.5" y="11" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
+    <rect x="13.25" y="11" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
+    <rect x="19" y="11" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
+    <rect x="7.5" y="16" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
+    <rect x="19" y="16" width="3.5" height="3.2" rx="0.5" fill="#fef08a"/>
+    <rect x="12.5" y="16.5" width="5" height="7.5" rx="0.6" fill="${doorDark}"/>
   </svg>`;
 }
 
+// ==================== BOARD RENDERING ====================
 function getGridCoords(index) {
   if (index === 0) return { row: 11, col: 11 };
   if (index > 0 && index < 10) return { row: 11, col: 11 - index };
@@ -1112,6 +2333,7 @@ function getGridCoords(index) {
 function buildBoard() {
   const grid = document.getElementById('board-grid');
   grid.querySelectorAll('.tile').forEach(el => el.remove());
+
   BOARD_SPACES.forEach((space, idx) => {
     const coords = getGridCoords(idx);
     const tile = document.createElement('div');
@@ -1120,14 +2342,47 @@ function buildBoard() {
     tile.style.gridRow = coords.row;
     tile.style.gridColumn = coords.col;
     tile.onclick = () => inspectTile(idx);
+
     if (tile.classList.contains('corner')) {
-      tile.innerHTML = `<div class="tile-header" style="width:100%;background:#334155;"><span>${space.short}</span></div><div class="tile-price" style="width:100%;">${space.sub}</div>`;
+      let icon = '🏁';
+      if (space.type === 'start') icon = '💵➡️';
+      if (space.type === 'jail') icon = '⛓️';
+      if (space.type === 'rest') icon = '🏖️';
+      if (space.type === 'gotojail') icon = '🚓';
+      if (space.type === 'jail' || space.type === 'gotojail') {
+        const cornerArt = space.type === 'gotojail' ? 'police' : 'jail';
+        tile.innerHTML = `
+          <div class="tile-header" style="width:100%;background:${space.type === 'gotojail' ? '#991b1b' : '#334155'};"><span>${space.short}</span></div>
+          <div class="tile-art" style="width:100%;">${getTileArtSVG(cornerArt, '#334155', space.name)}</div>
+          <div class="tile-price" style="width:100%;">${space.sub}</div>
+        `;
+      } else if (space.type === 'start') {
+        tile.innerHTML = `
+          <div class="tile-header" style="width:100%;background:#15803d;"><span>${space.short}</span></div>
+          <div class="tile-art" style="width:100%;">${getTileArtSVG('start', '#15803d', space.name)}</div>
+          <div class="tile-price" style="width:100%;">${space.sub}</div>
+        `;
+      } else if (space.type === 'rest') {
+        tile.innerHTML = `
+          <div class="tile-header" style="width:100%;background:#0284c7;"><span>${space.short}</span></div>
+          <div class="tile-art" style="width:100%;">${getTileArtSVG('tourism', '#0284c7', space.name)}</div>
+          <div class="tile-price" style="width:100%;">${space.sub}</div>
+        `;
+      } else {
+        tile.innerHTML = `
+          <div style="font-size:clamp(14px,1.8vh,22px);">${icon}</div>
+          <div class="corner-title">${space.short}</div>
+          <div class="corner-sub">${space.sub}</div>
+        `;
+      }
     } else {
       const priceLabel = space.price ? `${space.price.toLocaleString()}` : (space.amount ? `-${space.amount}` : 'เปิดบัตร');
       const cleanName = space.name.replace(/^เลข\s*\d+\s*/, '');
-      const headerInner = space.num ? `<span class="tile-num-big">${space.num}</span><span class="tile-name-sub">${cleanName}</span>` : `<span>${space.name}</span>`;
+      const headerInner = space.num
+        ? `<span class="tile-num-big">${space.num}</span><span class="tile-name-sub">${cleanName}</span>`
+        : `<span>${space.name}</span>`;
       tile.innerHTML = `
-        <div class="tile-header" style="background:${space.group || '#334155'};">${headerInner}</div>
+        <div class="tile-header" style="background:${space.group || '#334155'};" title="${space.name}">${headerInner}</div>
         <div class="buildings-row" id="buildings-${idx}"></div>
         <div class="tile-art">${getTileArtSVG(space.art, space.group, space.name)}</div>
         <div class="owner-bar" id="owner-bar-${idx}"></div>
@@ -1136,6 +2391,7 @@ function buildBoard() {
     }
     grid.appendChild(tile);
   });
+
   renderDice([1, 1]);
 }
 
@@ -1145,6 +2401,7 @@ function updateBoardVisuals() {
     const ownerBar = document.getElementById(`owner-bar-${idx}`);
     const buildingsRow = document.getElementById(`buildings-${idx}`);
     if (!ownerBar || !buildingsRow || !tileEl) return;
+
     const prop = state.properties[idx];
     if (prop && prop.owner !== null && prop.owner !== undefined && state.players[prop.owner]) {
       const ownerColor = state.players[prop.owner].color;
@@ -1152,15 +2409,22 @@ function updateBoardVisuals() {
       tileEl.style.setProperty('--owner-color', ownerColor);
       ownerBar.style.display = 'block';
       ownerBar.style.background = ownerColor;
-      buildingsRow.innerHTML = prop.houses === 5
-        ? `<div class="hotel-icon">${getHotelSVG(ownerColor)}</div>`
-        : Array.from({ length: prop.houses || 0 }, () => `<div class="house-icon">${getHouseSVG(ownerColor)}</div>`).join('');
+      buildingsRow.innerHTML = '';
+      if (prop.houses === 5) {
+        buildingsRow.innerHTML = `<div class="hotel-icon" title="โรงแรม">${getHotelSVG(ownerColor)}</div>`;
+      } else if (prop.houses > 0) {
+        for (let i = 0; i < prop.houses; i++) {
+          buildingsRow.innerHTML += `<div class="house-icon" title="บ้าน">${getHouseSVG(ownerColor)}</div>`;
+        }
+      }
     } else {
       tileEl.classList.remove('owned-tile');
+      tileEl.style.removeProperty('--owner-color');
       ownerBar.style.display = 'none';
       buildingsRow.innerHTML = '';
     }
   });
+
   renderPawns();
 }
 
@@ -1169,49 +2433,79 @@ function renderPawns() {
   const container = document.getElementById('board-container');
   if (!layer || !container) return;
   layer.innerHTML = '';
+
   const cRect = container.getBoundingClientRect();
   if (cRect.width === 0) return;
 
   const posGroups = {};
   state.players.forEach((p, idx) => {
     if (p.bankrupt) return;
-    (posGroups[p.pos] = posGroups[p.pos] || []).push({ p, idx });
+    if (!posGroups[p.pos]) posGroups[p.pos] = [];
+    posGroups[p.pos].push({ p, idx });
   });
-  const offsets = [[0,0],[-11,-9],[11,-9],[-11,10],[11,10]];
+
+  const offsets = [
+    [0, 0],
+    [-11, -9],
+    [11, -9],
+    [-11, 10],
+    [11, 10]
+  ];
+
   Object.keys(posGroups).forEach(posKey => {
     const tile = document.getElementById(`tile-${posKey}`);
     if (!tile) return;
     const tRect = tile.getBoundingClientRect();
-    const cx = (tRect.left - cRect.left) + tRect.width / 2;
-    const cy = (tRect.top - cRect.top) + tRect.height / 2;
+    const centerX = (tRect.left - cRect.left) + tRect.width / 2;
+    const centerY = (tRect.top - cRect.top) + tRect.height / 2;
+
     const group = posGroups[posKey];
     group.forEach((item, gIdx) => {
       const [ox, oy] = group.length === 1 ? [0, 0] : offsets[gIdx % offsets.length];
       const pawn = document.createElement('div');
       pawn.className = 'pawn-token' + (item.idx === state.currentTurn && state.phase === 'playing' ? ' active-pawn' : '');
-      pawn.style.left = `${cx + ox}px`;
-      pawn.style.top = `${cy + oy}px`;
+      pawn.style.left = `${centerX + ox}px`;
+      pawn.style.top = `${centerY + oy}px`;
       pawn.innerHTML = getPawnSVG(item.p.color, item.idx + 1, item.p.icon || PLAYER_ICONS[item.idx % PLAYER_ICONS.length]);
+      pawn.title = `${item.p.name} (${item.p.money.toLocaleString()} บาท)`;
       layer.appendChild(pawn);
     });
   });
 }
-window.addEventListener('resize', () => { if (state.players.length > 0) renderPawns(); });
 
+window.addEventListener('resize', () => {
+  if (state.players.length > 0) renderPawns();
+});
+
+// ==================== DICE RENDERING ====================
 function renderDice(vals, isRolling = false) {
-  const pipMap = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+  const pipMap = {
+    1: [4],
+    2: [0, 8],
+    3: [0, 4, 8],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8]
+  };
   [1, 2].forEach((dieNum, i) => {
     const el = document.getElementById(`die-${dieNum}`);
     const val = vals[i] || 1;
-    el.innerHTML = Array.from({ length: 9 }, (_, c) => `<div class="${pipMap[val].includes(c) ? 'pip' + (val === 1 ? ' red' : '') : ''}"></div>`).join('');
+    el.innerHTML = '';
+    for (let cell = 0; cell < 9; cell++) {
+      const dot = document.createElement('div');
+      if (pipMap[val].includes(cell)) {
+        dot.className = 'pip' + (val === 1 ? ' red' : '');
+      }
+      el.appendChild(dot);
+    }
   });
-  document.getElementById('dice-sum-text').textContent = isRolling ? '🎲 กำลังทอยเต๋า...' : `แต้มรวม: ${vals[0] + vals[1]}${vals[0] === vals[1] ? ' (เบิ้ล!)' : ''}`;
+  document.getElementById('dice-sum-text').textContent = isRolling
+    ? '🎲 กำลังทอยเต๋า...'
+    : `แต้มรวม: ${vals[0] + vals[1]}${vals[0] === vals[1] ? ' (เบิ้ล!)' : ''}`;
 }
 
+// ==================== SETUP & LOBBY ====================
 let setupCount = 3;
-let setupIcons = ['🐶', '🐱', '🐦', '🐰', '🐻'];
-let setupColors = ['#ef4444', '#2563eb', '#16a34a', '#eab308', '#9333ea'];
-let onlineMyIcon = '🐶';
 
 function switchSetupMode(mode) {
   document.getElementById('tab-local').classList.toggle('active', mode === 'local');
@@ -1219,13 +2513,34 @@ function switchSetupMode(mode) {
   document.getElementById('local-setup-pane').style.display = mode === 'local' ? 'block' : 'none';
   document.getElementById('online-setup-pane').style.display = mode === 'online' ? 'block' : 'none';
 }
-function setPlayerCount(n) { setupCount = n; renderSetupRows(); }
-function selectSetupIcon(pIdx, icon) { setupIcons[pIdx] = icon; renderSetupRows(); }
-function selectOnlineIcon(icon) { onlineMyIcon = icon; renderOnlineIconPicker(); }
-function renderOnlineIconPicker() {
-  const c = document.getElementById('online-icon-picker');
-  if (c) c.innerHTML = PLAYER_ICONS.map(ic => `<button type="button" class="icon-choice-btn ${onlineMyIcon === ic ? 'selected' : ''}" onclick="selectOnlineIcon('${ic}')">${ic}</button>`).join('');
+
+function setPlayerCount(n) {
+  setupCount = n;
+  renderSetupRows();
 }
+
+let setupIcons = ['🐶', '🐱', '🐦', '🐰', '🐻'];
+let setupColors = ['#ef4444', '#2563eb', '#16a34a', '#eab308', '#9333ea'];
+let onlineMyIcon = '🐶';
+
+function selectSetupIcon(pIdx, icon) {
+  setupIcons[pIdx] = icon;
+  renderSetupRows();
+}
+
+function selectOnlineIcon(icon) {
+  onlineMyIcon = icon;
+  renderOnlineIconPicker();
+}
+
+function renderOnlineIconPicker() {
+  const container = document.getElementById('online-icon-picker');
+  if (!container) return;
+  container.innerHTML = PLAYER_ICONS.map(ic => `
+    <button type="button" class="icon-choice-btn ${onlineMyIcon === ic ? 'selected' : ''}" onclick="selectOnlineIcon('${ic}')">${ic}</button>
+  `).join('');
+}
+
 function renderSetupRows() {
   const container = document.getElementById('setup-players-container');
   container.innerHTML = '';
@@ -1233,9 +2548,11 @@ function renderSetupRows() {
     const row = document.createElement('div');
     row.className = 'player-setup-row';
     row.style.flexWrap = 'wrap';
-    const iconBtns = PLAYER_ICONS.map(ic => `<button type="button" class="icon-choice-btn ${setupIcons[i] === ic ? 'selected' : ''}" onclick="selectSetupIcon(${i}, '${ic}')">${ic}</button>`).join('');
+    const iconBtns = PLAYER_ICONS.map(ic =>
+      `<button type="button" class="icon-choice-btn ${setupIcons[i] === ic ? 'selected' : ''}" onclick="selectSetupIcon(${i}, '${ic}')">${ic}</button>`
+    ).join('');
     row.innerHTML = `
-      <input type="color" id="setup-color-${i}" class="color-picker-input" value="${setupColors[i]}" onchange="setupColors[${i}] = this.value">
+      <input type="color" id="setup-color-${i}" class="color-picker-input" value="${setupColors[i]}" onchange="setupColors[${i}] = this.value" title="เลือกสีผู้เล่น">
       <span style="font-weight:700; min-width:50px;">คนที่ ${i + 1}</span>
       <input type="text" id="setup-name-${i}" value="ผู้เล่น ${i + 1}" maxlength="16" style="min-width:110px;">
       <div class="icon-picker-row">${iconBtns}</div>
@@ -1243,103 +2560,199 @@ function renderSetupRows() {
     container.appendChild(row);
   }
 }
-function openSetupModal() { document.getElementById('setup-modal').classList.add('open'); }
+
+function openSetupModal() {
+  document.getElementById('setup-modal').classList.add('open');
+}
 
 function startLocalGame() {
   initAudio();
   enterLandscapeFullscreen();
-  const players = Array.from({ length: setupCount }, (_, i) => ({
-    id: i, peerId: 'local',
-    name: document.getElementById(`setup-name-${i}`).value.trim() || `ผู้เล่น ${i + 1}`,
-    color: document.getElementById(`setup-color-${i}`)?.value || PLAYER_COLORS[i].hex,
-    icon: setupIcons[i], money: 15000, pos: 0, inJail: false, bankrupt: false
-  }));
+  const players = [];
+  for (let i = 0; i < setupCount; i++) {
+    const rawName = document.getElementById(`setup-name-${i}`).value.trim();
+    players.push({
+      id: i,
+      peerId: 'local',
+      name: rawName || `ผู้เล่น ${i + 1}`,
+      color: document.getElementById(`setup-color-${i}`)?.value || PLAYER_COLORS[i].hex,
+      icon: setupIcons[i] || PLAYER_ICONS[i % PLAYER_ICONS.length],
+      money: 15000,
+      pos: 0,
+      inJail: false,
+      bankrupt: false,
+      passedStartOnce: false
+    });
+  }
   initializeMatch(players, 'local');
   document.getElementById('setup-modal').classList.remove('open');
 }
 
+// ==================== INITIALIZE MATCH (3 RANDOM DEEDS + ROLLOFF) ====================
 function initializeMatch(players, mode) {
-  state.mode = mode; state.players = players; state.properties = {}; state.logs = [];
-  state.doublesCount = 0; state.hasRolledThisTurn = false; state.canRollAgain = false;
-  state.builtThisTurn = false; state.landedOwnPropId = null; state.activeModal = null;
+  state.mode = mode;
+  state.players = players;
+  state.properties = {};
+  state.logs = [];
+  state.doublesCount = 0;
+  state.hasRolledThisTurn = false;
+  state.canRollAgain = false;
+  state.builtThisTurn = false;
+  state.landedOwnPropId = null;
+  state.activeModal = null;
 
   const buyableIds = BOARD_SPACES.filter(s => s.type === 'prop' || s.type === 'special').map(s => s.id);
   for (let i = buyableIds.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [buyableIds[i], buyableIds[j]] = [buyableIds[j], buyableIds[i]];
   }
+
+  const dealtSummary = [];
   players.forEach((p, pIdx) => {
+    const deeds = [];
     for (let k = 0; k < 3; k++) {
       const spaceId = buyableIds.pop();
-      if (spaceId !== undefined) state.properties[spaceId] = { owner: pIdx, houses: 0 };
+      if (spaceId !== undefined) {
+        state.properties[spaceId] = { owner: pIdx, houses: 0 };
+        deeds.push(BOARD_SPACES[spaceId].name);
+      }
     }
+    dealtSummary.push({ player: p, deeds });
   });
 
   state.phase = 'rolloff';
   state.rolloffCandidates = players.map((_, i) => i);
   state.rolloffScores = {};
-  state.currentTurn = 0;
+  state.currentTurn = state.rolloffCandidates[0];
 
-  addLog('🎉 เริ่มเกม! แจกเงิน 15,000 บาท และสุ่มโฉนดคนละ 3 ใบ');
+  addLog('🎉 เริ่มเกม ซุปเปอร์เศรษฐี! แจกเงินตั้งต้นคนละ 15,000 บาท และสุ่มโฉนดคนละ 3 ใบทันที');
+  dealtSummary.forEach(item => {
+    addLog(`📜 <strong>${item.player.name}</strong> ได้รับโฉนดเริ่มต้น: ${item.deeds.join(', ')}`);
+  });
+  addLog(`🎲 รอบทอยลูกเต๋าหาผู้เริ่มเล่นก่อน — เชิญ <strong>${players[state.currentTurn].name}</strong> ทอยลูกเต๋า!`);
+
   updateBoardVisuals();
   renderSidebar();
+
+  const summaryHTML = dealtSummary.map(item => `
+    <div style="background:#0f172a; border-left:4px solid ${item.player.color}; padding:8px 10px; border-radius:6px; margin-bottom:8px;">
+      <div style="font-weight:700; color:#fde047;">${item.player.name} (เงินสด 15,000 บ.)</div>
+      <div style="font-size:0.86rem; color:#e2e8f0; margin-top:3px;">โฉนดเริ่มต้น: ${item.deeds.join(' • ')}</div>
+    </div>
+  `).join('');
+
+  showActionModal(`
+    <div class="modal-header"><span>🎁 สุ่มแจกโฉนดเริ่มต้นคนละ 3 ใบ!</span></div>
+    <p style="font-size:0.9rem; color:#cbd5e1; margin-top:0;">ทุกคนได้รับเงินสด 15,000 บาท และโฉนดที่ดินว่าง (ยังไม่มีบ้าน/โรงแรม) คนละ 3 ใบเรียบร้อยแล้ว:</p>
+    ${summaryHTML}
+    <p style="font-size:0.9rem; color:#4ade80; font-weight:700;">ขั้นตอนถัดไป: ทอยลูกเต๋า 2 ลูกคนละ 1 ครั้ง ผู้ที่ได้แต้มมากที่สุดจะได้เริ่มเดินก่อน!</p>
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal()">รับทราบ — เริ่มทอยเต๋าหาคนเริ่มก่อน</button>
+  `, 'all');
   syncOnlineState();
 }
 
+// ==================== TURN & DICE LOGIC ====================
 function getMyPlayerIndex() {
   if (state.mode !== 'online') return state.currentTurn;
   return state.players.findIndex(p => p.peerId === myPeerId);
 }
+
 function isMyTurnOnline() {
   if (state.mode !== 'online') return true;
-  return state.players[state.currentTurn]?.peerId === myPeerId;
+  const curPlayer = state.players[state.currentTurn];
+  return curPlayer && curPlayer.peerId === myPeerId;
 }
 
 function handleRollClick() {
-  initAudio();
   if (!isMyTurnOnline()) return;
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_ROLL' }); return; }
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_ROLL' });
+    return;
+  }
   executeRoll();
 }
 
 function executeRoll() {
   const player = state.players[state.currentTurn];
   if (!player) return;
+
   if (state.phase === 'playing' && player.inJail && !state.hasRolledThisTurn) {
     showActionModal(`
       <div class="modal-header"><span>⛓️ ${player.name} อยู่ในคุก!</span></div>
-      <p>จ่ายค่าปรับ 500 บาทก่อนทอยลูกเต๋า</p>
-      <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="payJailFineAndRoll()">💸 จ่าย 500 บ. &amp; ทอยเต๋า</button>
+      <p style="font-size:0.95rem;">ตามกติกาซุปเปอร์เศรษฐี: เมื่อถึงคราวจะต้องทอยลูกเต๋า <strong>ต้องเสียค่าปรับ 500 บาทก่อนจึงจะทอยเต๋าได้</strong></p>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="payJailFineAndRoll()">💸 จ่ายค่าปรับ 500 บาท &amp; ทอยเต๋า</button>
+        <button class="btn btn-yellow" style="flex:1; justify-content:center;" onclick="closeActionModal(); openManageModal();">🏠 ขายทรัพย์สินหาเงิน</button>
+      </div>
     `, state.currentTurn);
     syncOnlineState();
     return;
   }
+
   performDiceAnimationAndMove();
 }
 
 function payJailFineAndRoll() {
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_PAY_JAIL' }); closeActionModal(); return; }
-  const player = state.players[state.currentTurn];
-  if (player.money < 500) return;
-  player.money -= 500; player.inJail = false;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_PAY_JAIL' });
+    closeActionModal();
+    return;
+  }
+  const playerIdx = state.currentTurn;
+  const player = state.players[playerIdx];
+  if (player.money < 500) {
+    const netWorth = player.money + getLiquidationValue(playerIdx);
+    closeActionModal();
+    if (netWorth < 500) {
+      declareBankruptcy(playerIdx, null, 'ค่าปรับออกจากคุก 500 บาท');
+    } else {
+      chargePlayer(playerIdx, 500, null, 'ค่าปรับออกจากคุก', () => {
+        player.inJail = false;
+        addLog(`⛓️ <strong>${player.name}</strong> จ่ายค่าปรับออกจากคุก 500 บาท`);
+        renderSidebar();
+        performDiceAnimationAndMove();
+      });
+    }
+    return;
+  }
+  player.money -= 500;
+  player.inJail = false;
   closeActionModal();
+  addLog(`⛓️ <strong>${player.name}</strong> จ่ายค่าปรับออกจากคุก 500 บาท`);
+  SFX.coin();
   renderSidebar();
   performDiceAnimationAndMove();
 }
 
 let lastPlayedRollAnimId = 0;
 let activeSpinTimer = null;
+
 function playDiceShakeEffect(finalVals) {
   const shaker = document.getElementById('dice-shaker');
   if (!shaker) return;
-  if (activeSpinTimer) clearInterval(activeSpinTimer);
-  shaker.classList.remove('shaking'); void shaker.offsetWidth; shaker.classList.add('shaking');
+  if (activeSpinTimer) {
+    clearInterval(activeSpinTimer);
+    activeSpinTimer = null;
+  }
+  shaker.classList.remove('shaking');
+  void shaker.offsetWidth;
+  shaker.classList.add('shaking');
   SFX.dice();
+
   let ticks = 0;
+  renderDice([Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1], true);
   activeSpinTimer = setInterval(() => {
     ticks++;
-    if (ticks < 7) renderDice([Math.floor(Math.random()*6)+1, Math.floor(Math.random()*6)+1], true);
-    else { clearInterval(activeSpinTimer); activeSpinTimer = null; shaker.classList.remove('shaking'); renderDice(finalVals, false); }
+    if (ticks < 7) {
+      const r1 = Math.floor(Math.random() * 6) + 1;
+      const r2 = Math.floor(Math.random() * 6) + 1;
+      renderDice([r1, r2], true);
+    } else {
+      clearInterval(activeSpinTimer);
+      activeSpinTimer = null;
+      shaker.classList.remove('shaking');
+      renderDice(finalVals, false);
+    }
   }, 75);
 }
 
@@ -1355,141 +2768,262 @@ function performDiceAnimationAndMove() {
   const player = state.players[state.currentTurn];
   state.landedOwnPropId = null;
 
+  // ROLLOFF PHASE
   if (state.phase === 'rolloff') {
-    state.rolloffScores[state.currentTurn] = d1 + d2;
-    addLog(`🎲 <strong>${player.name}</strong> ทอยได้ ${d1} + ${d2} = <strong>${d1 + d2}</strong>`);
-    const idx = state.rolloffCandidates.indexOf(state.currentTurn);
-    if (idx + 1 < state.rolloffCandidates.length) {
-      state.currentTurn = state.rolloffCandidates[idx + 1];
+    const sum = d1 + d2;
+    state.rolloffScores[state.currentTurn] = sum;
+    addLog(`🎲 <strong>${player.name}</strong> ทอยได้ ${d1} + ${d2} = <strong>${sum} แต้ม</strong>`);
+
+    const idxInCand = state.rolloffCandidates.indexOf(state.currentTurn);
+    if (idxInCand + 1 < state.rolloffCandidates.length) {
+      state.currentTurn = state.rolloffCandidates[idxInCand + 1];
+      renderSidebar();
+      syncOnlineState();
     } else {
       let maxScore = -1;
-      state.rolloffCandidates.forEach(pIdx => { if (state.rolloffScores[pIdx] > maxScore) maxScore = state.rolloffScores[pIdx]; });
+      state.rolloffCandidates.forEach(pIdx => {
+        if (state.rolloffScores[pIdx] > maxScore) maxScore = state.rolloffScores[pIdx];
+      });
       const tied = state.rolloffCandidates.filter(pIdx => state.rolloffScores[pIdx] === maxScore);
       if (tied.length > 1) {
-        state.rolloffCandidates = tied; state.rolloffScores = {}; state.currentTurn = tied[0];
+        state.rolloffCandidates = tied;
+        state.rolloffScores = {};
+        state.currentTurn = tied[0];
+        addLog(`⚖️ แต้มสูงสุดเสมอกันที่ ${maxScore} แต้ม! ทอยตัดสินเฉพาะผู้ที่เสมอ`);
+        renderSidebar();
+        syncOnlineState();
       } else {
-        state.phase = 'playing'; state.currentTurn = tied[0]; state.hasRolledThisTurn = false; state.canRollAgain = false;
-        addLog(`🏆 <strong>${state.players[tied[0]].name}</strong> เริ่มเดินคนแรก!`);
+        const winnerIdx = tied[0];
+        state.phase = 'playing';
+        state.currentTurn = winnerIdx;
+        state.hasRolledThisTurn = false;
+        state.canRollAgain = false;
+        state.doublesCount = 0;
+        addLog(`🏆 <strong>${state.players[winnerIdx].name}</strong> ได้แต้มสูงสุด (${maxScore} แต้ม) เป็นผู้เริ่มเดินคนแรก!`);
         SFX.win();
+        renderSidebar();
+        updateBoardVisuals();
+        syncOnlineState();
       }
     }
-    renderSidebar(); updateBoardVisuals(); syncOnlineState();
     return;
   }
 
+  // PLAYING PHASE
   const isDouble = d1 === d2;
   if (isDouble) {
     state.doublesCount++;
     if (state.doublesCount >= 3) {
-      sendPlayerToJail(player); renderSidebar(); syncOnlineState(); return;
+      SFX.alert();
+      addLog(`🚨 <strong>${player.name}</strong> ทอยเบิ้ล 3 ครั้งติดต่อกัน! ต้องเข้าไปอยู่ในคุกทันที`);
+      sendPlayerToJail(player);
+      state.hasRolledThisTurn = true;
+      state.canRollAgain = false;
+      renderSidebar();
+      syncOnlineState();
+      return;
     }
     state.canRollAgain = true;
+    addLog(`🎲 <strong>${player.name}</strong> ทอยได้เบิ้ล (${d1}+${d2} = ${d1 + d2}) ได้สิทธิ์ทอยต่ออีกครั้ง!`);
   } else {
     state.canRollAgain = false;
     state.hasRolledThisTurn = true;
+    addLog(`🎲 <strong>${player.name}</strong> ทอยได้ ${d1} + ${d2} = ${d1 + d2} ช่อง`);
   }
+
   movePlayerSteps(state.currentTurn, d1 + d2);
 }
 
 function movePlayerSteps(playerIdx, steps) {
   const player = state.players[playerIdx];
   let remaining = steps;
-  const iv = setInterval(() => {
+
+  const stepInterval = setInterval(() => {
     remaining--;
     player.pos = (player.pos + 1) % BOARD_SPACES.length;
     SFX.step();
-    if (player.pos === 0) { player.money += 2000; SFX.coin(); addLog(`💵 <strong>${player.name}</strong> ผ่านจุดเริ่มต้น +2,000 บ.`); }
-    renderPawns(); renderSidebar(); syncOnlineState();
-    if (remaining <= 0) { clearInterval(iv); resolveSpaceLanding(playerIdx); }
+
+    if (player.pos === 0) {
+      player.money += 2000;
+      player.passedStartOnce = true;
+      SFX.coin();
+      addLog(`💵 <strong>${player.name}</strong> ผ่านจุดเริ่มต้น รับเงินเดือน 2,000 บาท!`);
+    }
+
+    renderPawns();
+    renderSidebar();
+    syncOnlineState();
+
+    if (remaining <= 0) {
+      clearInterval(stepInterval);
+      resolveSpaceLanding(playerIdx);
+    }
   }, 190);
 }
 
 function sendPlayerToJail(player) {
-  player.pos = 10; player.inJail = true; state.canRollAgain = false; state.hasRolledThisTurn = true;
+  player.pos = 10;
+  player.inJail = true;
+  state.canRollAgain = false;
+  state.hasRolledThisTurn = true;
   updateBoardVisuals();
 }
 
+// ==================== LANDING RESOLUTION ====================
 function resolveSpaceLanding(playerIdx) {
   const player = state.players[playerIdx];
   const space = BOARD_SPACES[player.pos];
 
-  if (space.type === 'gotojail') { sendPlayerToJail(player); renderSidebar(); syncOnlineState(); return; }
-  if (space.type === 'tax') { chargePlayer(playerIdx, space.amount, null, 'ค่าภาษี'); return; }
-  if (space.type === 'destiny' || space.type === 'chest') { drawEventCard(playerIdx, space.type); return; }
+  if (space.type === 'start' || space.type === 'rest' || space.type === 'jail') {
+    if (space.type === 'jail') {
+      addLog(`👀 <strong>${player.name}</strong> เดินมาหยุดที่ช่อง "เข้าคุก" (เป็นการแวะพัก ไม่ติดคุก)`);
+    } else if (space.type === 'rest') {
+      addLog(`🏖️ <strong>${player.name}</strong> แวะพักผ่อนตามสบาย`);
+    }
+    renderSidebar();
+    syncOnlineState();
+    return;
+  }
+
+  if (space.type === 'gotojail') {
+    SFX.alert();
+    addLog(`🚓 <strong>${player.name}</strong> ตกช่อง "ไปเข้าคุก" ถูกส่งเข้าคุกทันที!`);
+    sendPlayerToJail(player);
+    renderSidebar();
+    syncOnlineState();
+    return;
+  }
+
+  if (space.type === 'tax') {
+    SFX.alert();
+    addLog(`💸 <strong>${player.name}</strong> ตกช่อง "${space.name}" ต้องจ่ายภาษี 2,000 บาท`);
+    chargePlayer(playerIdx, space.amount, null, 'ค่าภาษี');
+    return;
+  }
+
+  if (space.type === 'destiny' || space.type === 'chest') {
+    drawEventCard(playerIdx, space.type);
+    return;
+  }
 
   if (space.type === 'prop' || space.type === 'special') {
     const prop = state.properties[space.id];
     if (!prop || prop.owner === null || prop.owner === undefined) {
-      offerBuyOrAuction(playerIdx, space); return;
+      offerBuyOrAuction(playerIdx, space);
+      return;
     }
     if (prop.owner === playerIdx) {
       state.landedOwnPropId = space.type === 'prop' ? space.id : null;
+      addLog(`🏡 <strong>${player.name}</strong> กลับมาหยุด ณ ที่ดินของตนเอง (${space.name})`);
       if (space.type === 'prop' && prop.houses < 5 && !state.builtThisTurn) {
         offerBuildOnOwnLanding(playerIdx, space, prop);
       }
-      renderSidebar(); syncOnlineState(); return;
+      renderSidebar();
+      syncOnlineState();
+      return;
     }
     const owner = state.players[prop.owner];
     const rentDue = calculateRent(space, prop);
-    addLog(`💰 <strong>${player.name}</strong> จ่ายค่าเช่า <strong>${space.name}</strong> ให้ <strong>${owner.name}</strong> ${rentDue.toLocaleString()} บ.`);
+    addLog(`💰 <strong>${player.name}</strong> ตกที่ดินของ <strong>${owner.name}</strong> (${space.name}) ต้องจ่ายค่าเช่า ${rentDue.toLocaleString()} บาท`);
     pendingDebtBuyout = { buyerIdx: playerIdx, ownerIdx: prop.owner, spaceId: space.id };
     chargePlayer(playerIdx, rentDue, prop.owner, `ค่าเช่า ${space.name}`, () => {
       pendingDebtBuyout = null;
-      if (!player.bankrupt && !owner.bankrupt) offerPropertyBuyout(playerIdx, prop.owner, space, prop);
+      if (!player.bankrupt && !owner.bankrupt) {
+        offerPropertyBuyout(playerIdx, prop.owner, space, prop);
+      }
     });
   }
 }
 
-function calculateRent(space, prop) { return space.type === 'special' ? space.rent[0] : space.rent[Math.min(prop.houses || 0, 5)]; }
-function calculateBuyoutPrice(space, prop) { return space.type === 'special' ? space.price : space.price + ((prop.houses || 0) * space.houseCost); }
+function calculateRent(space, prop) {
+  if (space.type === 'special') return space.rent[0];
+  const level = Math.min(prop.houses || 0, 5);
+  return space.rent[level];
+}
 
+function calculateBuyoutPrice(space, prop) {
+  if (space.type === 'special') return space.price;
+  const h = prop.houses || 0;
+  return space.price + (h * space.houseCost);
+}
+
+// ==================== BUY / AUCTION / BUYOUT / BUILD ====================
 function offerBuyOrAuction(playerIdx, space) {
   const player = state.players[playerIdx];
+  const canAfford = player.money >= space.price;
+  const canAffordWith1House = space.type === 'prop' && player.money >= (space.price + space.houseCost);
+
   showActionModal(`
     <div class="modal-header"><span>📜 ที่ดินว่างพร้อมขาย!</span></div>
     <div class="deed-preview">
-      <div class="deed-preview-head" style="background:${space.group};">${space.name}</div>
-      <div class="deed-art-banner">${getTileArtSVG(space.art, space.group, space.name)}</div>
+      <div class="deed-preview-head" style="background:${space.group};">โฉนดที่ดิน • ${space.name}</div>
+      <div class="deed-art-banner">
+        ${getTileArtSVG(space.art, space.group, space.name)}
+        <div class="deed-stamp">${space.type === 'prop' ? 'สร้างบ้าน/โรงแรมได้' : 'สถานที่พิเศษ'}</div>
+      </div>
       <div class="deed-preview-body">
-        <div class="deed-row"><span>ราคาซื้อ:</span><strong>${space.price.toLocaleString()} บ.</strong></div>
-        <div class="deed-row"><span>ค่าเช่าเปล่า:</span><strong>${space.rent[0].toLocaleString()} บ.</strong></div>
+        <div class="deed-row"><span>ราคาซื้อจากธนาคาร:</span><strong>${space.price.toLocaleString()} บาท</strong></div>
+        <div class="deed-row"><span>ค่าเช่าที่ดินเปล่า:</span><strong>${space.rent[0].toLocaleString()} บาท</strong></div>
+        ${space.type === 'prop' ? `
+          <div class="deed-row"><span>ราคาสร้างบ้านหลังละ:</span><strong>${space.houseCost.toLocaleString()} บาท</strong></div>
+          <div class="deed-row"><span>ค่าเช่าบ้าน 1 / 2 / 3 / 4 หลัง:</span><strong>${space.rent[1]} / ${space.rent[2]} / ${space.rent[3]} / ${space.rent[4]} บ.</strong></div>
+          <div class="deed-row"><span>ค่าเช่าโรงแรม:</span><strong>${space.rent[5].toLocaleString()} บาท</strong></div>
+        ` : `<div class="deed-row"><span>หมายเหตุ:</span><strong>สถานที่พิเศษ (ห้ามสร้างบ้าน/โรงแรม)</strong></div>`}
       </div>
     </div>
+    <div style="font-size:0.88rem; color:#fde047; margin-bottom:10px;">เงินสดของคุณ: <strong>${player.money.toLocaleString()} บาท</strong></div>
     <div style="display:flex; flex-direction:column; gap:8px;">
-      <button class="btn btn-green" ${player.money < space.price ? 'disabled' : ''} onclick="buyProperty(${space.id}, false)">✅ ซื้อโฉนด (${space.price.toLocaleString()} บ.)</button>
-      ${space.type === 'prop' ? `<button class="btn btn-yellow" ${player.money < space.price + space.houseCost ? 'disabled' : ''} onclick="buyProperty(${space.id}, true)">🏠 ซื้อโฉนด + บ้าน 1 หลัง (${(space.price + space.houseCost).toLocaleString()} บ.)</button>` : ''}
-      <button class="btn btn-dark" onclick="closeActionModal()">ไม่ซื้อ</button>
+      <button class="btn btn-green" style="justify-content:center;" ${!canAfford ? 'disabled' : ''} onclick="buyProperty(${space.id}, false)">
+        ✅ ซื้อโฉนด (${space.price.toLocaleString()} บาท)
+      </button>
+      ${space.type === 'prop' ? `
+        <button class="btn btn-yellow" style="justify-content:center;" ${!canAffordWith1House ? 'disabled' : ''} onclick="buyProperty(${space.id}, true)">
+          🏠 ซื้อโฉนด + ซื้อบ้าน 1 หลังทันที (${(space.price + space.houseCost).toLocaleString()} บาท)
+        </button>
+      ` : ''}
+      <button class="btn btn-dark" style="justify-content:center;" onclick="closeActionModal()">
+        ไม่ซื้อ (ผ่าน)
+      </button>
     </div>
   `, playerIdx);
   syncOnlineState();
 }
 
 function buyProperty(spaceId, withOneHouse) {
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_BUY', spaceId, withOneHouse }); closeActionModal(); return; }
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_BUY', spaceId, withOneHouse });
+    closeActionModal();
+    return;
+  }
   const player = state.players[state.currentTurn];
   const space = BOARD_SPACES[spaceId];
   const totalCost = space.price + (withOneHouse ? space.houseCost : 0);
   if (player.money < totalCost) return;
+
   player.money -= totalCost;
   state.properties[spaceId] = { owner: state.currentTurn, houses: withOneHouse ? 1 : 0 };
   if (withOneHouse) state.builtThisTurn = true;
+
   SFX.build();
-  addLog(`✅ <strong>${player.name}</strong> ซื้อ <strong>${space.name}</strong>${withOneHouse ? ' + บ้าน 1 หลัง' : ''}`);
-  closeActionModal(); updateBoardVisuals(); renderSidebar(); syncOnlineState();
+  addLog(`✅ <strong>${player.name}</strong> ซื้อ <strong>${space.name}</strong>${withOneHouse ? ' พร้อมสร้างบ้าน 1 หลังทันที' : ''} (${totalCost.toLocaleString()} บาท)`);
+  closeActionModal();
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
 }
 
 function offerBuildOnOwnLanding(playerIdx, space, prop) {
   const player = state.players[playerIdx];
-  if (!space || space.type !== 'prop' || !prop || prop.owner !== playerIdx || prop.houses >= 5) return;
   if (player.money < space.houseCost) return;
   const h = prop.houses || 0;
 
   if (h === 4) {
     showActionModal(`
-      <div class="modal-header"><span>🏨 มีบ้านครบ 4 หลังแล้ว — ซื้อโรงแรมไหม?</span></div>
-      <p>คุณเป็นเจ้าของ <strong>${space.name}</strong> ที่มีบ้านครบ <strong>4 หลัง</strong> แล้ว ต้องการอัปเกรดเป็น <strong>โรงแรม 1 หลัง</strong> ในราคา <strong>${space.houseCost.toLocaleString()} บาท</strong> หรือไม่?</p>
+      <div class="modal-header"><span>🏨 อัปเกรดเป็นโรงแรม</span></div>
+      <p>คุณเดินมาหยุดที่ <strong>${space.name}</strong> ซึ่งมีบ้านครบ <strong>4 หลัง</strong> แล้ว สามารถอัปเกรดเป็น <strong>โรงแรม 1 หลัง</strong> ได้ในราคา <strong>${space.houseCost.toLocaleString()} บาท</strong></p>
+      <div style="font-size:0.85rem; color:#fde047; margin-bottom:10px;">เงินสดของคุณ: <strong>${player.money.toLocaleString()} บาท</strong></div>
       <div style="display:flex; gap:8px; margin-top:12px;">
-        <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="handleBuildMultiClick(${space.id}, 1); closeActionModal();">🏨 ซื้อโรงแรม (${space.houseCost.toLocaleString()} บ.)</button>
+        <button class="btn btn-green" style="flex:1; justify-content:center;" onclick="handleBuildMultiClick(${space.id}, 1); closeActionModal();">🏨 ซื้อโรงแรม 1 หลัง (${space.houseCost.toLocaleString()} บ.)</button>
         <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="closeActionModal();">ไว้คราวหน้า</button>
       </div>
     `, playerIdx);
@@ -1497,22 +3031,30 @@ function offerBuildOnOwnLanding(playerIdx, space, prop) {
     return;
   }
 
-  const maxAdd = h === 0 ? 1 : Math.min(4 - h, Math.floor(player.money / space.houseCost));
-  if (maxAdd <= 0) return;
+  const maxHousesToAdd = h === 0
+    ? 1
+    : Math.min(4 - h, Math.floor(player.money / space.houseCost));
+  if (maxHousesToAdd <= 0) return;
 
-  const btnsHTML = h === 0
-    ? `<button class="btn btn-green" style="width:100%; justify-content:center;" onclick="handleBuildMultiClick(${space.id}, 1); closeActionModal();">🏠 ซื้อบ้าน 1 หลัง (${space.houseCost.toLocaleString()} บ.)</button>`
-    : Array.from({ length: maxAdd }, (_, i) => {
-        const count = i + 1;
-        return `<button class="btn btn-green" style="width:100%; justify-content:center;" onclick="handleBuildMultiClick(${space.id}, ${count}); closeActionModal();">🏠 ซื้อบ้านเพิ่ม ${count} หลัง (รวม ${h + count} หลัง — ${(count * space.houseCost).toLocaleString()} บ.)</button>`;
-      }).join('');
+  let btnsHTML = '';
+  if (h === 0) {
+    btnsHTML = `<button class="btn btn-green" style="width:100%; justify-content:center;" onclick="handleBuildMultiClick(${space.id}, 1); closeActionModal();">🏠 ซื้อบ้าน 1 หลัง (${space.houseCost.toLocaleString()} บาท)</button>`;
+  } else {
+    for (let count = 1; count <= maxHousesToAdd; count++) {
+      const cost = count * space.houseCost;
+      const nextTotal = h + count;
+      btnsHTML += `<button class="btn btn-green" style="width:100%; justify-content:center;" onclick="handleBuildMultiClick(${space.id}, ${count}); closeActionModal();">🏠 ซื้อเพิ่มอีก ${count} หลัง (รวมเป็น ${nextTotal} หลัง — ${cost.toLocaleString()} บาท)</button>`;
+    }
+  }
 
   showActionModal(`
-    <div class="modal-header"><span>🏗️ ต้องการสร้างบ้านเพิ่มไหม?</span></div>
-    <p><strong>${space.name}</strong> ปัจจุบันมีบ้าน <strong>${h} หลัง</strong> เลือกจำนวนที่ต้องการซื้อเพิ่มได้เลย (ครบ 4 หลังแล้วค่อยซื้อโรงแรมได้):</p>
+    <div class="modal-header"><span>🏗️ สร้างบ้านบนที่ดินของตนเอง</span></div>
+    <p>คุณเดินมาหยุดที่ <strong>${space.name}</strong> (มีบ้านอยู่แล้ว ${h} หลัง) ${h === 0 ? 'รอบแรกสร้างบ้านได้ 1 หลังครับ' : 'เลือกจำนวนบ้านที่ต้องการซื้อเพิ่มได้เลยครับ (ยังไม่สามารถซื้อโรงแรมได้)'}</p>
+    <p style="font-size:0.82rem; color:#94a3b8; margin-top:-6px;">* ต้องมีบ้านครบ 4 หลังแล้วกลับมาตกอีกครั้งจึงจะซื้อโรงแรมได้</p>
+    <div style="font-size:0.85rem; color:#fde047; margin-bottom:10px;">เงินสดของคุณ: <strong>${player.money.toLocaleString()} บาท</strong> | ราคาบ้านหลังละ: <strong>${space.houseCost.toLocaleString()} บาท</strong></div>
     <div style="display:flex; flex-direction:column; gap:8px;">
       ${btnsHTML}
-      <button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="closeActionModal();">ไม่สร้างเพิ่ม</button>
+      <button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="closeActionModal();">ไว้คราวหน้า</button>
     </div>
   `, playerIdx);
   syncOnlineState();
@@ -1522,30 +3064,49 @@ function offerPropertyBuyout(buyerIdx, ownerIdx, space, prop) {
   const buyer = state.players[buyerIdx];
   const owner = state.players[ownerIdx];
   const buyoutPrice = calculateBuyoutPrice(space, prop);
-  const structDesc = space.type === 'prop'
-    ? (prop.houses === 5 ? 'ที่ดิน + โรงแรม 1 หลัง' : (prop.houses > 0 ? `ที่ดิน + บ้าน ${prop.houses} หลัง` : 'ที่ดินเปล่า'))
-    : 'สถานที่พิเศษ';
+  const canAfford = buyer.money >= buyoutPrice;
+
+  let structDesc = 'ที่ดินเปล่า';
+  if (space.type === 'prop') {
+    if (prop.houses === 5) structDesc = 'ที่ดิน + โรงแรม 1 หลัง';
+    else if (prop.houses > 0) structDesc = `ที่ดิน + บ้าน ${prop.houses} หลัง`;
+  }
 
   showActionModal(`
     <div class="modal-header"><span>🤝 ข้อเสนอซื้อต่อทรัพย์สิน</span></div>
-    <p>จ่ายค่าเช่าให้ <strong>${owner.name}</strong> แล้ว ต้องการ <strong>ซื้อต่อ</strong> (${structDesc}) ราคา <strong>${buyoutPrice.toLocaleString()} บ.</strong> หรือไม่?</p>
+    <p style="font-size:0.92rem;">คุณได้จ่ายค่าเช่าให้ <strong>${owner.name}</strong> เรียบร้อยแล้ว ต้องการ <strong>ซื้อต่อ</strong> สถานที่นี้หรือไม่?</p>
+    <div style="background:#0f172a; padding:12px; border-radius:8px; border:1px solid #334155; margin:10px 0;">
+      <div style="font-weight:700; color:#fde047; font-size:1.05rem;">${space.name}</div>
+      <div style="font-size:0.86rem; color:#cbd5e1; margin-top:4px;">สภาพทรัพย์สิน: <strong>${structDesc}</strong></div>
+      <div style="font-size:0.95rem; color:#4ade80; margin-top:6px;">ราคาซื้อต่อรวมสิ่งปลูกสร้าง: <strong>${buyoutPrice.toLocaleString()} บาท</strong></div>
+      <div style="font-size:0.82rem; color:#94a3b8; margin-top:2px;">เงินสดคงเหลือของคุณ: ${buyer.money.toLocaleString()} บาท</div>
+    </div>
     <div style="display:flex; gap:8px;">
-      <button class="btn btn-yellow" style="flex:1; justify-content:center;" ${buyer.money < buyoutPrice ? 'disabled' : ''} onclick="executePropertyBuyout(${space.id})">💰 ซื้อต่อ (${buyoutPrice.toLocaleString()} บ.)</button>
-      <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="closeActionModal()">ไม่ซื้อต่อ</button>
+      <button class="btn btn-yellow" style="flex:1; justify-content:center;" ${!canAfford ? 'disabled' : ''} onclick="executePropertyBuyout(${space.id})">
+        💰 ซื้อต่อ (${buyoutPrice.toLocaleString()} บ.)
+      </button>
+      <button class="btn btn-dark" style="flex:1; justify-content:center;" onclick="closeActionModal()">
+        ไม่ซื้อต่อ (จ่ายค่าเช่าอย่างเดียว)
+      </button>
     </div>
   `, buyerIdx);
   syncOnlineState();
 }
 
 function executePropertyBuyout(spaceId) {
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_BUYOUT', spaceId }); closeActionModal(); return; }
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_BUYOUT', spaceId });
+    closeActionModal();
+    return;
+  }
   const buyerIdx = state.currentTurn;
   const buyer = state.players[buyerIdx];
   const space = BOARD_SPACES[spaceId];
   const prop = state.properties[spaceId];
   if (!prop || prop.owner === buyerIdx) return;
 
-  const owner = state.players[prop.owner];
+  const ownerIdx = prop.owner;
+  const owner = state.players[ownerIdx];
   const buyoutPrice = calculateBuyoutPrice(space, prop);
   if (buyer.money < buyoutPrice) return;
 
@@ -1553,113 +3114,413 @@ function executePropertyBuyout(spaceId) {
   owner.money += buyoutPrice;
   prop.owner = buyerIdx;
 
-  // เปิดให้ซื้อบ้านเพิ่มหรืออัปเกรดเป็นโรงแรมได้ต่อจากโฉนดที่เพิ่งซื้อต่อ
+  // เปิดสิทธิ์ให้ซื้อบ้านเพิ่มหรืออัปเกรดเป็นโรงแรมได้ทันทีหลังซื้อต่อ
   state.landedOwnPropId = space.type === 'prop' ? spaceId : null;
   state.builtThisTurn = false;
 
   SFX.coin();
-  addLog(`🤝 <strong>${buyer.name}</strong> ซื้อต่อ <strong>${space.name}</strong> จาก <strong>${owner.name}</strong> (${buyoutPrice.toLocaleString()} บ.)`);
+  addLog(`🤝 <strong>${buyer.name}</strong> ซื้อต่อ <strong>${space.name}</strong> (รวมสิ่งปลูกสร้าง) จาก <strong>${owner.name}</strong> ในราคา ${buyoutPrice.toLocaleString()} บาท!`);
   closeActionModal();
   updateBoardVisuals();
   renderSidebar();
 
   if (space.type === 'prop' && prop.houses < 5 && buyer.money >= space.houseCost) {
-    setTimeout(() => offerBuildOnOwnLanding(buyerIdx, space, prop), 180);
+    setTimeout(() => {
+      offerBuildOnOwnLanding(buyerIdx, space, prop);
+    }, 180);
   } else {
     syncOnlineState();
   }
 }
 
+// ==================== CARDS (DESTINY & CHEST) ====================
 function drawEventCard(playerIdx, deckType) {
   const deck = deckType === 'destiny' ? DESTINY_CARDS : CHEST_CARDS;
-  const card = deck.shift(); deck.push(card);
-  addLog(`🃏 <strong>${state.players[playerIdx].name}</strong>: "${card.text}"`);
+  const card = deck.shift();
+  deck.push(card);
+
+  const title = deckType === 'destiny' ? '🏛️ เปิดบัตร ประตูดวง' : '💰 เปิดบัตร หีบสมบัติ';
+  const bg = deckType === 'destiny' ? '#fef9c3' : '#fce7f3';
+  const fg = deckType === 'destiny' ? '#9a3412' : '#9d174d';
+
+  addLog(`${deckType === 'destiny' ? '🏛️' : '💰'} <strong>${state.players[playerIdx].name}</strong> จั่วได้: "${card.text}"`);
+
   showActionModal(`
-    <div class="modal-header"><span>${deckType === 'destiny' ? '🏛️ ประตูดวง' : '💰 หีบสมบัติ'}</span></div>
-    <p style="font-size:1.05rem; text-align:center;">${card.text}</p>
-    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="handleApplyCardClick(${playerIdx}, '${deckType}')">ตกลง</button>
+    <div class="modal-header"><span>${title}</span></div>
+    <div style="background:${bg}; color:${fg}; padding:18px; border-radius:12px; border:3px solid ${fg}; font-size:1.05rem; font-weight:700; text-align:center; margin:10px 0;">
+      ${card.text}
+    </div>
+    <div style="font-size:0.8rem; color:#94a3b8; text-align:center; margin-bottom:10px;">(ปฏิบัติตามข้อความแล้วสอดบัตรไว้ส่วนล่างของสำรับ)</div>
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="handleApplyCardClick(${playerIdx}, '${deckType}');">ตกลง</button>
   `, playerIdx);
   syncOnlineState();
 }
 
 function handleApplyCardClick(playerIdx, deckType) {
-  if (state.mode === 'online' && !isHost) { if (getMyPlayerIndex() === playerIdx) sendToHost({ type: 'REQ_APPLY_CARD', playerIdx, deckType }); closeActionModal(); return; }
-  closeActionModal(); applyEventCard(playerIdx, deckType);
+  if (state.mode === 'online' && !isHost) {
+    if (getMyPlayerIndex() === playerIdx) {
+      sendToHost({ type: 'REQ_APPLY_CARD', playerIdx, deckType });
+    }
+    closeActionModal();
+    return;
+  }
+  closeActionModal();
+  applyEventCard(playerIdx, deckType);
 }
 
 function applyEventCard(playerIdx, deckType) {
   const deck = deckType === 'destiny' ? DESTINY_CARDS : CHEST_CARDS;
   const card = deck[deck.length - 1];
   const player = state.players[playerIdx];
+
   if (card.type === 'money') {
-    if (card.amount >= 0) { player.money += card.amount; SFX.coin(); renderSidebar(); syncOnlineState(); }
-    else chargePlayer(playerIdx, Math.abs(card.amount), null, 'บัตร');
+    if (card.amount >= 0) {
+      player.money += card.amount;
+      SFX.coin();
+      renderSidebar();
+      syncOnlineState();
+    } else {
+      chargePlayer(playerIdx, Math.abs(card.amount), null, 'ตามคำทำนายบัตร');
+    }
+  } else if (card.type === 'from_players') {
+    let totalCollected = 0;
+    state.players.forEach((other, oIdx) => {
+      if (oIdx !== playerIdx && !other.bankrupt) {
+        const pay = Math.min(other.money, card.amount);
+        other.money -= pay;
+        totalCollected += pay;
+      }
+    });
+    player.money += totalCollected;
+    SFX.coin();
+    renderSidebar();
+    syncOnlineState();
   } else if (card.type === 'jail') {
-    sendPlayerToJail(player); renderSidebar(); syncOnlineState();
+    SFX.alert();
+    sendPlayerToJail(player);
+    renderSidebar();
+    syncOnlineState();
   } else if (card.type === 'move') {
-    const steps = (card.target - player.pos + BOARD_SPACES.length) % BOARD_SPACES.length || BOARD_SPACES.length;
-    movePlayerSteps(playerIdx, steps);
+    const steps = (card.target - player.pos + BOARD_SPACES.length) % BOARD_SPACES.length;
+    movePlayerSteps(playerIdx, steps === 0 ? BOARD_SPACES.length : steps);
   } else if (card.type === 'rel') {
     player.pos = (player.pos + card.step + BOARD_SPACES.length) % BOARD_SPACES.length;
-    updateBoardVisuals(); resolveSpaceLanding(playerIdx);
+    updateBoardVisuals();
+    resolveSpaceLanding(playerIdx);
+  } else if (card.type === 'repair') {
+    let totalFee = 0;
+    Object.values(state.properties).forEach(prop => {
+      if (prop.owner === playerIdx) {
+        if (prop.houses === 5) totalFee += card.hotel;
+        else if (prop.houses > 0) totalFee += prop.houses * card.house;
+      }
+    });
+    if (totalFee > 0) {
+      chargePlayer(playerIdx, totalFee, null, 'ค่าซ่อมแซมบ้าน/โรงแรม');
+    } else {
+      addLog(`✅ <strong>${player.name}</strong> ยังไม่มีบ้านหรือโรงแรม จึงไม่ต้องเสียค่าซ่อมแซม`);
+      syncOnlineState();
+    }
   }
 }
 
+// ==================== PAYMENT, OUTRIGHT SELL TO BANK & BANKRUPTCY ====================
 let pendingDebtBuyout = null;
+let currentDebtContext = null;
+
 function chargePlayer(payerIdx, amount, receiverIdx, reason, onPaidCallback) {
   const payer = state.players[payerIdx];
+  if (!payer || payer.bankrupt) return;
+
   if (payer.money >= amount) {
     payer.money -= amount;
-    if (receiverIdx !== null && receiverIdx !== undefined && state.players[receiverIdx]) state.players[receiverIdx].money += amount;
-    SFX.coin(); renderSidebar(); syncOnlineState();
+    if (receiverIdx !== null && receiverIdx !== undefined && state.players[receiverIdx] && !state.players[receiverIdx].bankrupt) {
+      state.players[receiverIdx].money += amount;
+    }
+    SFX.coin();
+    renderSidebar();
+    syncOnlineState();
     if (onPaidCallback) onPaidCallback();
     return;
   }
-  payer.bankrupt = true; payer.money = 0;
-  addLog(`💀 <strong>${payer.name}</strong> ล้มละลายจาก ${reason}`);
-  renderSidebar(); syncOnlineState();
+
+  const liquidationVal = getLiquidationValue(payerIdx);
+  const netWorth = payer.money + liquidationVal;
+  if (netWorth < amount || liquidationVal <= 0) {
+    pendingDebtBuyout = null;
+    currentDebtContext = null;
+    declareBankruptcy(payerIdx, receiverIdx, reason);
+    return;
+  }
+
+  currentDebtContext = { payerIdx, amount, receiverIdx, reason, onPaidCallback };
+  const safeReason = String(reason || '').replace(/[<>"']/g, '');
+
+  showActionModal(`
+    <div class="modal-header"><span>⚠️ เงินสดไม่พอจ่าย (${safeReason})</span></div>
+    <p><strong>${payer.name}</strong> ต้องจ่ายเงิน <strong>${amount.toLocaleString()} บาท</strong> แต่มีเงินสดเพียง <strong>${payer.money.toLocaleString()} บาท</strong></p>
+    <p style="font-size:0.88rem; color:#fde047;">กรุณาขายบ้าน/โรงแรม หรือขายขาดโฉนดคืนธนาคารให้มีเงินสดอย่างน้อย ${amount.toLocaleString()} บาท</p>
+    <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="openDebtSettlementModal(${payerIdx}, ${amount}, ${receiverIdx === null || receiverIdx === undefined ? 'null' : receiverIdx}, '${safeReason}');">
+      🏦 ขายทรัพย์สินคืนธนาคารเพื่อชำระหนี้
+    </button>
+  `, payerIdx);
+  syncOnlineState();
 }
 
+function getLiquidationValue(playerIdx) {
+  let sum = 0;
+  Object.keys(state.properties).forEach(sId => {
+    const prop = state.properties[sId];
+    if (prop && prop.owner === playerIdx) {
+      const space = BOARD_SPACES[sId];
+      const h = prop.houses || 0;
+      if (space.type === 'prop' && h > 0) {
+        sum += h * space.houseCost;
+      }
+      sum += space.price;
+    }
+  });
+  return sum;
+}
+
+function openDebtSettlementModal(payerIdx, amount, receiverIdx, reason) {
+  const payer = state.players[payerIdx];
+  const ownedIds = Object.keys(state.properties).map(Number).filter(id => state.properties[id].owner === payerIdx);
+  const safeReason = String(reason || '').replace(/[<>"']/g, '');
+
+  if (payer.money + getLiquidationValue(payerIdx) < amount) {
+    closeActionModal();
+    declareBankruptcy(payerIdx, receiverIdx, safeReason);
+    return;
+  }
+
+  const itemsHTML = ownedIds.map(id => {
+    const space = BOARD_SPACES[id];
+    const prop = state.properties[id];
+    const hasBuildings = space.type === 'prop' && prop.houses > 0;
+    const sellBuildingRefund = space.houseCost || 0;
+    const totalBuildingsValue = hasBuildings ? (prop.houses * (space.houseCost || 0)) : 0;
+    const sellDeedRefund = space.price + totalBuildingsValue;
+
+    return `
+      <div class="asset-item">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>${space.name}</strong>
+          <span style="color:#94a3b8; font-size:0.82rem;">${hasBuildings ? (prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${prop.houses} หลัง`) : 'ไม่มีสิ่งปลูกสร้าง'}</span>
+        </div>
+        <div class="asset-actions">
+          ${hasBuildings ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" onclick="debtSellBuilding(${id}, ${payerIdx}, ${amount}, ${receiverIdx === null || receiverIdx === undefined ? 'null' : receiverIdx}, '${safeReason}');">ขายบ้าน/โรงแรมคืน 1 หลัง (+${sellBuildingRefund.toLocaleString()} บ.)</button>` : ''}
+          <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" onclick="debtSellDeed(${id}, ${payerIdx}, ${amount}, ${receiverIdx === null || receiverIdx === undefined ? 'null' : receiverIdx}, '${safeReason}');">
+            ขายขาดคืนธนาคาร${hasBuildings ? ' (รวมสิ่งปลูกสร้าง)' : ''} (+${sellDeedRefund.toLocaleString()} บ.)
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const canPayNow = payer.money >= amount;
+  showActionModal(`
+    <div class="modal-header"><span>🏦 ชำระหนี้: ${safeReason}</span></div>
+    <div style="margin-bottom:10px; font-size:0.92rem;">
+      ยอดที่ต้องจ่าย: <strong style="color:#ef4444;">${amount.toLocaleString()} บาท</strong> | เงินสดปัจจุบัน: <strong style="color:#4ade80;">${payer.money.toLocaleString()} บาท</strong>
+    </div>
+    ${itemsHTML}
+    <button class="btn btn-green" style="width:100%; justify-content:center; margin-top:8px;" ${!canPayNow ? 'disabled' : ''} onclick="debtFinishPay(${payerIdx}, ${amount}, ${receiverIdx === null || receiverIdx === undefined ? 'null' : receiverIdx}, '${safeReason}');">
+      ✅ จ่ายเงิน ${amount.toLocaleString()} บาท
+    </button>
+  `, payerIdx);
+  if (state.mode === 'online' && isHost) syncOnlineState();
+}
+
+function debtSellBuilding(spaceId, payerIdx, amount, receiverIdx, reason) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_DEBT_SELL_BUILDING', spaceId, payerIdx, amount, receiverIdx, reason });
+    return;
+  }
+  sellBuildingUnit(spaceId, payerIdx);
+  openDebtSettlementModal(payerIdx, amount, receiverIdx, reason);
+}
+
+function debtSellDeed(spaceId, payerIdx, amount, receiverIdx, reason) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_DEBT_SELL_DEED', spaceId, payerIdx, amount, receiverIdx, reason });
+    return;
+  }
+  sellDeedOutright(spaceId, payerIdx);
+  openDebtSettlementModal(payerIdx, amount, receiverIdx, reason);
+}
+
+function debtFinishPay(payerIdx, amount, receiverIdx, reason) {
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_DEBT_PAY', payerIdx, amount, receiverIdx, reason });
+    closeActionModal();
+    return;
+  }
+  closeActionModal();
+  const savedCallback = currentDebtContext && currentDebtContext.payerIdx === payerIdx ? currentDebtContext.onPaidCallback : null;
+  currentDebtContext = null;
+  const buyoutInfo = pendingDebtBuyout;
+  pendingDebtBuyout = null;
+
+  chargePlayer(payerIdx, amount, receiverIdx, reason, () => {
+    if (savedCallback) savedCallback();
+    if (buyoutInfo && buyoutInfo.buyerIdx === payerIdx) {
+      const space = BOARD_SPACES[buyoutInfo.spaceId];
+      const prop = state.properties[buyoutInfo.spaceId];
+      const buyer = state.players[buyoutInfo.buyerIdx];
+      const owner = state.players[buyoutInfo.ownerIdx];
+      if (prop && prop.owner === buyoutInfo.ownerIdx && !buyer.bankrupt && !owner.bankrupt) {
+        offerPropertyBuyout(buyoutInfo.buyerIdx, buyoutInfo.ownerIdx, space, prop);
+      }
+    }
+  });
+}
+
+function declareBankruptcy(payerIdx, receiverIdx, reason) {
+  const payer = state.players[payerIdx];
+  if (!payer || payer.bankrupt) return;
+
+  SFX.alert();
+  payer.bankrupt = true;
+  payer.inJail = false;
+  const remainingCash = payer.money;
+  payer.money = 0;
+
+  if (receiverIdx !== null && receiverIdx !== undefined && state.players[receiverIdx] && !state.players[receiverIdx].bankrupt) {
+    state.players[receiverIdx].money += remainingCash;
+  }
+
+  Object.keys(state.properties).forEach(sId => {
+    if (state.properties[sId].owner === payerIdx) {
+      delete state.properties[sId];
+    }
+  });
+
+  state.canRollAgain = false;
+  state.hasRolledThisTurn = true;
+  closeActionModal();
+  closeManageModal();
+
+  addLog(`💀 <strong>${payer.name}</strong> ล้มละลายจาก "${reason}" และออกจากเกม! โฉนดทั้งหมดกลับคืนสู่ธนาคาร`);
+  updateBoardVisuals();
+  renderSidebar();
+
+  if (checkGameOver()) {
+    syncOnlineState();
+    return;
+  }
+
+  if (state.currentTurn === payerIdx && state.phase === 'playing') {
+    advanceToNextPlayer();
+  } else {
+    syncOnlineState();
+  }
+}
+
+function checkGameOver() {
+  const alive = state.players.filter(p => !p.bankrupt);
+  if (alive.length <= 1) {
+    state.phase = 'gameover';
+    state.canRollAgain = false;
+    state.hasRolledThisTurn = true;
+    closeManageModal();
+    renderSidebar();
+
+    if (alive.length === 1) {
+      SFX.win();
+      addLog(`👑 <strong>${alive[0].name}</strong> เป็นผู้ที่ร่ำรวยที่สุดคนสุดท้ายและชนะเลิศในเกมซุปเปอร์เศรษฐี!`);
+      showActionModal(`
+        <div class="modal-header"><span>👑 จบเกม — ซุปเปอร์เศรษฐีตัวจริง!</span></div>
+        <div style="text-align:center; padding:16px;">
+          <div style="font-size:3rem;">🏆</div>
+          <h2 style="color:#fde047; margin:8px 0;">${alive[0].name}</h2>
+          <p>เป็นผู้ร่ำรวยที่สุดคนสุดท้ายด้วยเงินสด <strong>${alive[0].money.toLocaleString()} บาท</strong></p>
+        </div>
+        <button class="btn btn-yellow" style="width:100%; justify-content:center;" onclick="closeActionModal(); openSetupModal();">🔄 เล่นใหม่อีกครั้ง</button>
+      `, 'all');
+    }
+    return true;
+  }
+  return false;
+}
+
+// ==================== MANAGE ASSETS (BUILD / OUTRIGHT SELL TO BANK) ====================
 function openManageModal() {
   const playerIdx = state.currentTurn;
   const player = state.players[playerIdx];
   const canControl = isMyTurnOnline();
   const ownedIds = Object.keys(state.properties).map(Number).filter(id => state.properties[id].owner === playerIdx);
+
   const body = document.getElementById('manage-modal-body');
-  if (!ownedIds.length) {
-    body.innerHTML = `<p style="color:#94a3b8; text-align:center;">${player.name} ยังไม่มีโฉนด</p>`;
+  if (ownedIds.length === 0) {
+    body.innerHTML = `<p style="color:#94a3b8; text-align:center;">${player.name} ยังไม่มีโฉนดในครอบครอง</p>`;
   } else {
-    body.innerHTML = ownedIds.map(id => {
-      const space = BOARD_SPACES[id];
-      const prop = state.properties[id];
-      const h = prop.houses || 0;
-      const isBuildable = space.type === 'prop';
-      const canBuild = canControl && state.landedOwnPropId === id && isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost;
-      return `
-        <div class="asset-item">
-          <div class="deed-mini-card">
-            <div class="deed-mini-thumb">${getTileArtSVG(space.art, space.group, space.name)}</div>
-            <div style="flex:1;">
-              <strong>${space.name}</strong> — ${h === 5 ? 'โรงแรม 1' : `บ้าน ${h} หลัง`}
+    body.innerHTML = `
+      ${!canControl ? `<div style="background:#0f172a; border:1.5px solid #38bdf8; color:#38bdf8; padding:7px 10px; border-radius:8px; margin-bottom:10px; font-size:0.84rem; font-weight:700; text-align:center;">👀 โหมดรับชมทรัพย์สินของ ${player.name} (คุณกดจัดการไม่ได้)</div>` : ''}
+      <div style="font-size:0.85rem; color:#fde047; margin-bottom:10px;">
+        เจ้าของตาเดิน: <strong>${player.name}</strong> | เงินสด: <strong>${player.money.toLocaleString()} บาท</strong><br>
+        <span style="color:#cbd5e1;">กติกา: ต้อง<strong>เดินตกที่ดินแปลงนั้นก่อน</strong>จึงจะกดสร้างบ้าน/โรงแรมเพิ่มได้ (เลือกจำนวนบ้านได้สูงสุดครบ 4 หลัง ห้ามซื้อบ้านแล้วซื้อโรงแรมต่อทันที)</span>
+      </div>
+      ${ownedIds.map(id => {
+        const space = BOARD_SPACES[id];
+        const prop = state.properties[id];
+        const h = prop.houses || 0;
+        const isBuildable = space.type === 'prop';
+        const isLandedHere = state.landedOwnPropId === id;
+        const canBuild = canControl && isLandedHere && isBuildable && h < 5 && !state.builtThisTurn && player.money >= space.houseCost;
+        const buildLabel = h === 4 ? `สร้างโรงแรม (${space.houseCost} บ.)` : `สร้างบ้านหลังที่ ${h + 1} (${space.houseCost} บ.)`;
+        const sellBuildingRefund = space.houseCost || 0;
+        const totalBuildingsValue = (isBuildable && h > 0) ? (h * space.houseCost) : 0;
+        const sellDeedRefund = space.price + totalBuildingsValue;
+
+        return `
+          <div class="asset-item">
+            <div class="deed-mini-card">
+              <div class="deed-mini-thumb">${getTileArtSVG(space.art, space.group, space.name)}</div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span style="font-family:'Chakra Petch',sans-serif; font-weight:800; color:#fff; background:${space.group}; padding:1px 7px; border-radius:5px; font-size:0.84rem; text-shadow:0 1px 1px rgba(0,0,0,0.6);">${space.name}</span>
+                  <span class="badge-pill" style="background:#1f2937; color:#f9efc0; white-space:nowrap;">
+                    ${!isBuildable ? 'สถานที่พิเศษ' : (h === 5 ? '🏨 โรงแรม 1 หลัง' : (h > 0 ? `🏠 บ้าน ${h} หลัง` : 'ที่ดินว่าง'))}
+                  </span>
+                </div>
+                <div style="font-size:0.8rem; color:#334155; margin-top:4px; font-weight:700;">ค่าเช่าปัจจุบัน: <span style="color:#b91c1c;">${calculateRent(space, prop).toLocaleString()} บาท</span></div>
+              </div>
+            </div>
+            <div class="asset-actions">
+              ${isBuildable && h < 5 ? `<button class="btn btn-green" style="padding:5px 9px; font-size:0.8rem;" ${!canBuild ? 'disabled title="ต้องเดินตกที่ดินแปลงนี้ในตาเดินนี้ก่อน"' : ''} onclick="handleBuildClick(${id});">${isLandedHere ? '🎯 ' : ''}+ ${buildLabel}</button>` : ''}
+              ${isBuildable && h > 0 ? `<button class="btn btn-red" style="padding:5px 9px; font-size:0.8rem;" ${!canControl ? 'disabled' : ''} onclick="handleSellBuildingClick(${id});">ขายสิ่งปลูกสร้างคืน (+${sellBuildingRefund.toLocaleString()} บ.)</button>` : ''}
+              <button class="btn btn-yellow" style="padding:5px 9px; font-size:0.8rem;" ${!canControl ? 'disabled title="ต้องเป็นเจ้าของตาเดิน"' : ''} onclick="handleSellDeedClick(${id});">
+                ขายขาดคืนธนาคาร${h > 0 ? ' (รวมสิ่งปลูกสร้าง)' : ''} (+${sellDeedRefund.toLocaleString()} บ.)
+              </button>
             </div>
           </div>
-          <div class="asset-actions">
-            ${isBuildable && h < 5 ? `<button class="btn btn-green" ${!canBuild ? 'disabled' : ''} onclick="handleBuildMultiClick(${id}, ${h === 4 ? 1 : 1})">+ ${h === 4 ? 'สร้างโรงแรม' : 'สร้างบ้าน'} (${space.houseCost} บ.)</button>` : ''}
-            <button class="btn btn-yellow" ${!canControl ? 'disabled' : ''} onclick="handleSellDeedClick(${id})">ขายขาดคืนธนาคาร (+${(space.price + (isBuildable ? h * space.houseCost : 0)).toLocaleString()} บ.)</button>
-          </div>
-        </div>
-      `;
-    }).join('');
+        `;
+      }).join('')}
+    `;
   }
   document.getElementById('manage-modal').classList.add('open');
 }
-function closeManageModal() { document.getElementById('manage-modal').classList.remove('open'); }
+
+function closeManageModal() {
+  document.getElementById('manage-modal').classList.remove('open');
+}
+
+function handleBuildClick(spaceId) {
+  handleBuildMultiClick(spaceId, 1);
+}
 
 function handleBuildMultiClick(spaceId, count = 1) {
   if (!isMyTurnOnline()) return;
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_BUILD_MULTI', spaceId, count }); closeManageModal(); return; }
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_BUILD_MULTI', spaceId, count });
+    closeManageModal();
+    return;
+  }
   buildMultiUnits(spaceId, count);
-  if (document.getElementById('manage-modal').classList.contains('open')) openManageModal();
+  if (document.getElementById('manage-modal').classList.contains('open')) {
+    openManageModal();
+  }
 }
 
 function buildMultiUnits(spaceId, count = 1) {
@@ -1668,225 +3529,685 @@ function buildMultiUnits(spaceId, count = 1) {
   const prop = state.properties[spaceId];
   if (!prop || prop.owner !== state.currentTurn || space.type !== 'prop' || prop.houses >= 5) return;
   if (state.landedOwnPropId !== spaceId || state.builtThisTurn) return;
+
   const h = prop.houses || 0;
-  const actualCount = h === 4 ? 1 : Math.max(1, Math.min(count, 4 - h));
+  let actualCount = count;
+  if (h === 4) {
+    actualCount = 1;
+  } else {
+    actualCount = Math.max(1, Math.min(count, 4 - h));
+  }
+
   const totalCost = actualCount * space.houseCost;
   if (player.money < totalCost) return;
+
   player.money -= totalCost;
   prop.houses += actualCount;
   state.builtThisTurn = true;
   SFX.build();
-  addLog(`🏗️ <strong>${player.name}</strong> สร้าง ${prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน (รวม ${prop.houses} หลัง)`} บน <strong>${space.name}</strong>`);
-  updateBoardVisuals(); renderSidebar(); syncOnlineState();
+  const unitName = prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${actualCount} หลัง (รวมเป็น ${prop.houses} หลัง)`;
+  addLog(`🏗️ <strong>${player.name}</strong> สร้าง <strong>${unitName}</strong> บน <strong>${space.name}</strong> (${totalCost.toLocaleString()} บาท)`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+function handleSellBuildingClick(spaceId) {
+  if (!isMyTurnOnline()) return;
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_SELL_BUILDING', spaceId });
+    closeManageModal();
+    return;
+  }
+  sellBuildingUnit(spaceId);
+  openManageModal();
 }
 
 function handleSellDeedClick(spaceId) {
   if (!isMyTurnOnline()) return;
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_SELL_DEED', spaceId }); closeManageModal(); return; }
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_SELL_DEED', spaceId });
+    closeManageModal();
+    return;
+  }
+  sellDeedOutright(spaceId);
+  openManageModal();
+}
+
+function buildOneUnit(spaceId) {
   const player = state.players[state.currentTurn];
   const space = BOARD_SPACES[spaceId];
   const prop = state.properties[spaceId];
-  if (!prop || prop.owner !== state.currentTurn) return;
-  const refund = space.price + (space.type === 'prop' ? (prop.houses || 0) * space.houseCost : 0);
+  if (!prop || prop.owner !== state.currentTurn || space.type !== 'prop' || prop.houses >= 5) return;
+  if (state.landedOwnPropId !== spaceId || state.builtThisTurn || player.money < space.houseCost) return;
+
+  player.money -= space.houseCost;
+  prop.houses++;
+  state.builtThisTurn = true;
+  SFX.build();
+  const unitName = prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้านหลังที่ ${prop.houses}`;
+  addLog(`🏗️ <strong>${player.name}</strong> สร้าง <strong>${unitName}</strong> บน <strong>${space.name}</strong> (${space.houseCost.toLocaleString()} บาท)`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+function sellBuildingUnit(spaceId, ownerIdxOverride) {
+  const pIdx = ownerIdxOverride !== undefined ? ownerIdxOverride : state.currentTurn;
+  const player = state.players[pIdx];
+  const space = BOARD_SPACES[spaceId];
+  const prop = state.properties[spaceId];
+  if (!prop || prop.owner !== pIdx || prop.houses <= 0) return;
+
+  const refund = space.houseCost;
+  prop.houses--;
+  player.money += refund;
+  SFX.coin();
+  addLog(`🏚️ <strong>${player.name}</strong> ขายสิ่งปลูกสร้างบน <strong>${space.name}</strong> คืนธนาคารเต็มราคา รับเงิน ${refund.toLocaleString()} บาท`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+}
+
+function sellDeedOutright(spaceId, ownerIdxOverride) {
+  const pIdx = ownerIdxOverride !== undefined ? ownerIdxOverride : state.currentTurn;
+  const player = state.players[pIdx];
+  const space = BOARD_SPACES[spaceId];
+  const prop = state.properties[spaceId];
+  if (!prop || prop.owner !== pIdx) return;
+
+  const h = (space.type === 'prop' && prop.houses > 0) ? prop.houses : 0;
+  const buildingsRefund = h > 0 ? (h * space.houseCost) : 0;
+  const refund = space.price + buildingsRefund;
   delete state.properties[spaceId];
   player.money += refund;
   SFX.coin();
-  addLog(`🏦 <strong>${player.name}</strong> ขายขาด <strong>${space.name}</strong> รับ ${refund.toLocaleString()} บ.`);
-  updateBoardVisuals(); renderSidebar(); syncOnlineState(); openManageModal();
+  const detailText = h > 0 ? ` (รวมสิ่งปลูกสร้าง ${h === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${h} หลัง`})` : '';
+  addLog(`🏦 <strong>${player.name}</strong> ขายขาดโฉนด <strong>${space.name}</strong>${detailText} คืนธนาคารเต็มราคา (รับเงิน ${refund.toLocaleString()} บาท) โฉนดกลับไปอยู่ที่ธนาคารแล้ว`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
 }
 
+// ==================== END TURN ====================
 function handleEndTurn() {
   if (!isMyTurnOnline()) return;
-  if (state.mode === 'online' && !isHost) { sendToHost({ type: 'REQ_END_TURN' }); return; }
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_END_TURN' });
+    return;
+  }
   advanceToNextPlayer();
 }
+
 function advanceToNextPlayer() {
   if (state.phase !== 'playing') return;
   const total = state.players.length;
   for (let i = 1; i <= total; i++) {
     const nextIdx = (state.currentTurn + i) % total;
-    if (!state.players[nextIdx].bankrupt) { state.currentTurn = nextIdx; break; }
+    if (!state.players[nextIdx].bankrupt) {
+      state.currentTurn = nextIdx;
+      break;
+    }
   }
-  state.hasRolledThisTurn = false; state.canRollAgain = false; state.doublesCount = 0;
-  state.builtThisTurn = false; state.landedOwnPropId = null;
-  updateBoardVisuals(); renderSidebar(); syncOnlineState();
+  state.hasRolledThisTurn = false;
+  state.canRollAgain = false;
+  state.doublesCount = 0;
+  state.builtThisTurn = false;
+  state.landedOwnPropId = null;
+
+  addLog(`➡️ ถึงตาเดินของ <strong>${state.players[state.currentTurn].name}</strong>`);
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
 }
 
+// ==================== INSPECT TILE ====================
 function inspectTile(spaceId) {
   const space = BOARD_SPACES[spaceId];
   if (space.type !== 'prop' && space.type !== 'special') return;
   const prop = state.properties[spaceId];
-  const ownerName = prop ? `${state.players[prop.owner].name} (${prop.houses === 5 ? 'โรงแรม' : `บ้าน ${prop.houses}`})` : 'ธนาคาร';
+  const ownerName = prop && prop.owner !== null && prop.owner !== undefined
+    ? `${state.players[prop.owner].name} (${prop.houses === 5 ? 'โรงแรม 1 หลัง' : `บ้าน ${prop.houses} หลัง`})`
+    : 'ธนาคาร (ยังไม่มีเจ้าของ)';
+
   document.getElementById('action-modal-content').innerHTML = `
-    <div class="modal-header"><span>📋 ${space.name}</span></div>
-    <p>เจ้าของ: <strong>${ownerName}</strong> | ราคา: <strong>${space.price.toLocaleString()} บ.</strong></p>
-    <button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="closeActionModal()">ปิด</button>
+    <div class="modal-header"><span>📋 รายละเอียดโฉนด</span></div>
+    <div class="deed-preview">
+      <div class="deed-preview-head" style="background:${space.group};">โฉนดที่ดิน • ${space.name}</div>
+      <div class="deed-art-banner">
+        ${getTileArtSVG(space.art, space.group, space.name)}
+        <div class="deed-stamp">${space.type === 'prop' ? 'สร้างบ้าน/โรงแรมได้' : 'สถานที่พิเศษ'}</div>
+      </div>
+      <div class="deed-preview-body">
+        <div class="deed-row"><span>เจ้าของปัจจุบัน:</span><strong>${ownerName}</strong></div>
+        <div class="deed-row"><span>ราคาซื้อจากธนาคาร:</span><strong>${space.price.toLocaleString()} บาท</strong></div>
+        <div class="deed-row"><span>ราคาขายขาดคืนธนาคาร (100%):</span><strong>${space.price.toLocaleString()} บาท (รวมมูลค่าสิ่งปลูกสร้าง)</strong></div>
+        <div class="deed-row"><span>ค่าเช่าพื้นฐาน:</span><strong>${space.rent[0].toLocaleString()} บาท</strong></div>
+        ${space.type === 'prop' ? `
+          <div class="deed-row"><span>ราคาสร้างบ้านหลังละ:</span><strong>${space.houseCost.toLocaleString()} บาท</strong></div>
+          <div class="deed-row"><span>ค่าเช่าบ้าน 1 / 2 / 3 / 4 หลัง:</span><strong>${space.rent[1]} / ${space.rent[2]} / ${space.rent[3]} / ${space.rent[4]} บ.</strong></div>
+          <div class="deed-row"><span>ค่าเช่าโรงแรม:</span><strong>${space.rent[5].toLocaleString()} บาท</strong></div>
+        ` : `<div class="deed-row"><span>ประเภท:</span><strong>สถานที่ห้ามสร้างบ้าน/โรงแรม</strong></div>`}
+      </div>
+    </div>
+    <button class="btn btn-dark" style="width:100%; justify-content:center;" onclick="closeActionModal()">ปิดหน้าต่าง</button>
   `;
   document.getElementById('action-modal').classList.add('open');
 }
 
+// ==================== SIDEBAR & MODAL HELPERS ====================
 function renderSidebar() {
   const list = document.getElementById('players-list');
-  list.innerHTML = state.players.map((p, idx) => {
+  list.innerHTML = '';
+
+  state.players.forEach((p, idx) => {
     const ownedCount = Object.values(state.properties).filter(pr => pr.owner === idx).length;
     const isActive = idx === state.currentTurn && (state.phase === 'playing' || state.phase === 'rolloff');
-    return `<div class="player-card ${isActive ? 'active' : ''} ${p.bankrupt ? 'bankrupt' : ''}">
+    const card = document.createElement('div');
+    card.className = 'player-card' + (isActive ? ' active' : '') + (p.bankrupt ? ' bankrupt' : '');
+    card.innerHTML = `
       <div class="player-info-left">
-        <div class="player-num-badge" style="background:${p.color};">${p.icon}</div>
-        <div><div style="font-weight:700;">${p.name} ${p.inJail ? '⛓️' : ''}</div><div class="player-meta">โฉนด: ${ownedCount} ใบ</div></div>
+        <div class="player-num-badge" style="background:${p.color}; font-size:1rem;">${p.icon || PLAYER_ICONS[idx % PLAYER_ICONS.length]}</div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">
+            ${p.name} ${p.inJail ? '⛓️' : ''} ${p.bankrupt ? '(ล้มละลาย)' : ''}
+          </div>
+          <div class="player-meta">โฉนด: ${ownedCount} ใบ • ช่อง: ${BOARD_SPACES[p.pos].name}</div>
+        </div>
       </div>
       <div class="player-money">${p.money.toLocaleString()} บ.</div>
-    </div>`;
-  }).join('');
+    `;
+    list.appendChild(card);
+  });
 
   const curPlayer = state.players[state.currentTurn];
-  if (!curPlayer) return;
-  const myTurn = isMyTurnOnline();
+  const banner = document.getElementById('turn-banner');
+  const phaseBadge = document.getElementById('phase-badge');
   const btnRoll = document.getElementById('btn-roll');
   const btnManage = document.getElementById('btn-manage');
   const btnEnd = document.getElementById('btn-end-turn');
-  const phaseBadge = document.getElementById('phase-badge');
-  const banner = document.getElementById('turn-banner');
+
+  if (!curPlayer) return;
+
+  const myTurn = isMyTurnOnline();
 
   if (state.phase === 'rolloff') {
-    phaseBadge.textContent = 'หาคนเริ่มก่อน';
-    banner.textContent = `🎲 ตาของ ${curPlayer.name} ทอยหาคนเริ่ม`;
-    btnRoll.disabled = !myTurn; btnManage.disabled = true; btnEnd.disabled = true;
+    phaseBadge.textContent = 'ทอยเต๋าหาคนเริ่มก่อน';
+    banner.innerHTML = `🎲 รอบหาคนเริ่มก่อน: ตาของ <span style="color:#fff;">${curPlayer.name}</span> ทอยลูกเต๋า`;
+    btnRoll.disabled = !myTurn;
+    btnRoll.textContent = '🎲 ทอยเต๋าหาคนเริ่มก่อน';
+    btnManage.disabled = true;
+    btnEnd.disabled = true;
   } else if (state.phase === 'playing') {
     phaseBadge.textContent = `ตาของ ${curPlayer.name}`;
-    banner.textContent = `🎯 ตาเดินของ ${curPlayer.name} (${curPlayer.money.toLocaleString()} บ.)`;
-    btnRoll.disabled = !(myTurn && (!state.hasRolledThisTurn || state.canRollAgain));
-    btnManage.disabled = false;
+    banner.innerHTML = `🎯 ตาเดินของ: <span style="color:#fff;">${curPlayer.name}</span> (${curPlayer.money.toLocaleString()} บ.)`;
+    const canRoll = myTurn && (!state.hasRolledThisTurn || state.canRollAgain);
+    btnRoll.disabled = !canRoll;
+    btnRoll.textContent = state.canRollAgain ? '🎲 ทอยเบิ้ลได้เดินต่อ!' : '🎲 ทอยลูกเต๋า';
+    btnManage.disabled = false; btnManage.textContent = myTurn ? '🏠 จัดการโฉนด / สร้างบ้าน' : '👀 ดูโฉนดเจ้าของตา';
     btnEnd.disabled = !(myTurn && state.hasRolledThisTurn && !state.canRollAgain);
+  } else {
+    const winner = state.players.find(p => !p.bankrupt);
+    phaseBadge.textContent = 'จบเกมแล้ว';
+    banner.innerHTML = winner ? `👑 ผู้ชนะ: <span style="color:#fff;">${winner.name}</span>` : '👑 จบเกมแล้ว';
+    btnRoll.disabled = true;
+    btnManage.disabled = true;
+    btnEnd.disabled = true;
   }
 }
 
-function addLog(msg) { state.logs.unshift(msg); if (state.logs.length > 60) state.logs.pop(); renderLogs(); }
-function renderLogs() { document.getElementById('event-log').innerHTML = state.logs.map(l => `<div class="log-item">${l}</div>`).join(''); }
+function addLog(htmlMsg) {
+  state.logs.unshift(htmlMsg);
+  if (state.logs.length > 60) state.logs.pop();
+  renderLogs();
+}
+
+function renderLogs() {
+  const box = document.getElementById('event-log');
+  box.innerHTML = state.logs.map(l => `<div class="log-item">${l}</div>`).join('');
+}
 
 function showActionModal(html, target = 'all') {
   state.activeModal = { target, html };
   applyActiveModalForViewer();
 }
+
 function applyActiveModalForViewer() {
   const modalEl = document.getElementById('action-modal');
   const contentEl = document.getElementById('action-modal-content');
-  if (!state.activeModal) { modalEl.classList.remove('open'); return; }
-  contentEl.innerHTML = state.activeModal.html;
+  if (!state.activeModal) {
+    modalEl.classList.remove('open');
+    return;
+  }
   const myIdx = getMyPlayerIndex();
-  const isController = state.mode !== 'online' || state.activeModal.target === 'all' || state.activeModal.target === myIdx;
-  if (!isController) contentEl.querySelectorAll('button').forEach(b => b.disabled = true);
+  const isController = state.mode !== 'online'
+    || state.activeModal.target === 'all'
+    || state.activeModal.target === myIdx;
+
+  contentEl.innerHTML = state.activeModal.html;
+  if (!isController) {
+    const actorName = (typeof state.activeModal.target === 'number' && state.players[state.activeModal.target])
+      ? state.players[state.activeModal.target].name
+      : (state.players[state.currentTurn]?.name || 'ผู้เล่นเจ้าของตา');
+    const banner = document.createElement('div');
+    banner.style.cssText = 'background:#0f172a; border:1.5px solid #38bdf8; color:#38bdf8; padding:7px 10px; border-radius:8px; margin-bottom:10px; font-size:0.84rem; font-weight:700; text-align:center;';
+    banner.innerHTML = `👀 โหมดรับชม: กำลังรอ <strong>${actorName}</strong> ตัดสินใจ (คุณกดปุ่มไม่ได้)`;
+    contentEl.insertBefore(banner, contentEl.firstChild);
+    contentEl.querySelectorAll('button').forEach(btn => {
+      btn.disabled = true;
+    });
+  }
   modalEl.classList.add('open');
 }
+
 function closeActionModal() {
+  if (state.mode === 'online' && state.activeModal) {
+    const myIdx = getMyPlayerIndex();
+    const isController = state.activeModal.target === 'all' || state.activeModal.target === myIdx;
+    if (!isController) return;
+  }
   state.activeModal = null;
   document.getElementById('action-modal').classList.remove('open');
-  if (state.mode === 'online' && isHost) syncOnlineState();
+  if (state.mode === 'online') {
+    if (isHost) {
+      syncOnlineState();
+    } else {
+      sendToHost({ type: 'REQ_CLOSE_MODAL' });
+    }
+  }
 }
-function openRulesModal() { document.getElementById('rules-modal').classList.add('open'); }
-function closeRulesModal() { document.getElementById('rules-modal').classList.remove('open'); }
 
-// ==================== ONLINE PEERJS ====================
-let peer = null, myPeerId = null, isHost = false, hostConn = null, clientConns = [], lobbyMembers = [];
-const PEER_CONFIG = { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] } };
-function generateRoomCode() { return Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join(''); }
+function openRulesModal() {
+  document.getElementById('rules-modal').classList.add('open');
+}
+
+function closeRulesModal() {
+  document.getElementById('rules-modal').classList.remove('open');
+}
+
+// ==================== PEERJS ONLINE MULTIPLAYER ====================
+let peer = null;
+let myPeerId = null;
+let isHost = false;
+let hostConn = null;
+let clientConns = [];
+let lobbyMembers = [];
+let joinTimeoutTimer = null;
+
+const PEER_CONFIG = {
+  debug: 1,
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
+    ]
+  }
+};
+
+function setOnlineConnStatus(msg, color = '#38bdf8') {
+  const el = document.getElementById('online-conn-status');
+  if (el) {
+    el.style.display = msg ? 'block' : 'none';
+    el.style.color = color;
+    el.textContent = msg;
+  }
+}
+
+function resetPeerInstance() {
+  if (joinTimeoutTimer) {
+    clearTimeout(joinTimeoutTimer);
+    joinTimeoutTimer = null;
+  }
+  if (hostConn) {
+    try { hostConn.close(); } catch (e) {}
+    hostConn = null;
+  }
+  clientConns.forEach(c => { try { c.close(); } catch (e) {} });
+  clientConns = [];
+  if (peer) {
+    try { peer.destroy(); } catch (e) {}
+    peer = null;
+  }
+}
+
+function generateRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let res = '';
+  for (let i = 0; i < 5; i++) res += chars[Math.floor(Math.random() * chars.length)];
+  return res;
+}
+
 function createOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่ครับ');
+    return;
+  }
   initAudio();
+  resetPeerInstance();
   const code = generateRoomCode();
   const myName = document.getElementById('online-my-name').value.trim() || 'หัวหน้าห้อง';
+  setOnlineConnStatus('⏳ กำลังสร้างห้องออนไลน์...', '#fde047');
+
   peer = new Peer('supersetthi90-' + code, PEER_CONFIG);
+
   peer.on('open', id => {
-    myPeerId = id; isHost = true;
-    lobbyMembers = [{ peerId: id, name: myName, icon: onlineMyIcon, color: document.getElementById('online-my-color').value }];
+    myPeerId = id;
+    isHost = true;
+    lobbyMembers = [{ peerId: id, name: myName, icon: onlineMyIcon, color: document.getElementById('online-my-color')?.value || PLAYER_COLORS[0].hex }];
+    setOnlineConnStatus('✅ สร้างห้องสำเร็จ! แชร์รหัสหรือลิงก์ให้เพื่อนได้เลย', '#4ade80');
     document.getElementById('online-lobby-box').style.display = 'block';
     document.getElementById('lobby-room-id').textContent = code;
     document.getElementById('btn-start-online').style.display = 'flex';
+    document.getElementById('guest-wait-msg').style.display = 'none';
+    document.getElementById('online-status-pill').style.display = 'inline-block';
+    document.getElementById('online-status-pill').textContent = `🌐 ห้อง: ${code} (Host)`;
     updateLobbyUI();
   });
+
   peer.on('connection', conn => {
+    if (lobbyMembers.length >= 5) {
+      conn.close();
+      return;
+    }
+    clientConns = clientConns.filter(c => c.peer !== conn.peer);
     clientConns.push(conn);
     conn.on('data', data => handleHostReceivedData(conn, data));
+    conn.on('close', () => {
+      clientConns = clientConns.filter(c => c !== conn);
+      lobbyMembers = lobbyMembers.filter(m => m.peerId !== conn.peer);
+      broadcastLobby();
+    });
+  });
+
+  peer.on('disconnected', () => {
+    setOnlineConnStatus('⚠️ สัญญาณห้องหลุด กำลังเชื่อมต่อใหม่...', '#facc15');
+    try { peer.reconnect(); } catch (e) {}
+  });
+
+  peer.on('error', err => {
+    setOnlineConnStatus('❌ สร้างห้องไม่สำเร็จ: ' + err.type, '#f87171');
+    alert('เกิดข้อผิดพลาดในการสร้างห้อง: ' + err.type + '\nกรุณากดสร้างห้องใหม่อีกครั้ง');
   });
 }
+
 function joinOnlineRoom() {
+  if (typeof Peer === 'undefined') {
+    alert('ไม่สามารถโหลดระบบเชื่อมต่อออนไลน์ได้ในขณะนี้');
+    return;
+  }
   initAudio();
-  const code = document.getElementById('join-room-code').value.trim().toUpperCase();
-  const myName = document.getElementById('online-my-name').value.trim() || 'ผู้เล่น';
+  const code = document.getElementById('join-room-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length < 4) {
+    alert('กรุณากรอกรหัสห้อง 5 ตัวอักษร');
+    return;
+  }
+  document.getElementById('join-room-code').value = code;
+  const myName = document.getElementById('online-my-name').value.trim() || 'ผู้เล่นออนไลน์';
+
+  resetPeerInstance();
+  setOnlineConnStatus(`⏳ กำลังเชื่อมต่อเข้าห้อง ${code}...`, '#fde047');
+
   peer = new Peer(PEER_CONFIG);
+
+  joinTimeoutTimer = setTimeout(() => {
+    if (!hostConn || !hostConn.open) {
+      setOnlineConnStatus(`❌ เชื่อมต่อห้อง ${code} ไม่สำเร็จ (หมดเวลา) — ตรวจสอบว่าหัวหน้าห้องยังเปิดหน้าเกมอยู่ หรือลองเปลี่ยน Wi-Fi/4G`, '#f87171');
+      alert(`ไม่สามารถเข้าห้อง ${code} ได้\n\nสาเหตุที่เป็นไปได้:\n1. หัวหน้าห้องปิดหรือรีเฟรชหน้าเว็บไปแล้ว (ต้องสร้างห้องใหม่)\n2. รหัสห้องไม่ถูกต้อง\n3. Wi-Fi บางเครือข่ายบล็อกการเชื่อมต่อ (ลองสลับใช้เน็ตมือถือ 4G/5G)`);
+    }
+  }, 10000);
+
   peer.on('open', id => {
-    myPeerId = id; isHost = false;
+    myPeerId = id;
+    isHost = false;
     hostConn = peer.connect('supersetthi90-' + code, { reliable: true });
+
     hostConn.on('open', () => {
-      hostConn.send({ type: 'JOIN', peerId: id, name: myName, icon: onlineMyIcon, color: document.getElementById('online-my-color').value });
+      if (joinTimeoutTimer) {
+        clearTimeout(joinTimeoutTimer);
+        joinTimeoutTimer = null;
+      }
+      setOnlineConnStatus(`✅ เข้าห้อง ${code} สำเร็จ!`, '#4ade80');
+      hostConn.send({ type: 'JOIN', peerId: id, name: myName, icon: onlineMyIcon, color: document.getElementById('online-my-color')?.value || PLAYER_COLORS[1].hex });
       document.getElementById('online-lobby-box').style.display = 'block';
       document.getElementById('lobby-room-id').textContent = code;
+      document.getElementById('btn-start-online').style.display = 'none';
       document.getElementById('guest-wait-msg').style.display = 'block';
+      document.getElementById('online-status-pill').style.display = 'inline-block';
+      document.getElementById('online-status-pill').textContent = `🌐 ห้อง: ${code}`;
     });
+
     hostConn.on('data', data => {
-      if (data.type === 'LOBBY') { lobbyMembers = data.members; updateLobbyUI(); }
-      else if (data.type === 'DICE_ROLL') { lastPlayedRollAnimId = data.rollAnimId; playDiceShakeEffect(data.dice); }
-      else if (data.type === 'STATE') {
+      if (data.type === 'LOBBY') {
+        lobbyMembers = data.members;
+        updateLobbyUI();
+      } else if (data.type === 'DICE_ROLL') {
+        lastPlayedRollAnimId = data.rollAnimId || lastPlayedRollAnimId;
+        state.dice = data.dice || [1, 1];
+        playDiceShakeEffect(state.dice);
+      } else if (data.type === 'STATE') {
         document.getElementById('setup-modal').classList.remove('open');
+        const prevPosMap = state.players.map(p => p.pos);
+        const incomingAnimId = data.state.rollAnimId || 0;
+        const incomingDice = data.state.dice || [1, 1];
         Object.assign(state, data.state);
-        updateBoardVisuals(); renderSidebar(); renderLogs(); renderChat(); applyActiveModalForViewer();
+        if (incomingAnimId && incomingAnimId !== lastPlayedRollAnimId) {
+          lastPlayedRollAnimId = incomingAnimId;
+          playDiceShakeEffect(incomingDice);
+        } else if (!document.getElementById('dice-shaker')?.classList.contains('shaking')) {
+          renderDice(incomingDice);
+        }
+        const anyMoved = state.players.some((p, idx) => prevPosMap[idx] !== undefined && prevPosMap[idx] !== p.pos);
+        if (anyMoved) SFX.step();
+        updateBoardVisuals();
+        renderSidebar();
+        renderLogs();
+        renderChat();
+        applyActiveModalForViewer();
       }
     });
+
+    hostConn.on('close', () => {
+      setOnlineConnStatus('⚠️ การเชื่อมต่อกับหัวหน้าห้องถูกตัดขาด', '#f87171');
+    });
+
+    hostConn.on('error', err => {
+      if (joinTimeoutTimer) {
+        clearTimeout(joinTimeoutTimer);
+        joinTimeoutTimer = null;
+      }
+      setOnlineConnStatus('❌ เชื่อมต่อห้องไม่สำเร็จ: ' + err.type, '#f87171');
+      alert('ไม่สามารถเชื่อมต่อกับหัวหน้าห้องได้: ' + err.type);
+    });
+  });
+
+  peer.on('error', err => {
+    if (joinTimeoutTimer) {
+      clearTimeout(joinTimeoutTimer);
+      joinTimeoutTimer = null;
+    }
+    const msg = err.type === 'peer-unavailable'
+      ? `ไม่พบห้องรหัส "${code}" (หัวหน้าห้องอาจปิดหน้าเว็บไปแล้วหรือกรอกรหัสผิด)`
+      : `เกิดข้อผิดพลาดเครือข่าย: ${err.type}`;
+    setOnlineConnStatus('❌ ' + msg, '#f87171');
+    alert(msg);
   });
 }
+
 function handleHostReceivedData(conn, data) {
   if (data.type === 'JOIN') {
-    lobbyMembers.push({ peerId: data.peerId, name: data.name, icon: data.icon, color: data.color });
-    clientConns.forEach(c => c.send({ type: 'LOBBY', members: lobbyMembers }));
-    updateLobbyUI();
-  } else if (state.players[state.currentTurn]?.peerId === conn.peer) {
-    if (data.type === 'REQ_ROLL') executeRoll();
-    else if (data.type === 'REQ_BUY') buyProperty(data.spaceId, data.withOneHouse);
-    else if (data.type === 'REQ_BUYOUT') executePropertyBuyout(data.spaceId);
-    else if (data.type === 'REQ_BUILD_MULTI') buildMultiUnits(data.spaceId, data.count);
-    else if (data.type === 'REQ_END_TURN') advanceToNextPlayer();
+    lobbyMembers = lobbyMembers.filter(m => m.peerId !== data.peerId);
+    lobbyMembers.push({ peerId: data.peerId, name: data.name, icon: data.icon || PLAYER_ICONS[lobbyMembers.length % PLAYER_ICONS.length], color: data.color || PLAYER_COLORS[lobbyMembers.length % PLAYER_COLORS.length].hex });
+    broadcastLobby();
+  } else if (data.type === 'REQ_CLOSE_MODAL') {
+    state.activeModal = null;
+    document.getElementById('action-modal').classList.remove('open');
+    syncOnlineState();
+  } else if (data.type === 'REQ_APPLY_CARD' && state.players[data.playerIdx]?.peerId === conn.peer) {
+    closeActionModal();
+    applyEventCard(data.playerIdx, data.deckType);
+  } else if (data.type === 'REQ_DEBT_SELL_BUILDING' && state.players[data.payerIdx]?.peerId === conn.peer) {
+    debtSellBuilding(data.spaceId, data.payerIdx, data.amount, data.receiverIdx, data.reason);
+  } else if (data.type === 'REQ_DEBT_SELL_DEED' && state.players[data.payerIdx]?.peerId === conn.peer) {
+    debtSellDeed(data.spaceId, data.payerIdx, data.amount, data.receiverIdx, data.reason);
+  } else if (data.type === 'REQ_DEBT_PAY' && state.players[data.payerIdx]?.peerId === conn.peer) {
+    debtFinishPay(data.payerIdx, data.amount, data.receiverIdx, data.reason);
+  } else if (data.type === 'REQ_ROLL' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    executeRoll();
+  } else if (data.type === 'REQ_PAY_JAIL' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    payJailFineAndRoll();
+  } else if (data.type === 'REQ_BUY' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    buyProperty(data.spaceId, data.withOneHouse);
+  } else if (data.type === 'REQ_BUYOUT' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    executePropertyBuyout(data.spaceId);
+  } else if (data.type === 'REQ_CHAT') {
+    addChatMessage(data.msg);
+    syncOnlineState();
+  } else if (data.type === 'REQ_BUILD_MULTI' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    buildMultiUnits(data.spaceId, data.count);
+  } else if (data.type === 'REQ_BUILD' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    buildOneUnit(data.spaceId);
+  } else if (data.type === 'REQ_SELL_BUILDING' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    sellBuildingUnit(data.spaceId);
+  } else if (data.type === 'REQ_SELL_DEED' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    sellDeedOutright(data.spaceId);
+  } else if (data.type === 'REQ_END_TURN' && state.players[state.currentTurn]?.peerId === conn.peer) {
+    advanceToNextPlayer();
   }
 }
-function updateLobbyUI() {
-  document.getElementById('lobby-players-list').innerHTML = lobbyMembers.map((m, i) => `<div>คนที่ ${i + 1}: <strong>${m.name}</strong></div>`).join('');
+
+function broadcastLobby() {
+  updateLobbyUI();
+  clientConns.forEach(c => c.send({ type: 'LOBBY', members: lobbyMembers }));
 }
+
+function updateLobbyUI() {
+  const list = document.getElementById('lobby-players-list');
+  list.innerHTML = lobbyMembers.map((m, i) => `
+    <div style="padding:4px 0; display:flex; align-items:center; gap:6px;">
+      <span class="color-dot" style="width:14px; height:14px; background:${m.color || PLAYER_COLORS[i].hex};"></span>
+      <span>คนที่ ${i + 1}: <strong>${m.name}</strong></span>
+    </div>
+  `).join('');
+}
+
 function hostStartOnlineGame() {
+  enterLandscapeFullscreen();
+  if (!isHost || lobbyMembers.length < 2) {
+    alert('ต้องมีผู้เล่นในห้องอย่างน้อย 2 คนจึงจะเริ่มเกมได้ครับ');
+    return;
+  }
   const players = lobbyMembers.map((m, i) => ({
-    id: i, peerId: m.peerId, name: m.name, color: m.color, icon: m.icon, money: 15000, pos: 0, inJail: false, bankrupt: false
+    id: i,
+    peerId: m.peerId,
+    name: m.name,
+    color: m.color || PLAYER_COLORS[i].hex,
+    icon: m.icon || PLAYER_ICONS[i % PLAYER_ICONS.length],
+    money: 15000,
+    pos: 0,
+    inJail: false,
+    bankrupt: false,
+    passedStartOnce: false
   }));
   document.getElementById('setup-modal').classList.remove('open');
   initializeMatch(players, 'online');
 }
-function syncOnlineState() { if (state.mode === 'online' && isHost) clientConns.forEach(c => c.send({ type: 'STATE', state })); }
-function broadcastDiceRoll(dice, rollAnimId, rollerIdx) { if (state.mode === 'online' && isHost) clientConns.forEach(c => c.send({ type: 'DICE_ROLL', dice, rollAnimId, rollerIdx })); }
-function sendToHost(payload) { if (hostConn && hostConn.open) hostConn.send(payload); }
+
+function syncOnlineState() {
+  if (state.mode !== 'online' || !isHost) return;
+  clientConns.forEach(c => c.send({ type: 'STATE', state }));
+}
+
+function broadcastDiceRoll(diceVals, rollAnimId, rollerIdx) {
+  if (state.mode !== 'online' || !isHost) return;
+  clientConns.forEach(c => c.send({ type: 'DICE_ROLL', dice: diceVals, rollAnimId, rollerIdx }));
+}
+
+function sendToHost(payload) {
+  if (hostConn && hostConn.open) hostConn.send(payload);
+}
+
 function copyInviteLink() {
   const code = document.getElementById('lobby-room-id').textContent;
   const url = `${window.location.origin}${window.location.pathname}?room=${code}`;
   navigator.clipboard?.writeText(url);
-  alert(`คัดลอกลิงก์แล้ว: ${url}`);
+  alert(`คัดลอกลิงก์ชวนเพื่อนเรียบร้อย!
+รหัสห้อง: ${code}
+ลิงก์: ${url}`);
 }
+
+// ==================== DOWNLOAD SELF-CONTAINED index.html ====================
 function downloadGameHTML() {
-  const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'index.html'; a.click();
+  const docHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([docHTML], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
 }
+
+// ==================== IN-GAME CHAT SYSTEM ====================
 function sendChatMessage() {
   const input = document.getElementById('chat-input');
-  const text = input.value.trim(); if (!text) return; input.value = '';
-  const me = state.players[getMyPlayerIndex()] || state.players[0];
-  addChatMessage({ name: me ? me.name : 'ผู้เล่น', color: me ? me.color : '#38bdf8', icon: me ? me.icon : '💬', text });
-  syncOnlineState();
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  const myIdx = getMyPlayerIndex();
+  const me = state.players[myIdx] || state.players[0];
+  const senderName = me ? me.name : (document.getElementById('online-my-name')?.value.trim() || 'ผู้เล่น');
+  const senderColor = me ? me.color : '#38bdf8';
+  const senderIcon = me ? (me.icon || '💬') : '💬';
+
+  const msgObj = { name: senderName, color: senderColor, icon: senderIcon, text };
+  if (state.mode === 'online' && !isHost) {
+    sendToHost({ type: 'REQ_CHAT', msg: msgObj });
+  } else {
+    addChatMessage(msgObj);
+    if (state.mode === 'online' && isHost) syncOnlineState();
+  }
 }
-function addChatMessage(msg) { state.chat.push(msg); renderChat(); }
+
+function addChatMessage(msgObj) {
+  if (!state.chat) state.chat = [];
+  state.chat.push(msgObj);
+  if (state.chat.length > 50) state.chat.shift();
+  renderChat();
+}
+
 function renderChat() {
   const box = document.getElementById('chat-messages');
-  if (!state.chat.length) return;
-  box.innerHTML = state.chat.map(m => `<div class="chat-msg-item"><span style="color:${m.color};font-weight:700;">${m.icon} ${m.name}:</span> ${m.text}</div>`).join('');
+  if (!box) return;
+  if (!state.chat || state.chat.length === 0) {
+    box.innerHTML = `<div class="chat-msg-item" style="color:#94a3b8;">พิมพ์ข้อความเพื่อพูดคุยกับผู้เล่นในเกมได้เลยครับ!</div>`;
+    return;
+  }
+  box.innerHTML = state.chat.map(m => {
+    const safeText = m.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const safeName = m.name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `<div class="chat-msg-item"><span style="color:${m.color}; font-weight:700;">${m.icon || '💬'} ${safeName}:</span> ${safeText}</div>`;
+  }).join('');
   box.scrollTop = box.scrollHeight;
 }
 
+// ==================== INIT ON LOAD ====================
 window.addEventListener('DOMContentLoaded', () => {
-  initChristmasSnow(); buildBoard(); renderSetupRows(); renderOnlineIconPicker(); renderChat();
   document.addEventListener('pointerdown', () => initAudio(), { once: true });
+  initChristmasSnow();
+  buildBoard();
+  renderSetupRows();
+  renderOnlineIconPicker();
+  renderChat();
+  const params = new URLSearchParams(window.location.search);
+  const roomParam = params.get('room');
+  if (roomParam) {
+    const cleanCode = roomParam.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    switchSetupMode('online');
+    document.getElementById('join-room-code').value = cleanCode;
+    setOnlineConnStatus(`🔗 เปิดจากลิงก์เชิญห้อง ${cleanCode} — กรอกชื่อแล้วกดปุ่ม "เข้า" ได้เลย`, '#38bdf8');
+  }
 });
 </script>
 </body>
