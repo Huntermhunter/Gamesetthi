@@ -145,39 +145,60 @@
   .btn-blue   { background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%); color: #082f49; border: 2px solid #0369a1; }
   .btn-dark   { background: linear-gradient(180deg, #475569 0%, #334155 100%); color: #f8fafc; border: 1px solid #64748b; }
 
-  /* Main Layout */
+  /* Main Layout - Fullscreen 3D Isometric Stage */
   .main-layout {
-    display: flex;
-    flex: 1;
-    gap: 16px;
-    padding: 14px;
-    max-width: 1540px;
-    width: 100%;
-    margin: 0 auto;
-    align-items: flex-start;
-    justify-content: center;
     position: relative;
+    flex: 1;
+    width: 100%;
+    height: calc(100vh - 54px);
+    height: calc(100dvh - 54px);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(65, 118, 62, 0.45) 0%, rgba(28, 56, 34, 0.85) 55%, #111b15 100%);
     z-index: 1;
   }
 
-  /* Board Wrapper */
+  .stage-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1450px;
+    overflow: hidden;
+  }
+
+  /* Board Wrapper - Isometric 3D Perspective */
   .board-container {
     position: relative;
-    width: min(86dvh, 860px);
-    height: min(86dvh, 860px);
-    min-width: 0;
-    min-height: 0;
+    width: min(74vmin, 680px);
+    height: min(74vmin, 680px);
     aspect-ratio: 1 / 1;
-    background: linear-gradient(145deg, #3aa687 0%, #2c8f73 55%, #1d6954 100%);
+    background: linear-gradient(145deg, #3aa687 0%, #2c8f73 55%, #175241 100%);
     padding: 14px;
-    border-radius: 14px;
-    border: 5px solid #164e3e;
+    border-radius: 18px;
+    border: 6px solid #123c30;
+    transform-style: preserve-3d;
+    transform: rotateX(52deg) rotateZ(-45deg) scale(0.96);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow:
+      -18px 22px 0 #0d2b22,
+      -22px 26px 0 #091d17,
+      -34px 44px 55px rgba(0, 0, 0, 0.85),
+      0 0 0 3px rgba(249, 239, 192, 0.55),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+  }
+
+  .board-container.flat-view {
+    transform: rotateX(0deg) rotateZ(0deg) scale(0.98);
     box-shadow:
       0 24px 56px rgba(0,0,0,0.72),
-      0 0 0 2px rgba(249, 239, 192, 0.45),
-      inset 0 0 0 2px rgba(255, 255, 255, 0.35),
-      inset 0 0 24px rgba(0,0,0,0.2);
-    flex-shrink: 0;
+      0 0 0 2px rgba(249, 239, 192, 0.45);
   }
 
   .board-grid {
@@ -189,8 +210,9 @@
     background: #10151c;
     gap: 2px;
     border: 2.5px solid #0f172a;
-    border-radius: 8px;
-    overflow: hidden;
+    border-radius: 10px;
+    overflow: visible;
+    transform-style: preserve-3d;
   }
 
   /* Individual Tile */
@@ -201,31 +223,34 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    overflow: visible;
     cursor: pointer;
+    transform-style: preserve-3d;
     transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
   }
 
   .tile:hover {
-    z-index: 15;
-    filter: brightness(1.03);
-    box-shadow: inset 0 0 0 2px #ffea00, 0 6px 16px rgba(0,0,0,0.65);
+    z-index: 25;
+    filter: brightness(1.06);
+    box-shadow: inset 0 0 0 2px #ffea00, 0 8px 18px rgba(0,0,0,0.7);
   }
 
   .tile-header {
-    font-size: clamp(8.5px, 0.92vh, 11px);
+    font-size: clamp(8px, 1.05vmin, 11px);
     font-weight: 800;
     text-align: center;
-    padding: 1px 3px;
-    line-height: 1.05;
+    padding: 1px 2px;
+    line-height: 1.02;
     color: #fff;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.9);
     border-bottom: 1.5px solid #111;
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.32);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    min-height: 24px;
+    min-height: 21px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -233,30 +258,26 @@
   }
   .tile-num-big {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: clamp(13px, 1.85vh, 21px);
+    font-size: clamp(11px, 1.65vmin, 18px);
     font-weight: 900;
     color: #ffffff;
     line-height: 0.95;
-    text-shadow:
-      -1px -1px 0 #111,
-       1px -1px 0 #111,
-      -1px  1px 0 #111,
-       1px  1px 0 #111,
-       0 2px 3px rgba(0,0,0,0.85);
+    text-shadow: -1px -1px 0 #111, 1px -1px 0 #111, -1px 1px 0 #111, 1px 1px 0 #111;
   }
   .tile-name-sub {
-    font-size: clamp(6.5px, 0.72vh, 8.5px);
+    font-size: clamp(6px, 0.78vmin, 8.5px);
     font-weight: 700;
     line-height: 1.0;
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: 0.95;
   }
 
   .tile-art {
     flex: 1;
+    min-width: 0;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -273,13 +294,14 @@
     pointer-events: none;
     z-index: 3;
   }
-
-  .tile-art img,
-  .tile-art svg {
+  .tile-art img, .tile-art svg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(1.06);
+    object-position: center center;
+    transform: none;
     display: block;
   }
 
@@ -287,45 +309,35 @@
     background: linear-gradient(180deg, #f5edd4 0%, #e9dec0 100%);
     color: #1e293b;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: clamp(8.5px, 0.9vh, 11px);
+    font-size: clamp(7.5px, 0.95vmin, 10.5px);
     font-weight: 800;
     text-align: center;
-    padding: 1.5px 2px;
-    letter-spacing: 0.25px;
+    padding: 1px 2px;
     border-top: 1.5px solid #334155;
   }
 
-  /* Corner Tiles */
   .tile.corner {
     background: radial-gradient(circle at top, #ffffff 0%, #fffbeb 72%, #fef3c7 100%);
-    padding: 4px;
+    padding: 2px;
     text-align: center;
     justify-content: center;
     align-items: center;
-    box-shadow: inset 0 0 0 2px rgba(217, 119, 6, 0.16);
   }
-
   .corner-title {
     font-family: 'Chakra Petch', sans-serif;
     font-weight: 800;
-    font-size: clamp(10px, 1.15vh, 13.5px);
-    line-height: 1.15;
+    font-size: clamp(9px, 1.15vmin, 13px);
     color: #b91c1c;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.9);
   }
-
   .corner-sub {
-    font-size: clamp(8.5px, 0.95vh, 11px);
+    font-size: clamp(7.5px, 0.95vmin, 10.5px);
     font-weight: 700;
     color: #1e293b;
-    margin-top: 2px;
   }
 
-  /* Owner Strip & Highlight Tint */
   .tile.owned-tile {
-    box-shadow: inset 0 0 0 3px var(--owner-color, #fff), inset 0 0 18px rgba(0,0,0,0.18);
+    box-shadow: inset 0 0 0 3px var(--owner-color, #fff), inset 0 0 14px rgba(0,0,0,0.2);
   }
-
   .tile.owned-tile .tile-art::after {
     content: "";
     position: absolute;
@@ -335,466 +347,382 @@
     pointer-events: none;
     z-index: 2;
   }
-
   .owner-bar {
     position: absolute;
-    bottom: 16px;
+    bottom: 14px;
     left: 0;
     right: 0;
-    height: 8px;
+    height: 7px;
     z-index: 4;
     display: none;
     border-top: 1px solid rgba(255,255,255,0.8);
-    box-shadow: 0 -2px 5px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.6);
   }
 
+  /* 3D Upright Buildings on Isometric Board */
   .buildings-row {
     position: absolute;
-    top: 20px;
-    left: 1px;
-    right: 1px;
+    top: 50%;
+    left: 50%;
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 1.5px;
-    z-index: 6;
+    gap: 1px;
+    z-index: 16;
     pointer-events: none;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));
+    transform-style: preserve-3d;
+    transform: translate(-50%, -65%) rotateZ(45deg) rotateX(-52deg) translateY(-10px);
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,0.75));
   }
-
-  .house-icon {
-    width: 14px;
-    height: 14px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .board-container.flat-view .buildings-row {
+    top: 18px;
+    transform: translate(-50%, 0);
   }
+  .house-icon { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; }
+  .hotel-icon { width: 26px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
 
-  .hotel-icon {
-    width: 24px;
-    height: 20px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Character Icon Selector in Setup */
-  .icon-picker-row {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-  }
-
-  .icon-choice-btn {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    border: 1.5px solid #475569;
-    background: #1e293b;
-    color: #fff;
-    font-size: 1rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transition: all 0.12s ease;
-  }
-
-  .icon-choice-btn.selected {
-    border-color: var(--board-yellow);
-    background: #334155;
-    box-shadow: 0 0 8px rgba(255, 232, 26, 0.55);
-    transform: scale(1.08);
-  }
-
-  .color-picker-input {
-    width: 26px;
-    height: 26px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    padding: 0;
-    cursor: pointer;
-    background: none;
-    overflow: hidden;
-  }
-
-  /* In-game Chat Box */
-  .chat-messages {
-    height: 140px;
-    overflow-y: auto;
-    background: rgba(11, 18, 30, 0.92);
-    border: 1px solid #334155;
-    border-radius: 10px;
-    padding: 8px;
-    font-size: 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-
-  .chat-msg-item {
-    padding: 5px 8px;
-    border-radius: 8px;
-    background: rgba(255,255,255,0.06);
-    line-height: 1.35;
-    word-break: break-word;
-  }
-
-  .chat-input-row {
-    display: flex;
-    gap: 6px;
-  }
-
-  .chat-input-row input {
-    flex: 1;
-    background: #0f172a;
-    border: 1px solid #475569;
-    color: #fff;
-    padding: 7px 10px;
-    border-radius: 8px;
-    font-family: 'Sarabun', sans-serif;
-    font-size: 0.88rem;
-  }
-
-  .chat-input-row input:focus {
-    outline: none;
-    border-color: var(--board-yellow);
-  }
-
-  /* High-Visibility Player Pawns */
+  /* 3D Upright Pawns */
   .pawns-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 12;
+    z-index: 30;
+    transform-style: preserve-3d;
   }
-
   .pawn-token {
     position: absolute;
-    width: 28px;
-    height: 32px;
-    transform: translate(-50%, -55%);
-    transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 34px;
+    height: 40px;
+    transform-origin: 50% 92%;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -92%) rotateZ(45deg) rotateX(-52deg) scale(1.12);
+    transition: left 0.2s cubic-bezier(0.22, 1, 0.36, 1), top 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 4px 5px rgba(0,0,0,0.78));
+    filter: drop-shadow(0 6px 5px rgba(0,0,0,0.85));
   }
-
+  .board-container.flat-view .pawn-token {
+    transform: translate(-50%, -85%);
+  }
   .pawn-token.active-pawn {
-    z-index: 18;
-    animation: pawnBounce 0.85s infinite alternate ease-in-out;
+    z-index: 45;
+    animation: pawnBounce3D 0.8s infinite alternate ease-in-out;
+  }
+  .board-container.flat-view .pawn-token.active-pawn {
+    animation: pawnBounce2D 0.8s infinite alternate ease-in-out;
+  }
+  @keyframes pawnBounce3D {
+    0% { transform: translate(-50%, -92%) rotateZ(45deg) rotateX(-52deg) translateY(0px) scale(1.12); filter: drop-shadow(0 0 8px #fde047) drop-shadow(0 6px 5px rgba(0,0,0,0.85)); }
+    100% { transform: translate(-50%, -92%) rotateZ(45deg) rotateX(-52deg) translateY(-10px) scale(1.22); filter: drop-shadow(0 0 16px #fff) drop-shadow(0 12px 8px rgba(0,0,0,0.85)); }
+  }
+  @keyframes pawnBounce2D {
+    0% { transform: translate(-50%, -85%) translateY(0px) scale(1.0); }
+    100% { transform: translate(-50%, -85%) translateY(-8px) scale(1.1); }
   }
 
-  @keyframes pawnBounce {
-    0% { transform: translate(-50%, -55%) scale(1.08); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 4px 6px rgba(0,0,0,0.85)); }
-    100% { transform: translate(-50%, -78%) scale(1.22); filter: drop-shadow(0 0 12px #fde047) drop-shadow(0 8px 9px rgba(0,0,0,0.85)); }
-  }
-
-  /* Center Board Area (Classic Bright Yellow 90s Style) */
+  /* Center Board Area - Classic Deep Pond / Marble Arena with Center Roll Button */
   .board-center {
     grid-column: 2 / 11;
     grid-row: 2 / 11;
     background:
-      radial-gradient(circle at 50% 45%, #fff84d 0%, #ffe800 58%, #f2d000 100%);
+      radial-gradient(circle at 50% 50%, #3b5968 0%, #243844 55%, #16242d 100%);
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 14px;
-    padding: 18px;
     overflow: hidden;
-    box-shadow: inset 0 0 36px rgba(120, 88, 0, 0.22);
+    box-shadow:
+      inset 0 12px 28px rgba(0, 0, 0, 0.72),
+      inset 0 0 0 4px rgba(249, 239, 192, 0.25);
   }
 
   .board-center::before {
     content: "";
     position: absolute;
-    inset: 8px;
-    border: 2.5px solid rgba(44, 143, 115, 0.55);
-    border-radius: 10px;
+    inset: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
     pointer-events: none;
-    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45);
   }
 
-  .center-banknote {
+  .center-watermark {
     position: absolute;
-    width: 66px;
-    height: 30px;
-    border-radius: 4px;
-    border: 1.5px solid #1f2937;
-    box-shadow: 2px 3px 6px rgba(0,0,0,0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.92;
-  }
-  .bn-tl { top: 14px; left: 14px; transform: rotate(-28deg); background: linear-gradient(90deg, #e0f2fe 0%, #93c5fd 50%, #e0f2fe 100%); }
-  .bn-tr { top: 14px; right: 14px; transform: rotate(28deg); background: linear-gradient(90deg, #f3e8ff 0%, #d8b4fe 50%, #f3e8ff 100%); }
-  .bn-bl { bottom: 14px; left: 14px; transform: rotate(24deg); background: linear-gradient(90deg, #dcfce7 0%, #86efac 50%, #dcfce7 100%); }
-  .bn-br { bottom: 14px; right: 14px; transform: rotate(-24deg); background: linear-gradient(90deg, #fee2e2 0%, #fca5a5 50%, #fee2e2 100%); }
-  .center-banknote::after {
-    content: "฿";
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.75);
-    border: 1px solid #334155;
-    color: #1e293b;
-    font-size: 11px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .center-logo-wrap {
-    text-align: center;
-    transform: none;
-    margin: 0;
-    pointer-events: none;
-    z-index: 3;
-    background: rgba(255, 255, 255, 0.16);
-    padding: 8px 18px;
-    border-radius: 14px;
-  }
-
-  .center-logo-text {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: clamp(32px, 5.2vh, 58px);
+    font-size: clamp(24px, 4.4vmin, 46px);
     font-weight: 900;
-    color: #e11d48;
-    letter-spacing: 1.5px;
-    text-shadow:
-      -3px -3px 0 #111,
-       3px -3px 0 #111,
-      -3px  3px 0 #111,
-       3px  3px 0 #111,
-       0 -3px 0 #111,
-       0  3px 0 #111,
-      -3px 0 0 #111,
-       3px 0 0 #111,
-       5px 6px 0 #1e3a8a,
-       8px 10px 14px rgba(0,0,0,0.38);
-    line-height: 0.98;
+    color: rgba(255, 255, 255, 0.13);
+    letter-spacing: 2px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    transform: rotateZ(45deg) translateY(-68px);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .board-container.flat-view .center-watermark {
+    transform: translateY(-95px);
   }
 
-  .center-logo-sub {
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: clamp(18px, 2.5vh, 30px);
-    font-weight: 800;
-    color: #ef4444;
-    margin-top: 2px;
-    text-shadow:
-      -2px -2px 0 #fff,
-       2px -2px 0 #fff,
-      -2px  2px 0 #fff,
-       2px  2px 0 #fff,
-       3px 4px 0 #1d5b9e;
-  }
-
-  .center-logo-tagline {
-    font-family: 'Sarabun', sans-serif;
-    font-size: clamp(10px, 1.25vh, 14px);
-    font-weight: 800;
-    color: #1f2937;
-    margin-top: 4px;
-    letter-spacing: 0.4px;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.85);
-  }
-
-  .center-decks-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 10px;
-    z-index: 4;
-  }
-
-  .card-deck-box {
-    width: clamp(92px, 11vh, 132px);
-    height: clamp(62px, 7.5vh, 88px);
-    border-radius: 10px;
-    border: 2.5px solid #27272a;
+  /* Upright Center Interactive Hub - Always Flat & Facing Screen in Both 3D & 2D Views */
+  .center-interactive-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 65;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .mega-roll-wrap, .mega-roll-btn, .side-orb-btn {
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  .charge-ring-svg {
+    pointer-events: none;
+  }
+
+  .center-buttons-trio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* Side Orb Buttons (Manage / End Turn) */
+  .side-orb-btn {
+    width: clamp(54px, 7.2vmin, 72px);
+    height: clamp(54px, 7.2vmin, 72px);
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.65);
+    background: radial-gradient(circle at 35% 30%, #64748b 0%, #334155 65%, #0f172a 100%);
+    color: #f8fafc;
     font-family: 'Chakra Petch', sans-serif;
     font-weight: 800;
-    font-size: clamp(12px, 1.35vh, 16px);
-    box-shadow:
-      3px 3px 0 #cbd5e1,
-      6px 6px 0 rgba(0,0,0,0.24),
-      inset 0 1px 0 rgba(255,255,255,0.75);
+    font-size: clamp(10px, 1.3vmin, 13px);
+    line-height: 1.15;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #090d16, 0 12px 20px rgba(0,0,0,0.65), inset 0 2px 4px rgba(255,255,255,0.45);
+    transition: transform 0.12s ease, filter 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     padding: 4px;
   }
-
-  .deck-destiny {
-    background: linear-gradient(145deg, #fde68a 0%, #f5b935 100%);
-    color: #78350f;
-    border-color: #78350f;
-    transform: rotate(-11deg);
+  .side-orb-btn:hover:not(:disabled) {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+  }
+  .side-orb-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #090d16, 0 5px 10px rgba(0,0,0,0.65);
+  }
+  .side-orb-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .side-orb-btn.orb-blue {
+    background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #0284c7 65%, #0c4a6e 100%);
   }
 
-  .deck-chest {
-    background: linear-gradient(145deg, #f472b6 0%, #db2777 100%);
+  /* Iconic Big Center 'ทอย' Button with Hold-to-Shake Gauge */
+  .mega-roll-wrap {
+    position: relative;
+    width: clamp(92px, 12.5vmin, 126px);
+    height: clamp(92px, 12.5vmin, 126px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .charge-ring-svg {
+    position: absolute;
+    inset: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .charge-ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.18);
+    stroke-width: 7;
+  }
+
+  .charge-ring-fill {
+    fill: none;
+    stroke: #fde047;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dasharray: 339.29;
+    stroke-dashoffset: 339.29;
+    filter: drop-shadow(0 0 8px #facc15);
+    transition: stroke 0.15s ease;
+  }
+
+  .mega-roll-btn {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #fdf4ff;
+    background: radial-gradient(circle at 35% 28%, #f472b6 0%, #d946ef 48%, #86198f 95%);
     color: #ffffff;
-    border-color: #831843;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.45);
-    transform: rotate(10deg);
-  }
-
-  /* Clear Plastic Dice Box */
-  .dice-shaker-box {
-    width: clamp(124px, 14.5vh, 168px);
-    height: clamp(92px, 10.5vh, 122px);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.26) 100%);
-    border: 3px solid rgba(255, 255, 255, 0.92);
-    border-radius: 18px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-weight: 900;
+    font-size: clamp(22px, 3.2vmin, 34px);
+    text-shadow: 0 3px 0 #581c87, 0 5px 10px rgba(0,0,0,0.65);
+    cursor: pointer;
     box-shadow:
-      inset 0 0 18px rgba(255,255,255,0.9),
-      inset 0 -6px 12px rgba(148,163,184,0.25),
-      0 10px 22px rgba(0,0,0,0.28);
+      0 9px 0 #581c87,
+      0 16px 28px rgba(0, 0, 0, 0.78),
+      inset 0 4px 10px rgba(255, 255, 255, 0.65);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    line-height: 1;
+    transition: transform 0.1s ease, filter 0.15s ease;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .mega-roll-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  .mega-roll-btn.holding {
+    transform: translateY(5px) scale(0.96);
+    box-shadow:
+      0 3px 0 #581c87,
+      0 0 28px rgba(240, 171, 252, 0.9),
+      inset 0 4px 12px rgba(255, 255, 255, 0.8);
+    animation: btnHoldVibrate 0.11s infinite alternate;
+  }
+
+  @keyframes btnHoldVibrate {
+    0% { transform: translateY(5px) rotate(-2.5deg) scale(0.96); }
+    100% { transform: translateY(5px) rotate(2.5deg) scale(0.98); }
+  }
+
+  .mega-roll-btn:disabled {
+    background: radial-gradient(circle at 35% 28%, #94a3b8 0%, #475569 65%, #1e293b 100%);
+    border-color: #cbd5e1;
+    text-shadow: 0 2px 0 #0f172a;
+    box-shadow: 0 6px 0 #0f172a, 0 10px 18px rgba(0,0,0,0.6);
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .mega-roll-sub {
+    font-size: clamp(8.5px, 1.05vmin, 11px);
+    font-weight: 700;
+    margin-top: 3px;
+    color: #fef08a;
+    text-shadow: 0 1px 2px #000;
+  }
+
+  /* Clear Plastic Dice Box Floating Over Center */
+  .dice-shaker-box {
+    width: clamp(112px, 14vmin, 148px);
+    height: clamp(72px, 9vmin, 94px);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.34) 100%);
+    border: 2.5px solid rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 0 16px rgba(255,255,255,0.92),
+      0 10px 24px rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     position: relative;
     backdrop-filter: blur(4px);
   }
 
   .dice-shaker-box.shaking {
-    animation: shakeBox 0.42s ease-in-out;
+    animation: shakeBox 0.16s infinite ease-in-out;
   }
 
   @keyframes shakeBox {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    20% { transform: rotate(-9deg) scale(1.06); }
-    40% { transform: rotate(8deg) scale(1.06); }
-    60% { transform: rotate(-6deg) scale(1.03); }
-    80% { transform: rotate(5deg) scale(1.03); }
+    0%, 100% { transform: rotate(0deg) scale(1.04); }
+    25% { transform: rotate(-11deg) translateY(-3px) scale(1.08); }
+    50% { transform: rotate(9deg) translateY(2px) scale(1.08); }
+    75% { transform: rotate(-7deg) translateY(-2px) scale(1.06); }
   }
 
-  .dice-pair {
-    display: flex;
-    gap: 12px;
-  }
-
+  .dice-pair { display: flex; gap: 10px; }
   .die-cube {
-    width: clamp(34px, 4vh, 44px);
-    height: clamp(34px, 4vh, 44px);
+    width: clamp(28px, 3.8vmin, 38px);
+    height: clamp(28px, 3.8vmin, 38px);
     background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
     border: 2px solid #1e293b;
-    border-radius: 9px;
-    box-shadow: 2px 4px 0 #64748b, inset 0 1px 0 #fff;
+    border-radius: 8px;
+    box-shadow: 2px 3px 0 #64748b;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    padding: 4px;
+    padding: 3px;
     place-items: center;
   }
-
-  .pip {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #111;
-    box-shadow: inset 0 1px 1px rgba(255,255,255,0.35);
-  }
-  .pip.red { background: #dc2626; width: 7.5px; height: 7.5px; }
-
+  .pip { width: 5px; height: 5px; border-radius: 50%; background: #111; }
+  .pip.red { background: #dc2626; width: 6.5px; height: 6.5px; }
   .dice-sum-badge {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(15, 23, 42, 0.92);
     color: #fde047;
-    padding: 2px 11px;
+    padding: 1.5px 9px;
     border-radius: 99px;
-    border: 1px solid rgba(253, 224, 71, 0.45);
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    white-space: nowrap;
   }
 
-  /* Right Sidebar */
-  .sidebar {
-    flex: 1;
-    min-width: 320px;
-    max-width: 460px;
+  /* ==================== FLOATING CORNER HUD (GAME STYLE) ==================== */
+  .hud-players-corner {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 40;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-  }
-
-  .panel-box {
-    background: var(--panel-bg);
-    border: 1.5px solid var(--glass-border);
-    border-radius: 14px;
-    padding: 13px;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
-    backdrop-filter: blur(8px);
-  }
-
-  .panel-title {
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--board-yellow);
-    margin: 0 0 10px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-    padding-bottom: 7px;
-  }
-
-  /* Player Cards */
-  .players-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    max-width: 280px;
+    pointer-events: auto;
   }
 
   .player-card {
-    background: var(--panel-card);
-    border: 2px solid #475569;
-    border-radius: 11px;
-    padding: 9px 11px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.86) 100%);
+    border: 2px solid rgba(148, 163, 184, 0.45);
+    border-radius: 12px;
+    padding: 6px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.55);
     transition: all 0.2s ease;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
   }
-
   .player-card.active {
-    border-color: var(--board-yellow);
-    background: linear-gradient(90deg, rgba(255, 232, 26, 0.14) 0%, #334254 100%);
-    box-shadow: 0 0 16px rgba(255, 232, 26, 0.24);
+    border-color: #fde047;
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.26) 0%, rgba(15, 23, 42, 0.95) 100%);
+    box-shadow: 0 0 18px rgba(253, 224, 71, 0.45);
+    transform: translateX(4px);
   }
-
-  .player-card.bankrupt {
-    opacity: 0.45;
-    filter: grayscale(1);
-  }
-
-  .player-info-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
+  .player-card.bankrupt { opacity: 0.42; filter: grayscale(1); }
+  .player-info-left { display: flex; align-items: center; gap: 7px; }
   .player-num-badge {
-    width: 29px;
-    height: 29px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     color: #fff;
     font-family: 'Chakra Petch', sans-serif;
@@ -803,58 +731,90 @@
     align-items: center;
     justify-content: center;
     border: 2px solid #fff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
     flex-shrink: 0;
   }
-
   .player-money {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
+    font-size: 0.96rem;
+    font-weight: 800;
     color: #4ade80;
-    text-shadow: 0 0 10px rgba(74, 222, 128, 0.2);
+    white-space: nowrap;
   }
+  .player-meta { font-size: 0.72rem; color: #cbd5e1; max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .player-meta {
-    font-size: 0.78rem;
-    color: #cbd5e1;
-  }
-
-  /* Action Controls */
-  .action-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .action-buttons .btn-roll {
-    grid-column: span 2;
-    font-size: 1.1rem;
-    padding: 12px;
-    justify-content: center;
-  }
-
-  /* Event Log */
-  .event-log {
-    height: 185px;
-    overflow-y: auto;
-    background: rgba(11, 18, 30, 0.9);
-    border: 1px solid #334155;
-    border-radius: 10px;
-    padding: 8px;
-    font-size: 0.85rem;
+  /* Top-Right Turn & Status Pill */
+  .hud-top-right {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 40;
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    box-shadow: inset 0 2px 8px rgba(0,0,0,0.45);
+    align-items: flex-end;
+    gap: 6px;
   }
 
+  /* Bottom-Right Floating Chat & Event Log Drawer */
+  .hud-bottom-right {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    z-index: 40;
+    width: 290px;
+    max-width: 42vw;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hud-drawer-tabs {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+
+  .hud-drawer-box {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 8px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.65);
+  }
+
+  .hud-drawer-box.collapsed {
+    display: none;
+  }
+
+  .event-log {
+    height: 115px;
+    overflow-y: auto;
+    background: rgba(9, 14, 24, 0.85);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 6px;
+    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
   .log-item {
-    padding: 5px 8px;
-    border-radius: 6px;
-    background: rgba(255,255,255,0.045);
-    border-left: 2px solid rgba(253, 224, 71, 0.45);
-    line-height: 1.35;
+    padding: 4px 6px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.05);
+    border-left: 2px solid #fde047;
+    line-height: 1.3;
+  }
+
+  /* Bottom-Left Quick Deed Manage Button */
+  .hud-bottom-left {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    z-index: 40;
+    display: flex;
+    gap: 8px;
   }
 
   /* Modals */
@@ -869,11 +829,7 @@
     z-index: 100;
     padding: 16px;
   }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
+  .modal-backdrop.open { display: flex; }
   .modal-box {
     background: linear-gradient(180deg, #243244 0%, #17202c 100%);
     border: 3px solid var(--board-yellow);
@@ -886,7 +842,6 @@
     box-shadow: 0 24px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.14);
     color: #fff;
   }
-
   .modal-header {
     font-family: 'Chakra Petch', sans-serif;
     font-size: 1.3rem;
@@ -896,6 +851,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  @media (max-width: 760px) {
+    .board-container {
+      width: min(82vmin, 520px);
+      height: min(82vmin, 520px);
+      transform: rotateX(50deg) rotateZ(-45deg) scale(0.92);
+    }
+    .hud-players-corner { max-width: 210px; top: 6px; left: 6px; }
+    .player-card { padding: 4px 7px; }
+    .player-meta { display: none; }
+    .hud-bottom-right { width: 220px; bottom: 6px; right: 6px; }
+    .hud-bottom-left { bottom: 6px; left: 6px; }
   }
 
   /* Setup Screen */
@@ -1083,267 +1051,6 @@
     font-weight: 700;
   }
 
-  /* Mobile Landscape: Desktop-like side-by-side layout */
-  @media (orientation: landscape) and (max-height: 620px) {
-    body {
-      height: 100dvh;
-      min-height: 100dvh;
-      overflow: hidden;
-    }
-    .top-bar {
-      padding: 4px calc(10px + env(safe-area-inset-right)) 4px calc(10px + env(safe-area-inset-left));
-      gap: 6px;
-      border-bottom-width: 2px;
-    }
-    .brand-badge {
-      font-size: 0.95rem;
-      padding: 2px 8px;
-    }
-    .top-bar .brand-title span:last-child,
-    #sound-btn,
-    #bgm-btn,
-    .top-controls .btn-blue {
-      display: none;
-    }
-    .top-controls .btn {
-      padding: 4px 8px;
-      font-size: 0.78rem;
-    }
-    .main-layout {
-      flex-direction: row;
-      align-items: stretch;
-      justify-content: center;
-      height: calc(100dvh - 40px);
-      padding: 6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));
-      gap: 8px;
-    }
-    .board-container {
-      width: auto;
-      height: 100%;
-      max-width: 65vw;
-      padding: 5px;
-      border-width: 3px;
-      border-radius: 10px;
-    }
-    .board-center {
-      gap: 4px;
-      padding: 6px;
-    }
-    .center-logo-wrap {
-      padding: 3px 10px;
-    }
-    .center-logo-text {
-      font-size: clamp(16px, 5.5dvh, 30px);
-      text-shadow:
-        -1.5px -1.5px 0 #111,
-         1.5px -1.5px 0 #111,
-        -1.5px  1.5px 0 #111,
-         1.5px  1.5px 0 #111,
-         2px 3px 0 #1e3a8a;
-    }
-    .center-logo-sub {
-      font-size: clamp(11px, 3.2dvh, 18px);
-    }
-    .center-logo-tagline {
-      display: none;
-    }
-    .center-banknote {
-      width: 38px;
-      height: 18px;
-    }
-    .center-banknote::after {
-      width: 12px;
-      height: 12px;
-      font-size: 8px;
-    }
-    .card-deck-box {
-      width: clamp(54px, 13dvh, 80px);
-      height: clamp(36px, 9dvh, 54px);
-      font-size: 9.5px;
-      padding: 2px;
-      border-width: 1.5px;
-    }
-    .card-deck-box div:last-child {
-      display: none;
-    }
-    .dice-shaker-box {
-      width: clamp(74px, 17dvh, 108px);
-      height: clamp(52px, 13dvh, 74px);
-      gap: 3px;
-      border-radius: 10px;
-      border-width: 2px;
-    }
-    .die-cube {
-      width: clamp(20px, 5.2dvh, 30px);
-      height: clamp(20px, 5.2dvh, 30px);
-      padding: 2.5px;
-      border-radius: 6px;
-    }
-    .pip {
-      width: 4px;
-      height: 4px;
-    }
-    .pip.red {
-      width: 5px;
-      height: 5px;
-    }
-    .dice-sum-badge {
-      font-size: 9.5px;
-      padding: 1px 7px;
-    }
-    #turn-banner {
-      font-size: 0.72rem !important;
-      padding: 3px 9px !important;
-    }
-    .tile-header {
-      min-height: 14px;
-      font-size: 7px;
-      padding: 0 2px;
-    }
-    .tile-num-big {
-      font-size: 9.5px;
-    }
-    .tile-name-sub {
-      font-size: 6px;
-    }
-    .tile-price {
-      font-size: 7px;
-      padding: 0.5px 1px;
-    }
-    .owner-bar {
-      bottom: 10px;
-      height: 5px;
-    }
-    .buildings-row {
-      top: 13px;
-    }
-    .pawn-token {
-      width: 20px;
-      height: 24px;
-    }
-    .sidebar {
-      flex: 1;
-      min-width: 220px;
-      max-width: 360px;
-      height: 100%;
-      overflow-y: auto;
-      gap: 6px;
-      padding-right: 2px;
-    }
-    .panel-box {
-      padding: 7px 9px;
-      border-radius: 10px;
-    }
-    .panel-title {
-      font-size: 0.85rem;
-      margin-bottom: 5px;
-      padding-bottom: 4px;
-    }
-    .players-list {
-      gap: 4px;
-    }
-    .player-card {
-      padding: 5px 8px;
-      border-radius: 8px;
-    }
-    .player-num-badge {
-      width: 22px;
-      height: 22px;
-      font-size: 0.82rem !important;
-    }
-    .player-money {
-      font-size: 0.88rem;
-    }
-    .player-meta {
-      font-size: 0.68rem;
-    }
-    .action-buttons {
-      gap: 5px;
-    }
-    .action-buttons .btn {
-      padding: 6px 8px;
-      font-size: 0.8rem;
-    }
-    .action-buttons .btn-roll {
-      padding: 7px;
-      font-size: 0.92rem;
-    }
-    .chat-messages,
-    .event-log {
-      height: 76px;
-      font-size: 0.76rem;
-      padding: 5px;
-    }
-    .chat-input-row input {
-      padding: 4px 8px;
-      font-size: 0.78rem;
-    }
-  }
-
-  /* Portrait Mobile */
-  @media (orientation: portrait) and (max-width: 980px) {
-    .main-layout {
-      flex-direction: column;
-      align-items: center;
-    }
-    .board-container {
-      width: 96vw;
-      height: 96vw;
-      min-width: 300px;
-      min-height: 300px;
-    }
-    .sidebar {
-      width: 96vw;
-      max-width: none;
-    }
-  }
-
-  /* ปรับโหมดแนวนอนให้เห็นปุ่มทอยลูกเต๋าและจบตาเดินตลอดเวลา */
-  @media (orientation: landscape) and (max-height: 620px) {
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      gap: 6px;
-    }
-
-    /* ดันกล่อง "แผงควบคุมการเล่น" (กล่องที่ 2) ขึ้นมาอยู่บนสุดและปักหมุดไว้ */
-    .sidebar > .panel-box:nth-child(2) {
-      order: -1;
-      position: sticky;
-      top: 0;
-      z-index: 25;
-      background: rgba(15, 23, 42, 0.97);
-      border-color: var(--board-yellow);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
-    }
-
-    /* จัดปุ่ม ทอยลูกเต๋า / จัดการโฉนด / จบตาเดิน ให้อยู่บรรทัดเดียวประหยัดพื้นที่แนวตั้ง */
-    .sidebar > .panel-box:nth-child(2) .action-buttons {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 5px;
-    }
-
-    .sidebar > .panel-box:nth-child(2) .action-buttons .btn-roll {
-      grid-column: span 1;
-      padding: 6px 8px;
-      font-size: 0.85rem;
-    }
-
-    .sidebar > .panel-box:nth-child(2) .action-buttons .btn {
-      padding: 6px 6px;
-      font-size: 0.76rem;
-      justify-content: center;
-      text-align: center;
-    }
-
-    /* ย่อรายการผู้เล่นให้กระชับขึ้น */
-    .player-card {
-      padding: 4px 8px;
-    }
-  }
 </style>
 </head>
 <body>
@@ -1358,6 +1065,7 @@
   <div class="top-controls">
     <span id="online-status-pill" style="display:none; background:#0f172a; border:1px solid #38bdf8; color:#38bdf8; padding:4px 10px; border-radius:99px; font-size:0.82rem; font-weight:700;"></span>
     <button class="btn btn-dark" onclick="openRulesModal()">📜 กติกาการเล่น</button>
+    <button class="btn btn-dark" id="view-btn" onclick="toggleBoardView()">📐 มุมมอง: 3D เอียง</button>
     <button class="btn btn-dark" id="snow-btn" onclick="toggleSnow()">❄️ หิมะ: เปิด</button>
     <button class="btn btn-dark" id="fullscreen-btn" onclick="enterLandscapeFullscreen()">⛶ เต็มจอแนวนอน</button>
     <button class="btn btn-dark" id="bgm-btn" onclick="toggleBGM()">🎵 เพลง: เปิด</button>
@@ -1368,87 +1076,89 @@
 </header>
 
 <main class="main-layout">
-  <!-- 40-Space Square Board -->
-  <div class="board-container" id="board-container">
-    <div class="board-grid" id="board-grid">
-      <div class="board-center">
-        <div class="center-banknote bn-tl"></div>
-        <div class="center-banknote bn-tr"></div>
-        <div class="center-banknote bn-bl"></div>
-        <div class="center-banknote bn-br"></div>
+  <!-- Floating Top-Left Players HUD -->
+  <div class="hud-players-corner" id="players-list"></div>
 
-        <div class="center-logo-wrap">
-          <div class="center-logo-text">ซุปเปอร์เศรษฐี</div>
-          <div class="center-logo-sub">✦ ยุค 90 ✦</div>
-          <div class="center-logo-tagline">เกมเศรษฐีคลาสสิกของคนไทย</div>
-        </div>
-
-        <div class="center-decks-row">
-          <div class="card-deck-box deck-destiny">
-            <div>🏛️ ประตูดวง</div>
-            <div style="font-size:10px; font-weight:600; margin-top:2px;">เปิดบัตร &amp; สอดล่าง</div>
-          </div>
-
-          <div class="dice-shaker-box" id="dice-shaker">
-            <div class="dice-pair">
-              <div class="die-cube" id="die-1"></div>
-              <div class="die-cube" id="die-2"></div>
-            </div>
-            <div class="dice-sum-badge" id="dice-sum-text">พร้อมทอยเต๋า</div>
-          </div>
-
-          <div class="card-deck-box deck-chest">
-            <div>💰 หีบสมบัติ</div>
-            <div style="font-size:10px; font-weight:600; margin-top:2px;">เปิดบัตร &amp; สอดล่าง</div>
-          </div>
-        </div>
-
-        <div id="turn-banner" style="background:rgba(15,23,42,0.88); color:#fde047; padding:6px 14px; border-radius:99px; font-family:'Chakra Petch',sans-serif; font-size:0.9rem; font-weight:700; border:1.5px solid #fff; text-align:center;">
-          กด "เริ่มเกมใหม่" เพื่อตั้งค่าผู้เล่น
-        </div>
-      </div>
+  <!-- Floating Top-Right Turn & Phase Banner -->
+  <div class="hud-top-right">
+    <span id="phase-badge" style="font-size:0.8rem; background:rgba(15,23,42,0.92); border:1px solid #38bdf8; padding:4px 10px; border-radius:99px; color:#38bdf8; font-weight:700;">รอเริ่มเกม</span>
+    <div id="turn-banner" style="background:rgba(15,23,42,0.92); color:#fde047; padding:6px 14px; border-radius:99px; font-family:'Chakra Petch',sans-serif; font-size:0.88rem; font-weight:700; border:1.5px solid #fde047; text-align:right; box-shadow:0 4px 14px rgba(0,0,0,0.6);">
+      กด "เริ่มเกมใหม่" เพื่อตั้งค่าผู้เล่น
     </div>
-    <div class="pawns-layer" id="pawns-layer"></div>
   </div>
 
-  <!-- Control Sidebar -->
-  <aside class="sidebar">
-    <div class="panel-box">
-      <h2 class="panel-title">
-        <span>👥 ผู้เล่น &amp; สถานะการเงิน</span>
-        <span style="font-size:0.8rem; color:#94a3b8;">ตั้งต้น 15,000 บ. + 3 โฉนด</span>
-      </h2>
-      <div class="players-list" id="players-list"></div>
+  <!-- 3D Isometric Board Stage -->
+  <div class="stage-viewport">
+    <div class="board-container" id="board-container">
+      <div class="board-grid" id="board-grid">
+        <div class="board-center">
+          <div class="center-watermark">ซุปเปอร์เศรษฐี 90s</div>
+        </div>
+      </div>
+      <div class="pawns-layer" id="pawns-layer"></div>
     </div>
 
-    <div class="panel-box">
-      <h2 class="panel-title">
-        <span>🎲 แผงควบคุมการเล่น</span>
-        <span id="phase-badge" style="font-size:0.78rem; background:#334155; padding:2px 8px; border-radius:6px; color:#38bdf8;">รอเริ่มเกม</span>
-      </h2>
-      <div class="action-buttons" id="action-buttons">
-        <button class="btn btn-green btn-roll" id="btn-roll" onclick="handleRollClick()" disabled>🎲 ทอยลูกเต๋า</button>
-        <button class="btn btn-yellow" id="btn-manage" onclick="openManageModal()" disabled>🏠 จัดการโฉนด / สร้างบ้าน</button>
-        <button class="btn btn-blue" id="btn-end-turn" onclick="handleEndTurn()" disabled>⏭️ จบตาเดิน</button>
+    <div class="center-interactive-hub">
+      <!-- Dice Box Floating Above Center Button -->
+      <div class="dice-shaker-box" id="dice-shaker">
+        <div class="dice-pair">
+          <div class="die-cube" id="die-1"></div>
+          <div class="die-cube" id="die-2"></div>
+        </div>
+        <div class="dice-sum-badge" id="dice-sum-text">กดค้างเพื่อเขย่า</div>
+      </div>
+
+      <!-- Center Trio: Manage Orb | Big 'ทอย' Hold Button | End Turn Orb -->
+      <div class="center-buttons-trio">
+        <button class="side-orb-btn" id="btn-manage" onclick="openManageModal()" disabled title="จัดการโฉนด / สร้างบ้าน">
+          🏠<br>โฉนด
+        </button>
+
+        <div class="mega-roll-wrap">
+          <svg class="charge-ring-svg" viewBox="0 0 120 120">
+            <circle class="charge-ring-bg" cx="60" cy="60" r="54"></circle>
+            <circle class="charge-ring-fill" id="charge-ring-fill" cx="60" cy="60" r="54"></circle>
+          </svg>
+          <button class="mega-roll-btn" id="btn-roll" disabled>
+            <span id="roll-btn-label">ทอย</span>
+            <span class="mega-roll-sub" id="roll-btn-sub">กดค้างเขย่า</span>
+          </button>
+        </div>
+
+        <button class="side-orb-btn orb-blue" id="btn-end-turn" onclick="handleEndTurn()" disabled title="จบตาเดิน">
+          ⏭️<br>จบตา
+        </button>
       </div>
     </div>
+  </div>
 
-    <div class="panel-box">
-      <h2 class="panel-title"><span>💬 แชทภายในเกม</span></h2>
-      <div class="chat-messages" id="chat-messages">
+  <!-- Bottom-Left Quick Actions -->
+  <div class="hud-bottom-left">
+    <button class="btn btn-yellow" style="padding:7px 12px; font-size:0.84rem;" onclick="openManageModal()">🏠 จัดการโฉนด / สร้างบ้าน</button>
+  </div>
+
+  <!-- Bottom-Right Collapsible Log & Chat Drawer -->
+  <div class="hud-bottom-right">
+    <div class="hud-drawer-tabs">
+      <button class="btn btn-dark" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleHudDrawer('log')">📋 บันทึก</button>
+      <button class="btn btn-dark" style="padding:5px 10px; font-size:0.78rem;" onclick="toggleHudDrawer('chat')">💬 แชท</button>
+      <button class="btn btn-dark" style="padding:5px 9px; font-size:0.78rem;" onclick="toggleHudDrawer('hide')">▼ ซ่อน</button>
+    </div>
+
+    <div class="hud-drawer-box" id="drawer-log">
+      <div class="event-log" id="event-log"></div>
+    </div>
+
+    <div class="hud-drawer-box collapsed" id="drawer-chat">
+      <div class="chat-messages" id="chat-messages" style="height:95px; margin-bottom:6px; font-size:0.8rem;">
         <div class="chat-msg-item" style="color:#94a3b8;">พิมพ์ข้อความเพื่อพูดคุยกับผู้เล่นในเกมได้เลยครับ!</div>
       </div>
       <div class="chat-input-row">
         <input type="text" id="chat-input" placeholder="พิมพ์ข้อความแชท..." maxlength="120" onkeydown="if(event.key==='Enter') sendChatMessage();">
-        <button class="btn btn-yellow" style="padding:6px 12px;" onclick="sendChatMessage()">ส่ง</button>
+        <button class="btn btn-yellow" style="padding:5px 10px; font-size:0.8rem;" onclick="sendChatMessage()">ส่ง</button>
       </div>
     </div>
-
-    <div class="panel-box">
-      <h2 class="panel-title"><span>📋 บันทึกเหตุการณ์บนกระดาน</span></h2>
-      <div class="event-log" id="event-log"></div>
-    </div>
-  </aside>
+  </div>
 </main>
 
 <!-- Setup Modal -->
@@ -2431,11 +2141,13 @@ function updateBoardVisuals() {
 function renderPawns() {
   const layer = document.getElementById('pawns-layer');
   const container = document.getElementById('board-container');
-  if (!layer || !container) return;
+  const grid = document.getElementById('board-grid');
+  if (!layer || !container || !grid) return;
   layer.innerHTML = '';
 
-  const cRect = container.getBoundingClientRect();
-  if (cRect.width === 0) return;
+  const boardW = container.clientWidth;
+  const boardH = container.clientHeight;
+  if (boardW === 0) return;
 
   const posGroups = {};
   state.players.forEach((p, idx) => {
@@ -2446,18 +2158,28 @@ function renderPawns() {
 
   const offsets = [
     [0, 0],
-    [-11, -9],
-    [11, -9],
-    [-11, 10],
-    [11, 10]
+    [-8, -6],
+    [8, -6],
+    [-8, 6],
+    [8, 6]
   ];
 
   Object.keys(posGroups).forEach(posKey => {
-    const tile = document.getElementById(`tile-${posKey}`);
-    if (!tile) return;
-    const tRect = tile.getBoundingClientRect();
-    const centerX = (tRect.left - cRect.left) + tRect.width / 2;
-    const centerY = (tRect.top - cRect.top) + tRect.height / 2;
+    const idx = Number(posKey);
+    const coords = getGridCoords(idx);
+    const tileEl = document.getElementById(`tile-${idx}`);
+
+    let centerX, centerY;
+    if (tileEl && tileEl.offsetWidth > 0) {
+      centerX = grid.offsetLeft + tileEl.offsetLeft + (tileEl.offsetWidth / 2);
+      centerY = grid.offsetTop + tileEl.offsetTop + (tileEl.offsetHeight / 2);
+    } else {
+      const pad = 14;
+      const cellW = (boardW - pad * 2) / 11;
+      const cellH = (boardH - pad * 2) / 11;
+      centerX = pad + (coords.col - 0.5) * cellW;
+      centerY = pad + (coords.row - 0.5) * cellH;
+    }
 
     const group = posGroups[posKey];
     group.forEach((item, gIdx) => {
@@ -2466,11 +2188,38 @@ function renderPawns() {
       pawn.className = 'pawn-token' + (item.idx === state.currentTurn && state.phase === 'playing' ? ' active-pawn' : '');
       pawn.style.left = `${centerX + ox}px`;
       pawn.style.top = `${centerY + oy}px`;
+      pawn.style.zIndex = String(30 + coords.row + (11 - coords.col) + (item.idx === state.currentTurn ? 20 : 0));
       pawn.innerHTML = getPawnSVG(item.p.color, item.idx + 1, item.p.icon || PLAYER_ICONS[item.idx % PLAYER_ICONS.length]);
       pawn.title = `${item.p.name} (${item.p.money.toLocaleString()} บาท)`;
       layer.appendChild(pawn);
     });
   });
+}
+
+let is3DView = true;
+function toggleBoardView() {
+  is3DView = !is3DView;
+  const bc = document.getElementById('board-container');
+  const btn = document.getElementById('view-btn');
+  if (bc) bc.classList.toggle('flat-view', !is3DView);
+  if (btn) btn.textContent = is3DView ? '📐 มุมมอง: 3D เอียง' : '📐 มุมมอง: 2D บน';
+  setTimeout(renderPawns, 60);
+}
+
+function toggleHudDrawer(mode) {
+  const logBox = document.getElementById('drawer-log');
+  const chatBox = document.getElementById('drawer-chat');
+  if (!logBox || !chatBox) return;
+  if (mode === 'hide') {
+    logBox.classList.add('collapsed');
+    chatBox.classList.add('collapsed');
+  } else if (mode === 'log') {
+    chatBox.classList.add('collapsed');
+    logBox.classList.toggle('collapsed');
+  } else if (mode === 'chat') {
+    logBox.classList.add('collapsed');
+    chatBox.classList.toggle('collapsed');
+  }
 }
 
 window.addEventListener('resize', () => {
@@ -3731,26 +3480,34 @@ function renderSidebar() {
 
   const myTurn = isMyTurnOnline();
 
+  const rollLabel = document.getElementById('roll-btn-label');
+  const rollSub = document.getElementById('roll-btn-sub');
+
   if (state.phase === 'rolloff') {
     phaseBadge.textContent = 'ทอยเต๋าหาคนเริ่มก่อน';
-    banner.innerHTML = `🎲 รอบหาคนเริ่มก่อน: ตาของ <span style="color:#fff;">${curPlayer.name}</span> ทอยลูกเต๋า`;
+    banner.innerHTML = `🎲 หาคนเริ่มก่อน: ตา <span style="color:#fff;">${curPlayer.name}</span>`;
     btnRoll.disabled = !myTurn;
-    btnRoll.textContent = '🎲 ทอยเต๋าหาคนเริ่มก่อน';
+    if (rollLabel) rollLabel.textContent = 'ทอย';
+    if (rollSub) rollSub.textContent = 'หาคนเริ่ม';
     btnManage.disabled = true;
     btnEnd.disabled = true;
   } else if (state.phase === 'playing') {
     phaseBadge.textContent = `ตาของ ${curPlayer.name}`;
-    banner.innerHTML = `🎯 ตาเดินของ: <span style="color:#fff;">${curPlayer.name}</span> (${curPlayer.money.toLocaleString()} บ.)`;
+    banner.innerHTML = `🎯 ตาของ: <span style="color:#fff;">${curPlayer.name}</span> (${curPlayer.money.toLocaleString()} บ.)`;
     const canRoll = myTurn && (!state.hasRolledThisTurn || state.canRollAgain);
     btnRoll.disabled = !canRoll;
-    btnRoll.textContent = state.canRollAgain ? '🎲 ทอยเบิ้ลได้เดินต่อ!' : '🎲 ทอยลูกเต๋า';
-    btnManage.disabled = false; btnManage.textContent = myTurn ? '🏠 จัดการโฉนด / สร้างบ้าน' : '👀 ดูโฉนดเจ้าของตา';
+    if (rollLabel) rollLabel.textContent = state.canRollAgain ? 'เบิ้ล!' : 'ทอย';
+    if (rollSub) rollSub.textContent = canRoll ? 'กดค้างเขย่า' : 'รอตาถัดไป';
+    btnManage.disabled = false;
+    btnManage.innerHTML = myTurn ? '🏠<br>โฉนด' : '👀<br>ดูโฉนด';
     btnEnd.disabled = !(myTurn && state.hasRolledThisTurn && !state.canRollAgain);
   } else {
     const winner = state.players.find(p => !p.bankrupt);
     phaseBadge.textContent = 'จบเกมแล้ว';
     banner.innerHTML = winner ? `👑 ผู้ชนะ: <span style="color:#fff;">${winner.name}</span>` : '👑 จบเกมแล้ว';
     btnRoll.disabled = true;
+    if (rollLabel) rollLabel.textContent = 'จบเกม';
+    if (rollSub) rollSub.textContent = '';
     btnManage.disabled = true;
     btnEnd.disabled = true;
   }
@@ -4193,7 +3950,105 @@ function renderChat() {
 }
 
 // ==================== INIT ON LOAD ====================
+
+// ==================== HOLD-TO-SHAKE DICE CONTROLLER ====================
+let isHoldingRoll = false;
+let holdStartTime = 0;
+let holdShakeInterval = null;
+let holdRafId = null;
+const HOLD_FULL_MS = 1400; // เวลาเขย่าเต็มเกจ 1.4 วินาที
+const HOLD_MIN_DELAY_MS = 420; // หน่วงขั้นต่ำตอนกดแตะครั้งเดียวให้รู้สึกเหมือนเขย่าเต๋า
+
+function setupHoldRollButton() {
+  const btn = document.getElementById('btn-roll');
+  if (!btn) return;
+
+  const startHold = (e) => {
+    if (btn.disabled || isHoldingRoll) return;
+    if (e.type === 'mousedown' && e.button !== 0) return;
+    e.preventDefault();
+    initAudio();
+
+    isHoldingRoll = true;
+    holdStartTime = performance.now();
+    btn.classList.add('holding');
+
+    const shaker = document.getElementById('dice-shaker');
+    const subText = document.getElementById('roll-btn-sub');
+    if (shaker) shaker.classList.add('shaking');
+    if (subText) subText.textContent = 'กำลังเขย่า...';
+
+    SFX.dice();
+    renderDice([Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1], true);
+
+    holdShakeInterval = setInterval(() => {
+      if (!isHoldingRoll) return;
+      renderDice([Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1], true);
+      SFX.playTone(240 + Math.random() * 240, 'triangle', 0.055, 0);
+    }, 95);
+
+    const updateChargeRing = (now) => {
+      if (!isHoldingRoll) return;
+      const elapsed = now - holdStartTime;
+      const ratio = Math.min(1, elapsed / HOLD_FULL_MS);
+      const ring = document.getElementById('charge-ring-fill');
+      if (ring) {
+        const circumference = 339.29;
+        ring.style.strokeDashoffset = String(circumference * (1 - ratio));
+        ring.style.stroke = ratio > 0.75 ? '#4ade80' : '#fde047';
+      }
+      if (subText) {
+        const pct = Math.round(ratio * 100);
+        subText.textContent = ratio >= 1 ? 'ปล่อยเลย! 100%' : `เขย่าเต๋า ${pct}%`;
+      }
+      holdRafId = requestAnimationFrame(updateChargeRing);
+    };
+    holdRafId = requestAnimationFrame(updateChargeRing);
+  };
+
+  const releaseHold = () => {
+    if (!isHoldingRoll) return;
+    const elapsed = performance.now() - holdStartTime;
+    const remainingMinDelay = Math.max(0, HOLD_MIN_DELAY_MS - elapsed);
+
+    isHoldingRoll = false;
+    btn.classList.remove('holding');
+
+    if (holdShakeInterval) {
+      clearInterval(holdShakeInterval);
+      holdShakeInterval = null;
+    }
+    if (holdRafId) {
+      cancelAnimationFrame(holdRafId);
+      holdRafId = null;
+    }
+
+    const ring = document.getElementById('charge-ring-fill');
+    if (ring) ring.style.strokeDashoffset = '339.29';
+
+    if (remainingMinDelay > 0) {
+      btn.disabled = true;
+      setTimeout(() => {
+        const shaker = document.getElementById('dice-shaker');
+        if (shaker) shaker.classList.remove('shaking');
+        handleRollClick();
+      }, remainingMinDelay);
+    } else {
+      const shaker = document.getElementById('dice-shaker');
+      if (shaker) shaker.classList.remove('shaking');
+      handleRollClick();
+    }
+  };
+
+  btn.addEventListener('mousedown', startHold);
+  btn.addEventListener('touchstart', startHold, { passive: false });
+  window.addEventListener('mouseup', releaseHold);
+  window.addEventListener('touchend', releaseHold);
+  window.addEventListener('touchcancel', releaseHold);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
+  setupHoldRollButton();
   document.addEventListener('pointerdown', () => initAudio(), { once: true });
   initChristmasSnow();
   buildBoard();
