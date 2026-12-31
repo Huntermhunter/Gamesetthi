@@ -202,6 +202,8 @@
   }
 
   .board-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(11, 1fr);
     grid-template-rows: repeat(11, 1fr);
@@ -213,6 +215,12 @@
     border-radius: 10px;
     overflow: visible;
     transform-style: preserve-3d;
+  }
+  .board-container.flat-view .board-grid,
+  .board-container.flat-view .tile,
+  .board-container.flat-view .buildings-layer,
+  .board-container.flat-view .pawns-layer {
+    transform-style: flat;
   }
 
   /* Individual Tile */
@@ -229,6 +237,78 @@
     cursor: pointer;
     transform-style: preserve-3d;
     transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  }
+
+
+  .tile.target-preview {
+    z-index: 5;
+    box-shadow:
+      inset 0 0 0 2.5px #ffffff,
+      inset 0 0 18px var(--target-color, #fde047),
+      0 0 16px #ffffff,
+      0 0 28px var(--target-color, #fde047),
+      0 0 42px var(--target-color, #facc15);
+    outline: 2.5px solid #ffffff;
+    outline-offset: -2px;
+    animation: targetTileGlow3D 0.65s infinite alternate ease-in-out;
+  }
+  .board-container.flat-view .tile.target-preview {
+    z-index: 5;
+    animation: targetTileGlow2D 0.65s infinite alternate ease-in-out;
+  }
+  .tile.target-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 22%, rgba(255,255,255,0.95) 0 2px, transparent 3px),
+      radial-gradient(circle at 82% 28%, rgba(254,240,138,0.95) 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 26% 78%, rgba(254,240,138,0.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 76% 74%, rgba(255,255,255,0.95) 0 2.5px, transparent 3.5px),
+      linear-gradient(125deg, transparent 20%, rgba(255,255,255,0.55) 50%, transparent 80%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 200% 200%;
+    animation: targetSparkleTwinkle 0.9s infinite alternate ease-in-out;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .tile.target-preview::after {
+    content: "✦";
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 12px;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 0 6px #fff, 0 0 12px var(--target-color, #fde047), 0 1px 2px rgba(0,0,0,0.85);
+    animation: sparkleStarPulse 0.55s infinite alternate ease-in-out;
+    z-index: 7;
+    pointer-events: none;
+  }
+  @keyframes targetTileGlow3D {
+    0% {
+      filter: brightness(1.08) drop-shadow(0 0 6px var(--target-color, #fde047));
+      transform: translateZ(2px);
+    }
+    100% {
+      filter: brightness(1.28) drop-shadow(0 0 16px #ffffff);
+      transform: translateZ(6px);
+    }
+  }
+  @keyframes targetTileGlow2D {
+    0% {
+      filter: brightness(1.08) drop-shadow(0 0 6px var(--target-color, #fde047));
+    }
+    100% {
+      filter: brightness(1.28) drop-shadow(0 0 16px #ffffff);
+    }
+  }
+  @keyframes targetSparkleTwinkle {
+    0% { opacity: 0.45; background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 50%; }
+    100% { opacity: 1; background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 100% 50%; }
+  }
+  @keyframes sparkleStarPulse {
+    0% { transform: scale(0.75) rotate(0deg); opacity: 0.65; }
+    100% { transform: scale(1.25) rotate(25deg); opacity: 1; }
   }
 
   .tile:hover {
@@ -422,7 +502,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 30;
+    z-index: 40;
     transform-style: preserve-3d;
   }
   .pawn-token {
@@ -439,10 +519,13 @@
     filter: drop-shadow(0 3px 3px rgba(0,0,0,0.75));
   }
   .board-container.flat-view .pawn-token {
-    transform: translate(-50%, -85%);
+    transform: translate(-50%, -62%);
+  }
+  .pawn-token {
+    z-index: 36;
   }
   .pawn-token.active-pawn {
-    z-index: 45;
+    z-index: 55;
     animation: pawnBounce3D 0.8s infinite alternate ease-in-out;
   }
   .board-container.flat-view .pawn-token.active-pawn {
@@ -453,8 +536,8 @@
     100% { transform: translate(-50%, -72%) translateZ(10px) rotateZ(45deg) rotateX(-52deg) translateY(-5px) scale(1.13); filter: drop-shadow(0 0 12px #fff) drop-shadow(0 6px 4px rgba(0,0,0,0.72)); }
   }
   @keyframes pawnBounce2D {
-    0% { transform: translate(-50%, -85%) translateY(0px) scale(1.0); }
-    100% { transform: translate(-50%, -85%) translateY(-8px) scale(1.1); }
+    0% { transform: translate(-50%, -62%) translateY(0px) scale(1.0); filter: drop-shadow(0 0 6px #fde047) drop-shadow(0 2px 3px rgba(0,0,0,0.7)); }
+    100% { transform: translate(-50%, -62%) translateY(-6px) scale(1.08); filter: drop-shadow(0 0 12px #ffffff) drop-shadow(0 5px 4px rgba(0,0,0,0.65)); }
   }
 
   /* Center Board Area - Classic Deep Pond / Marble Arena with Center Roll Button */
@@ -1679,6 +1762,7 @@ let state = {
   canRollAgain: false,
   builtThisTurn: false,
   landedOwnPropId: null,
+  targetTileId: null,
   properties: {}, // spaceId -> { owner: playerIndex, houses: 0..5 }
   rolloffCandidates: [],
   rolloffScores: {},
@@ -2202,8 +2286,16 @@ function buildBoard() {
 function updateBoardVisuals() {
   BOARD_SPACES.forEach((space, idx) => {
     const tileEl = document.getElementById(`tile-${idx}`);
+    if (!tileEl) return;
+    const isTarget = state.targetTileId === idx;
+    tileEl.classList.toggle('target-preview', isTarget);
+    if (isTarget && state.players[state.currentTurn]) {
+      tileEl.style.setProperty('--target-color', state.players[state.currentTurn].color || '#fde047');
+    } else {
+      tileEl.style.removeProperty('--target-color');
+    }
     const ownerBar = document.getElementById(`owner-bar-${idx}`);
-    if (!ownerBar || !tileEl) return;
+    if (!ownerBar) return;
 
     const prop = state.properties[idx];
     if (prop && prop.owner !== null && prop.owner !== undefined && state.players[prop.owner]) {
@@ -2515,6 +2607,7 @@ function initializeMatch(players, mode) {
   state.canRollAgain = false;
   state.builtThisTurn = false;
   state.landedOwnPropId = null;
+  state.targetTileId = null;
   state.activeModal = null;
 
   const buyableIds = BOARD_SPACES.filter(s => s.type === 'prop' || s.type === 'special').map(s => s.id);
@@ -2747,12 +2840,27 @@ function performDiceAnimationAndMove() {
     addLog(`🎲 <strong>${player.name}</strong> ทอยได้ ${d1} + ${d2} = ${d1 + d2} ช่อง`);
   }
 
-  movePlayerSteps(state.currentTurn, d1 + d2);
+  const moverIdx = state.currentTurn;
+  const totalSteps = d1 + d2;
+  const predictedTarget = (player.pos + totalSteps) % BOARD_SPACES.length;
+  state.targetTileId = predictedTarget;
+  updateBoardVisuals();
+  renderSidebar();
+  syncOnlineState();
+
+  setTimeout(() => {
+    if (state.phase === 'playing' && state.currentTurn === moverIdx) {
+      movePlayerSteps(moverIdx, totalSteps);
+    }
+  }, DICE_TO_MOVE_DELAY_MS);
 }
 
 function movePlayerSteps(playerIdx, steps) {
   const player = state.players[playerIdx];
   let remaining = steps;
+  state.targetTileId = (player.pos + steps) % BOARD_SPACES.length;
+  updateBoardVisuals();
+  syncOnlineState();
 
   const stepInterval = setInterval(() => {
     remaining--;
@@ -2772,9 +2880,14 @@ function movePlayerSteps(playerIdx, steps) {
 
     if (remaining <= 0) {
       clearInterval(stepInterval);
-      resolveSpaceLanding(playerIdx);
+      setTimeout(() => {
+        state.targetTileId = null;
+        updateBoardVisuals();
+        syncOnlineState();
+        resolveSpaceLanding(playerIdx);
+      }, 550);
     }
-  }, 190);
+  }, 340);
 }
 
 function sendPlayerToJail(player) {
@@ -2782,6 +2895,7 @@ function sendPlayerToJail(player) {
   player.inJail = true;
   state.canRollAgain = false;
   state.hasRolledThisTurn = true;
+  state.targetTileId = null;
   updateBoardVisuals();
 }
 
@@ -3120,9 +3234,14 @@ function applyEventCard(playerIdx, deckType) {
     const steps = (card.target - player.pos + BOARD_SPACES.length) % BOARD_SPACES.length;
     movePlayerSteps(playerIdx, steps === 0 ? BOARD_SPACES.length : steps);
   } else if (card.type === 'rel') {
-    player.pos = (player.pos + card.step + BOARD_SPACES.length) % BOARD_SPACES.length;
+    const absBack = Math.max(1, Math.abs(card.step || 3));
+    const targetBack = (player.pos - absBack + BOARD_SPACES.length) % BOARD_SPACES.length;
+    state.targetTileId = targetBack;
     updateBoardVisuals();
-    resolveSpaceLanding(playerIdx);
+    syncOnlineState();
+    setTimeout(() => {
+      movePlayerStepsBackward(playerIdx, absBack, targetBack);
+    }, 850);
   } else if (card.type === 'repair') {
     let totalFee = 0;
     Object.values(state.properties).forEach(prop => {
@@ -3138,6 +3257,85 @@ function applyEventCard(playerIdx, deckType) {
       syncOnlineState();
     }
   }
+}
+
+
+function offerStepBackChoice(playerIdx, step) {
+  const player = state.players[playerIdx];
+  if (!player) return;
+  const absStep = Math.max(1, Math.abs(step || 3));
+  const candidates = [];
+  for (let s = 1; s <= Math.max(4, absStep + 1); s++) {
+    const targetPos = (player.pos - s + BOARD_SPACES.length) % BOARD_SPACES.length;
+    candidates.push({ steps: s, targetPos, space: BOARD_SPACES[targetPos] });
+  }
+  const defaultTarget = (player.pos - absStep + BOARD_SPACES.length) % BOARD_SPACES.length;
+  const buttonsHTML = candidates.map(c => {
+    const isRecommended = c.targetPos === defaultTarget;
+    return `
+      <button class="btn ${isRecommended ? 'btn-yellow' : 'btn-dark'}" style="width:100%; justify-content:space-between; text-align:left;" onclick="executeStepBackChoice(${playerIdx}, ${c.targetPos}, ${c.steps});">
+        <span>${isRecommended ? '⭐ ' : ''}ถอย ${c.steps} ช่อง → <strong>${c.space.name}</strong></span>
+        <span style="font-size:0.78rem; opacity:0.85;">ช่อง #${c.targetPos}</span>
+      </button>
+    `;
+  }).join('');
+
+  addLog(`⏪ <strong>${player.name}</strong> กำลังเลือกช่องที่จะถอยลง...`);
+  showActionModal(`
+    <div class="modal-header"><span>⏪ เลือกช่องที่จะถอยลง</span></div>
+    <p style="font-size:0.9rem; color:#cbd5e1; margin-top:0;">
+      ตำแหน่งปัจจุบัน: <strong>${BOARD_SPACES[player.pos].name}</strong> — เลือกช่องที่ต้องการลงก่อน แล้วตัวละครจะเดินถอยไปยังช่องนั้นครับ
+    </p>
+    <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
+      ${buttonsHTML}
+    </div>
+  `, playerIdx);
+  syncOnlineState();
+}
+
+function executeStepBackChoice(playerIdx, targetPos, steps) {
+  if (state.mode === 'online' && !isHost) {
+    if (getMyPlayerIndex() === playerIdx) {
+      sendToHost({ type: 'REQ_STEP_BACK_CHOICE', playerIdx, targetPos, steps });
+    }
+    closeActionModal();
+    return;
+  }
+  closeActionModal();
+  const player = state.players[playerIdx];
+  if (!player) return;
+  const actualSteps = steps || ((player.pos - targetPos + BOARD_SPACES.length) % BOARD_SPACES.length) || 1;
+  addLog(`⏪ <strong>${player.name}</strong> เลือกถอยไปที่ <strong>${BOARD_SPACES[targetPos].name}</strong> (${actualSteps} ช่อง)`);
+  setTimeout(() => {
+    movePlayerStepsBackward(playerIdx, actualSteps, targetPos);
+  }, 450);
+}
+
+function movePlayerStepsBackward(playerIdx, steps, targetPos) {
+  const player = state.players[playerIdx];
+  if (!player) return;
+  let remaining = Math.max(1, steps);
+
+  const stepInterval = setInterval(() => {
+    remaining--;
+    player.pos = (player.pos - 1 + BOARD_SPACES.length) % BOARD_SPACES.length;
+    SFX.step();
+    renderPawns();
+    renderSidebar();
+    syncOnlineState();
+
+    if (remaining <= 0 || player.pos === targetPos) {
+      clearInterval(stepInterval);
+      player.pos = targetPos;
+      updateBoardVisuals();
+      setTimeout(() => {
+        state.targetTileId = null;
+        updateBoardVisuals();
+        syncOnlineState();
+        resolveSpaceLanding(playerIdx);
+      }, 550);
+    }
+  }, 340);
 }
 
 // ==================== PAYMENT, OUTRIGHT SELL TO BANK & BANKRUPTCY ====================
@@ -3570,6 +3768,7 @@ function advanceToNextPlayer() {
   state.doublesCount = 0;
   state.builtThisTurn = false;
   state.landedOwnPropId = null;
+  state.targetTileId = null;
 
   addLog(`➡️ ถึงตาเดินของ <strong>${state.players[state.currentTurn].name}</strong>`);
   updateBoardVisuals();
@@ -3971,6 +4170,8 @@ function handleHostReceivedData(conn, data) {
   } else if (data.type === 'REQ_APPLY_CARD' && state.players[data.playerIdx]?.peerId === conn.peer) {
     closeActionModal();
     applyEventCard(data.playerIdx, data.deckType);
+  } else if (data.type === 'REQ_STEP_BACK_CHOICE' && state.players[data.playerIdx]?.peerId === conn.peer) {
+    executeStepBackChoice(data.playerIdx, data.targetPos, data.steps);
   } else if (data.type === 'REQ_DEBT_SELL_BUILDING' && state.players[data.payerIdx]?.peerId === conn.peer) {
     debtSellBuilding(data.spaceId, data.payerIdx, data.amount, data.receiverIdx, data.reason);
   } else if (data.type === 'REQ_DEBT_SELL_DEED' && state.players[data.payerIdx]?.peerId === conn.peer) {
@@ -4124,7 +4325,8 @@ let holdStartTime = 0;
 let holdShakeInterval = null;
 let holdRafId = null;
 const HOLD_FULL_MS = 1400; // เวลาเขย่าเต็มเกจ 1.4 วินาที
-const HOLD_MIN_DELAY_MS = 420; // หน่วงขั้นต่ำตอนกดแตะครั้งเดียวให้รู้สึกเหมือนเขย่าเต๋า
+const HOLD_MIN_DELAY_MS = 850; // หน่วงเวลาก่อนปล่อยเต๋าให้รู้สึกเหมือนเขย่าจริง
+const DICE_TO_MOVE_DELAY_MS = 1050; // หน่วงเวลาหลังทอยเต๋าเสร็จให้เห็นช่องเป้าหมายก่อนเริ่มเดิน
 
 function setupHoldRollButton() {
   const btn = document.getElementById('btn-roll');
